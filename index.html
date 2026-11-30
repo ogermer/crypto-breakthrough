@@ -218,6 +218,50 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .prec p{font-size:16px}
 .src{margin-top:34px;font-size:13px;color:var(--dust);max-width:70ch}
 
+/* why now (Mosca) */
+.mosca .axis{stroke:var(--chalk);stroke-width:1.5;fill:none}
+.mosca .m-mig{fill:rgba(169,211,230,.18);stroke:var(--blue);stroke-width:1.6}
+.mosca .m-sec{fill:rgba(243,215,122,.14);stroke:var(--yellow);stroke-width:1.6}
+.mosca .m-exp{fill:rgba(246,169,180,.45);stroke:var(--pink);stroke-width:1.6}
+.mosca .m-after{fill:rgba(246,169,180,.09)}
+.mosca .m-line{stroke:var(--pink);stroke-width:2;stroke-dasharray:5 5}
+.mosca text{font:italic 16px var(--serif);fill:var(--dust)}
+.mosca text.b{fill:var(--blue)} .mosca text.y{fill:var(--yellow)} .mosca text.p{fill:var(--pink)}
+.sl{display:grid;grid-template-columns:minmax(0,12.5em) 1fr 4.6em;gap:14px;align-items:center;margin-top:8px;font-size:15px;color:var(--dust)}
+.sl output{text-align:right;color:var(--chalk);font:italic 19px var(--serif)}
+.clocks{list-style:none;padding:0;display:grid;gap:12px;margin-top:20px;max-width:56ch}
+.clocks li{font-size:16px;color:var(--dust);padding-left:20px;position:relative}
+.clocks li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:2px;background:var(--yellow)}
+.clocks b{color:var(--chalk);font-weight:500}
+
+/* portfolio */
+.port{display:grid;gap:16px}
+.port h4{font:italic 21px var(--serif);font-weight:400;color:var(--dust);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--chalk);border-radius:6px;padding:6px 11px;line-height:1.2;min-width:0}
+.chip b{display:block;font:italic 20px var(--serif);font-weight:400}
+.chip small{display:block;font-size:12.5px;color:var(--dust);margin-top:1px}
+.chip[data-s=ok]{border-color:var(--yellow);background:rgba(243,215,122,.1)}
+.chip[data-s=ok] b{color:var(--yellow)}
+.chip[data-s=broken]{border-color:var(--pink);border-style:dashed}
+.chip[data-s=broken] b{color:var(--pink);text-decoration:line-through;text-decoration-thickness:1.5px}
+.chip[data-s=broken] small{color:var(--pink)}
+.chip[data-s=wait]{border-style:dashed;border-color:var(--dust)}
+
+/* lookout */
+.reserve{list-style:none;padding:0;display:grid;gap:11px;margin-top:20px;max-width:58ch}
+.reserve li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;font-size:15.5px;color:var(--dust);line-height:1.4}
+.reserve b{color:var(--chalk);font-weight:500}
+.st{font:italic 16px/1.2 var(--serif);text-align:center;border:1.5px solid currentColor;border-radius:5px;padding:3px 4px}
+.st.f{color:var(--yellow);background:rgba(243,215,122,.1)} .st.w{color:var(--chalk);border-style:dashed} .st.c{color:var(--blue);border-style:dashed} .st.n{color:var(--dust);border-style:dotted}
+.watch h3{font:italic 25px var(--serif);font-weight:400;color:var(--pink);margin-bottom:4px}
+.watch .note{font-size:13.5px;color:var(--dust);margin-bottom:12px;max-width:none}
+.watch ol{list-style:none;padding:0 0 0 22px;display:grid;gap:11px;border-left:2px dashed var(--pink)}
+.watch li{position:relative;font-size:15.5px;line-height:1.4;color:var(--dust)}
+.watch li::before{content:"";position:absolute;left:-29px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--board);border:2px solid var(--pink)}
+.watch li b{display:block;font:italic 20px/1.2 var(--serif);font-weight:400;color:var(--chalk)}
+.bottom{border:1.5px solid var(--chalk);border-radius:6px;padding:12px 16px;margin-top:18px;font:italic 21px/1.3 var(--serif);color:var(--chalk);max-width:none}
+
 /* tracks */
 html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
 html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -242,7 +286,7 @@ nav .dots button[aria-current="true"] i{background:var(--chalk);width:28px;heigh
 nav .step{background:none;border:0;cursor:pointer;font:400 30px/1 var(--serif);color:var(--chalk);width:40px;height:40px}
 nav .step:disabled{opacity:.3;cursor:default}
 nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-align:center}
-@media (max-width:640px){nav .where{display:none}nav .dots button{width:24px}nav .dots i{width:16px}}
+@media (max-width:640px){nav .where{display:none}nav .dots button{width:19px}nav .dots i{width:12px}nav .dots button[aria-current="true"] i{width:16px}nav{gap:8px}}
 
 @media (max-width:900px){
   .wrap,#s0 .wrap{grid-template-columns:minmax(0,1fr)}
@@ -337,6 +381,39 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         </div>
       </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- why post-quantum -->
+<section id="sy" data-name="Why it matters" data-name-k="Why new locks">
+  <div class="wrap">
+    <div>
+      <div class="t-n">
+        <h2>Why post-quantum, and why now</h2>
+        <p class="lede">Shor's algorithm breaks RSA, Diffie-Hellman and elliptic curves on a large enough quantum computer. That is the key exchange in every TLS handshake and the signature on every certificate.</p>
+        <p>Nobody knows when such a machine arrives, and the date is the wrong question. Ask whether your data outlives it.</p>
+        <ul class="clocks">
+          <li><b>Harvest now, decrypt later.</b> Recorded traffic needs no break today. It waits.</li>
+          <li><b>Migration is slow.</b> Certificates, HSMs, firmware and protocols take a decade.</li>
+          <li><b>The deadline is set.</b> NIST IR 8547, final since 27 October 2026, removes quantum-vulnerable algorithms from NIST standards by 2035, high-risk systems sooner.</li>
+        </ul>
+      </div>
+      <div class="t-k">
+        <h2>Why do Mia and Leo need new locks?</h2>
+        <p class="lede">The fox is patient. It saves every locked box it sees and keeps them in a cupboard.</p>
+        <p>One day a giant computer might open the old locks. Then the fox reads every old note.</p>
+        <p><strong>So Mia and Leo must change their locks before that day, not after.</strong></p>
+        <p class="aside">Slide the sliders. If the first two add up to more than the third, we are late.</p>
+      </div>
+    </div>
+    <div>
+      <svg id="mosca" class="fig mosca lite" viewBox="0 0 560 215" role="img" aria-label="Timeline of data lifetime, migration time and quantum computer arrival"></svg>
+      <label class="sl"><span class="t-n">Data must stay secret for</span><span class="t-k">Notes must stay secret for</span><input type="range" id="m-x" min="0" max="30" step="1" value="10"><output id="m-xv"></output></label>
+      <label class="sl"><span class="t-n">Migration takes</span><span class="t-k">Swapping all locks takes</span><input type="range" id="m-y" min="0" max="20" step="1" value="8"><output id="m-yv"></output></label>
+      <label class="sl"><span class="t-n">Quantum computer arrives in</span><span class="t-k">Giant computer arrives in</span><input type="range" id="m-z" min="0" max="40" step="1" value="15"><output id="m-zv"></output></label>
+      <p class="verdict" id="m-v" aria-live="polite"></p>
+      <p class="cap t-n">Mosca's inequality: if shelf life plus migration time is longer than the time to a quantum computer, you are already late.</p>
     </div>
   </div>
 </section>
@@ -519,6 +596,86 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <div class="read" id="read"></div>
       <p class="cap t-n">Yellow: published quantum core-SVP estimates for Kyber. Pink: an illustration of the curve's shape, not a claim about the paper. Both need a fault-tolerant quantum computer that does not exist.</p>
       <p class="cap t-k">Yellow: how hard the lock is today. Pink: what a shortcut could look like. Just a picture to explain, not from the paper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- game changer -->
+<section id="sg" data-name="Why it changes the game" data-name-k="One basket">
+  <div class="wrap">
+    <div>
+      <div class="t-n">
+        <h2>Why a lattice break changes the game</h2>
+        <p class="lede">Post-quantum cryptography was the answer to the quantum threat. A quantum attack on lattices attacks the answer.</p>
+        <p>NIST says it plainly: of the four schemes it first selected, ML-KEM, ML-DSA, Falcon and SPHINCS+, all except SPHINCS+ rest on structured lattices.</p>
+        <p><strong>Hybrid does not rescue this.</strong> Once the machine and the algorithm both exist, X25519 and ML-KEM fall together. Fully homomorphic encryption and other advanced schemes lean on the same assumptions.</p>
+        <p class="aside">Toggle what breaks. See what is left standing.</p>
+      </div>
+      <div class="t-k">
+        <h2>All eggs in one basket</h2>
+        <p class="lede">Most of the new locks in the shop are built from the same puzzle. If the puzzle cracks, they all crack together.</p>
+        <p>The shop keeps a few spare locks made from different puzzles. But spares take time to build and test.</p>
+        <p class="aside">Tick the boxes to see which locks are left.</p>
+      </div>
+    </div>
+    <div class="port" id="port">
+      <div class="togs" style="margin-top:0;padding-top:0;border:0">
+        <label class="tog"><input type="checkbox" id="g-q"><span><span class="t-n">A large quantum computer exists</span><span class="t-k">The giant computer exists</span></span></label>
+        <label class="tog"><input type="checkbox" id="g-l"><span><span class="t-n">The lattice attack works</span><span class="t-k">The yellow-puzzle trick works</span><small class="t-n">It needs the quantum computer to run.</small><small class="t-k">It needs the giant computer to run.</small></span></label>
+      </div>
+      <p class="verdict" id="g-v" aria-live="polite" style="margin-top:0"></p>
+    </div>
+  </div>
+</section>
+
+<!-- lookout -->
+<section id="sl" data-name="Lookout" data-name-k="Spare locks">
+  <div class="wrap">
+    <div>
+      <div class="t-n">
+        <h2>Lookout: NIST and the reserve algorithms</h2>
+        <p class="lede">Is there dry powder left? Some, but less than it looks.</p>
+        <ul class="reserve">
+          <li><span class="st w">in progress</span><span><b>HQC</b>, code-based key exchange. Selected on 11 March 2025 as the backup to ML-KEM. Planned: a draft in 2026, the final in 2027.</span></li>
+          <li><span class="st f">final</span><span><b>SLH-DSA</b>, hash-based signatures, FIPS 205 since August 2024. Untouched by lattice news, but signatures run from about 8 to 50 KB.</span></li>
+          <li><span class="st c">candidates</span><span><b>Eight more signature schemes</b> in round 3 since 14 May 2026, none lattice-based. HAWK, the only lattice entry, was withdrawn by its team.</span></li>
+          <li><span class="st n">not NIST</span><span><b>Classic McEliece</b>, recommended by Germany's BSI. Public keys from 260 KB to 1.3 MB.</span></li>
+        </ul>
+      </div>
+      <div class="t-k">
+        <h2>The spare locks</h2>
+        <p class="lede">The lock-checkers keep a few spare locks in the cupboard, built from different puzzles. Are there enough?</p>
+        <ul class="reserve">
+          <li><span class="st w">being built</span><span>A spare lock for sharing secrets. It is not finished.</span></li>
+          <li><span class="st f">ready</span><span>A spare stamp. It is ready, but big and slow.</span></li>
+          <li><span class="st c">testing</span><span>Eight new stamps are being tested. None use the yellow puzzle.</span></li>
+          <li><span class="st n">unofficial</span><span>A giant spare lock that some countries like. Too big for most boxes.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="watch">
+      <div class="t-n">
+        <h3>What to watch for from NIST</h3>
+        <p class="note">My expectations, not announcements.</p>
+        <ol>
+          <li><b>A short statement</b>Once the paper is out, a note on the PQC forum first and a formal statement later.</li>
+          <li><b>HQC moves up</b>The FIPS 207 draft is the first reserve to finish. Watch for its release and a comment period.</li>
+          <li><b>A second look at Falcon</b>FN-DSA sits on the same kind of lattice. Watch whether it is finalised, delayed or flagged.</li>
+          <li><b>A faster signature round</b>The eight round-3 candidates could be pulled forward.</li>
+          <li><b>A call for new key-exchange schemes</b>If trust in lattices erodes, NIST could reopen the KEM competition. That is the signal that matters most.</li>
+        </ol>
+        <p class="bottom">The powder is in the cupboard, not in the gun. Signatures have one finished reserve. Key exchange has one, unfinished.</p>
+      </div>
+      <div class="t-k">
+        <h3>What to look out for</h3>
+        <ol>
+          <li><b>A note from the lock-checkers</b>Once the paper is out.</li>
+          <li><b>The spare secret lock gets finished sooner</b></li>
+          <li><b>A second look at the yellow stamps</b></li>
+          <li><b>Maybe a new contest</b>For new locks for sharing secrets.</li>
+        </ol>
+        <p class="bottom">The spare locks are in the cupboard, not on the door yet.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -749,6 +906,67 @@ function lattice(svg,onChange){
     });
   }
   inp.oninput=upd;upd();
+})();
+
+/* ── why now: Mosca's inequality ── */
+(function(){
+  const s=$('#mosca'),X=t=>46+t*9.2,v=$('#m-v'),R={x:$('#m-x'),y:$('#m-y'),z:$('#m-z')},O={x:$('#m-xv'),y:$('#m-yv'),z:$('#m-zv')};
+  function draw(){
+    const x=+R.x.value,y=+R.y.value,z=+R.z.value,late=x+y>z,from=Math.max(z,y);
+    s.replaceChildren();
+    s.append(el('rect',{x:X(z),y:30,width:X(50)-X(z),height:120,class:'m-after'}));
+    s.append(el('line',{x1:X(0),x2:X(50),y1:150,y2:150,class:'axis'}));
+    for(let t=0;t<=50;t+=10){s.append(el('line',{x1:X(t),x2:X(t),y1:150,y2:156,class:'axis'}));s.append(el('text',{x:X(t),y:174,'text-anchor':'middle'},t?'+'+t:'today'))}
+    s.append(el('text',{x:X(50),y:204,'text-anchor':'end'},'years'));
+    s.append(el('rect',{x:X(0),y:88,width:Math.max(0,X(y)-X(0)),height:32,class:'m-mig'}));
+    s.append(el('rect',{x:X(y),y:88,width:Math.max(0,X(x+y)-X(y)),height:32,class:'m-sec'}));
+    if(late)s.append(el('rect',{x:X(from),y:88,width:X(x+y)-X(from),height:32,class:'m-exp'}));
+    if(y>=5)s.append(el('text',{x:(X(0)+X(y))/2,y:80,'text-anchor':'middle',class:'b'},tx('migrating','swapping')));
+    if(x>=5)s.append(el('text',{x:(X(y)+X(x+y))/2,y:80,'text-anchor':'middle',class:'y'},tx('must stay secret','secret notes')));
+    s.append(el('line',{x1:X(z),x2:X(z),y1:30,y2:150,class:'m-line'}));
+    s.append(el('text',{x:Math.min(Math.max(X(z),90),470),y:22,'text-anchor':'middle',class:'p'},tx('quantum computer arrives','giant computer arrives')));
+    for(const k in R)O[k].textContent=R[k].value+' '+tx('yr','years');
+    const n=x+y-from,m=z-x-y;
+    v.className='verdict '+(late?'bad':'good');
+    v.textContent=late?tx(`Exposed: ${n} years of your data are readable once the machine exists.`,`Too late! The fox can read ${n} years of notes.`):tx(`Margin: ${m} years to spare.`,`Safe, with ${m} years to spare.`);
+  }
+  for(const k in R)R[k].oninput=draw;onTrack.push(draw);draw();
+})();
+
+/* ── game changer: what stands ── */
+(function(){
+  const box=$('#port'),q=$('#g-q'),l=$('#g-l'),v=$('#g-v'),togs=box.querySelector('.togs');
+  const rows=[
+    ['Key exchange','Sharing a secret',[
+      ['X25519','Old blue lock','elliptic curve','the old kind','classic'],
+      ['ML-KEM','Yellow lock','lattice · final','the new kind','lattice'],
+      ['HQC','Spare lock','codes · in progress','being built','wait'],
+      ['Classic McEliece','Big spare lock','codes · not a NIST pick','very big','wait']]],
+    ['Signatures','Stamps',[
+      ['RSA, ECDSA, Ed25519','Old blue stamp','classical','the old kind','classic'],
+      ['ML-DSA','Yellow stamp','lattice · final','the new kind','lattice'],
+      ['FN-DSA','Thin yellow stamp','lattice · in progress','being built','lattice'],
+      ['SLH-DSA','Spare stamp','hash · final, big and slow','ready, big and slow','other'],
+      ['8 on-ramp candidates','8 new stamps','mixed · being tested','being tested','wait']]]];
+  const chips=[];
+  rows.forEach(([n,k,items])=>{
+    const d=document.createElement('div'),h4=document.createElement('h4'),c=document.createElement('div');c.className='chips';
+    h4.innerHTML=`<span class="t-n">${n}</span><span class="t-k">${k}</span>`;
+    items.forEach(([a,b,sa,sb,f])=>{const e=document.createElement('div');e.className='chip';e.dataset.fam=f;
+      e.innerHTML=`<b><span class="t-n">${a}</span><span class="t-k">${b}</span></b><small><span class="t-n">${sa}</span><span class="t-k">${sb}</span></small>`;c.append(e);chips.push(e)});
+    d.append(h4,c);box.insertBefore(d,togs);
+  });
+  const msg={
+    '00':['good','Today everything is intact. Classical and lattice schemes both hold, and hybrid adds a second lock.','Today every lock holds.'],
+    '10':['good','A quantum computer ends X25519, RSA and ECDSA. The lattice schemes carry the load, with SLH-DSA and HQC as reserves.','The giant computer opens the old blue locks. The yellow locks carry on, with the spares behind them.'],
+    '01':['','The attack needs a quantum computer to run. On paper only, nothing breaks.','The trick needs the giant computer. Without it, nothing opens.'],
+    '11':['bad','No finished key-exchange standard is left standing. Signatures fall back on SLH-DSA, large and slow. HQC and the on-ramp candidates are not ready.','The blue and yellow locks all open. Only the spare locks are left, and they are still being built.']};
+  function upd(){
+    const Q=q.checked,L=l.checked;
+    chips.forEach(c=>{const f=c.dataset.fam;c.dataset.s=(f==='classic'&&Q)||(f==='lattice'&&Q&&L)?'broken':f==='wait'?'wait':'ok'});
+    const [c,a,b]=msg[(Q?'1':'0')+(L?'1':'0')];v.className='verdict '+c;v.textContent=tx(a,b);
+  }
+  q.onchange=l.onchange=upd;onTrack.push(upd);upd();
 })();
 
 /* ── navigation ── */
