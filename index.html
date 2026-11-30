@@ -304,6 +304,9 @@ html[data-track=short] section:not(.t-s){display:none!important}
 .foot .privacy{margin-top:16px;font-size:13px;color:var(--dust);max-width:70ch}
 .foot .privacy a{color:var(--chalk)}
 
+#sq .tl ol{gap:10px}
+#sq .here{margin-bottom:20px}
+
 /* tracks */
 html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
 html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -454,12 +457,12 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 <section id="s0" data-name="Title" data-name-k="Title">
   <div class="wrap">
     <div>
-      <p class="status t-n">Status on 30 November 2026: a rumour, a leaked title, no paper.</p>
-      <p class="status t-k">30 November 2026. A rumour is going around. Nobody has seen proof.</p>
+      <p class="status t-n">Status on 30 November 2026: press reports, a leaked title, no paper yet.</p>
+      <p class="status t-k">30 November 2026. The news says a shortcut was found. Nobody outside has seen the proof.</p>
       <h1 class="chalk t-n">A crack in <em>the lattice?</em></h1>
       <h1 class="chalk t-k">Can the fox <em>pick the lock?</em></h1>
       <p class="lede t-n">What the reported result could mean for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
-      <p class="lede t-k">Mia and Leo send each other secret notes. A sneaky fox wants to read them. This is a story about their lock, and a rumour that the fox found a trick.</p>
+      <p class="lede t-k">Mia and Leo send each other secret notes. A sneaky fox wants to read them. This is a story about their lock, and news that the fox may have found a trick.</p>
       <div class="row pick" role="group" aria-label="Story">
         <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
         <button class="btn" data-set="nerd" data-go>For programmers</button>
@@ -483,14 +486,14 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
           <ol>
             <li><time>August 2024</time>NIST publishes FIPS 203, 204 and 205. ML-KEM becomes the standard key exchange, and browsers and CDNs ship it as a hybrid with X25519.</li>
             <li><time>July 2026</time>Anthropic reports cryptanalysis done with Claude: weaknesses in the signature candidate HAWK and in reduced-round AES.</li>
-            <li><time>16 and 17 November</time>An invitation-only lattice workshop takes place at MIT. Reports link it to the new result; that link is speculation.</li>
+            <li><time>16 and 17 November</time>Invitation-only lattice workshop at MIT. Reports link it to the new result; that is speculation.</li>
             <li><time>Late November</time>A cryptographer publishes a SHA3-256 hash as a commitment. A researcher finds a paper title that hashes to it.</li>
-            <li><time>Late November</time>A rumour spreads that RSA-2048 is broken. The title points at lattices instead.</li>
-            <li><time>30 November</time>Reuters, citing three sources: an announcement on post-quantum encryption is being prepared and could come today.</li>
+            <li><time>Late November</time>A rumour says RSA-2048 is broken. The title points at lattices instead.</li>
+            <li><time>30 November</time>Reuters, citing three sources: an announcement is coming. The Guardian: it concerns ML-KEM, and Kobeissi has seen the result.</li>
           </ol>
         </div>
         <div class="tl next">
-          <div class="here"><b>You are here</b><p>No paper. No statement from Anthropic, NIST, the IETF or the CFRG. No demonstrated attack, and no advice from anyone to switch post-quantum or hybrid key exchange off.</p></div>
+          <div class="here"><b>You are here</b><p>No paper yet. The Guardian says Anthropic will announce a quantum algorithm affecting ML-KEM; Kobeissi says he has seen it. No statement from Anthropic, NIST or the IETF, and no demonstrated attack.</p></div>
           <h3>Likely next</h3>
           <ol>
             <li><time>Hours to days</time>The announcement and the paper. Only then is it clear whether the leaked title is the real one.</li>
@@ -507,11 +510,11 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
             <li><time>Long ago</time>Mia and Leo locked their notes with one strong lock. Then they heard about a giant new kind of computer that might open it one day.</li>
             <li><time>So they added a second lock</time>A yellow lock, made to hold even against giant computers. Now the fox must open both.</li>
             <li><time>This week</time>Someone posted a fingerprint of a paper's title. A clever person guessed the title. It is about the yellow lock.</li>
-            <li><time>Today</time>The news says Anthropic will share something. Nobody has seen the paper yet.</li>
+            <li><time>Today</time>The news says Anthropic will share it. An expert says he has seen it and calls it very important. The paper itself is not out.</li>
           </ol>
         </div>
         <div class="tl next">
-          <div class="here"><b>You are here</b><p>Nobody has shown a trick. Everybody is waiting.</p></div>
+          <div class="here"><b>You are here</b><p>The news says the trick is real, but nobody outside can check it yet. Everybody is waiting.</p></div>
           <h3>What happens next</h3>
           <ol>
             <li><time>Soon</time>The paper comes out.</li>
@@ -722,12 +725,12 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <div class="known">
         <h3 class="t-n">Reported</h3><h3 class="t-k">What people say</h3>
         <ul class="t-n">
-          <li>Reuters, citing three sources: Anthropic is preparing an announcement about the security of post-quantum encryption.</li>
+          <li>Reuters, citing three sources, and the Guardian: Anthropic is preparing an announcement about post-quantum encryption. The Guardian says it concerns ML-KEM and a quantum algorithm.</li>
           <li>A paper title matches a SHA3-256 hash published beforehand. The Block verified the match.</li>
           <li>The cryptographer who published the hash says RSA and elliptic curves are not affected.</li>
         </ul>
         <ul class="t-k">
-          <li>Anthropic may share news soon.</li>
+          <li>Newspapers say Anthropic will share news soon, about the yellow lock.</li>
           <li>A title matches the fingerprint.</li>
           <li>The old locks are not the target.</li>
         </ul>
@@ -738,7 +741,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
           <li>Whether a paper with this title exists, and whether its proof holds.</li>
           <li>The exponent, the constants, and the number of qubits.</li>
           <li>Which parameter sets fall, if any.</li>
-          <li>Whether a model found it, helped find it, or checked it.</li>
+          <li>Whether a model found it, as Kobeissi says, or only helped.</li>
         </ul>
         <ul class="t-k">
           <li>Is the paper real?</li>
@@ -815,7 +818,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
     <div>
       <div class="t-n">
         <h2>When the paper lands: five questions</h2>
-        <p class="lede">The title proves nothing yet. Five details decide whether this is a footnote or a crisis.</p>
+        <p class="lede">The title and the press reports prove nothing yet. Five details decide whether this is a footnote or a crisis.</p>
         <p>Precedent: since 2016, quantum algorithms have solved approximate SVP in ideal, rank-one lattices, with an approximation factor too loose to break Ring-LWE. If the title is accurate, this extends that story to module lattices, which is what ML-KEM and ML-DSA use.</p>
         <p class="claim"><b>Not the same claim.</b> A single-author preprint from May 2026 (arXiv 2605.17412) asserts a polynomial-time quantum attack on ML-KEM. It is not Anthropic's paper, and I found no independent confirmation.</p>
         <p class="aside">Answer as the paper does. The ladder is my rule of thumb, not a standard.</p>
@@ -979,17 +982,17 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
     <div>
       <div class="t-n">
         <h2>Latest news</h2>
-        <p class="lede">Still no paper. The latest analysis of the leaked title says: take it very seriously, but nothing is broken.</p>
+        <p class="lede">Still no paper, but the story has moved. The Guardian reports that Anthropic will announce a quantum algorithm affecting ML-KEM; Kobeissi says he has seen it. The analysis of the title: take it very seriously, but nothing is broken.</p>
         <ul class="clocks">
-          <li><b>Quasi-polynomial is the headline.</b> Roughly 2^((log n)^c). At n = 1,024 that is about 2^100 operations, against 2^30 for a polynomial n³ and 2^1024 for an exponential. A better complexity class does not yet mean a practical attack.</li>
-          <li><b>The ring is the worry.</b> ML-KEM and ML-DSA both work in Z_q[x]/(x²⁵⁶ + 1). That structure makes them fast, and gives attackers something to exploit. Rank 3 over degree 256 is dimension 768.</li>
-          <li><b>Bigger keys would not save us.</b> For a hypothetical 2^((log₂ n)²), reaching 2^256 needs dimension 65,536.</li>
+          <li><b>Quasi-polynomial is the headline.</b> Roughly 2^((log n)^c): at n = 1,024 about 2^100 operations, against 2^30 for a polynomial n³ and 2^1024 for an exponential. Not yet a practical attack.</li>
+          <li><b>The ring is the worry.</b> ML-KEM and ML-DSA both work in Z_q[x]/(x²⁵⁶ + 1): fast, but with structure to exploit. Rank 3 over degree 256 is dimension 768.</li>
+          <li><b>Bigger keys would not save us.</b> For a hypothetical 2^((log₂ n)²), 2^256 needs dimension 65,536.</li>
         </ul>
-        <p class="bottom">Unknown: the exact theorem, the approximation guarantees, and whether it translates into key recovery. Reuters' reporting leaves exploitability open.</p>
+        <p class="bottom">Unknown: the exact theorem, the approximation guarantees, and key recovery. The Guardian adds that it may be hard to deploy even once quantum computers exist.</p>
       </div>
       <div class="t-k">
         <h2>Latest news</h2>
-        <p class="lede">Still no paper. A grown-up expert read the title very carefully.</p>
+        <p class="lede">The paper is still not out, but newspapers say Anthropic will share it soon. An expert says he has seen it and calls it very important.</p>
         <ul class="clocks">
           <li><b>The big word is a shortcut.</b> Much faster than anything known today. But fast on paper is not always fast in real life.</li>
           <li><b>The worry is the yellow lock's special numbers.</b> Their tidy shape makes the lock fast, and might also give the fox a hint.</li>
@@ -1025,7 +1028,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         </ul>
         <p class="fine">These are guesses about the maths. Nobody has opened a lock yet.</p>
       </div>
-      <p class="fine">Source: an AI-written analysis of the leaked title (ChatGPT, 30 November 2026). Not a statement from Anthropic or NIST. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
+      <p class="fine">Sources: an AI-written analysis of the title (ChatGPT, 30 Nov 2026), the Guardian and Reuters. Not a statement from Anthropic or NIST. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
     </div>
   </div>
 </section>
@@ -1094,7 +1097,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
     <div>
       <h2>Then came a rumour</h2>
       <p class="lede">Someone leaked the title of a science paper. It sounds like a shortcut for the puzzle behind the yellow lock.</p>
-      <p>Nobody has seen the paper. Nobody knows if it is true.</p>
+      <p>Newspapers now say the shortcut is real and will be announced. But nobody outside has seen the paper, so nobody can check it yet.</p>
     </div>
     <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="The yellow lock with a tag that says: a shortcut?">
       <use href="#sh-lock" x="150" y="70" width="120" height="165" class="s-y"/>
