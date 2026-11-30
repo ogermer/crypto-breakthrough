@@ -1311,6 +1311,7 @@ document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>b.setAttribute(
     if(key==='n'&&S.ans[4]===0)t+=' Until others reproduce it, treat all of this as provisional.';
     v.className='verdict '+(idx>=2?'bad':idx===1?'':'good');v.textContent=t;
   }
+  window.triReset=()=>{for(const k in sets)sets[k].ans=sets[k].ans.map(()=>null);draw()};
   onTrack.push(draw);draw();
 })();
 
@@ -1373,6 +1374,13 @@ demo('s3',[[400,d=>d.press('#red-reset')],[2400,d=>d.press('#red-step')],...Arra
 demo('s4',[[400,d=>d.press('#tq button:nth-of-type(1)')],...[2,3,4].map(i=>[5200,d=>d.press(`#tq button:nth-of-type(${i})`)])]);
 demo('s5',[[300,d=>d.slide('#c',1,300)],[3400,d=>d.slide('#c',.4,1800)],[4200,d=>d.slide('#c',2,2200)],[4200,d=>d.slide('#c',1)]]);
 demo('e4',[[700,d=>d.press('#e4-play')]]);
+demo('st',[[300,d=>triReset()],
+  [1500,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(1) [data-v="0"]`)],
+  [2600,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(1) [data-v="1"]`)],
+  [2400,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(2) [data-v="1"]`)],
+  [2400,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(3) [data-v="0"]`)],
+  [2400,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(4) [data-v="1"]`)],
+  [2400,d=>d.press(`${kid()?'#tri-k':'#tri-n'} .tr-row:nth-child(5) [data-v="0"]`)]]);
 demo('sg',[[400,d=>{d.set('#g-l',false);d.set('#g-q',false)}],[3000,d=>d.set('#g-q',true)],[4200,d=>d.set('#g-l',true)]]);
 demo('e5',[1,2,3].map(i=>[5500,d=>{d.press(`.q:nth-child(${i}) button`);d.press(`.q:nth-child(${i+1}) button`)}]));
 
