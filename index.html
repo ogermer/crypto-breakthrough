@@ -97,6 +97,22 @@ code{font:.86em var(--mono);color:var(--chalk)}
 .hint{margin-top:34px;font-size:15px;color:var(--dust)}
 kbd{font:500 13px var(--sans);border:1.5px solid var(--dust);border-radius:5px;padding:1px 7px;margin:0 2px}
 
+/* where things stand */
+#sq h2{margin-bottom:26px}
+.tl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tl h3{font:italic 27px var(--serif);font-weight:400;margin-bottom:12px}
+.tl.past h3{color:var(--yellow)} .tl.next h3{color:var(--pink)}
+.tl ol{list-style:none;padding:0 0 0 22px;display:grid;gap:13px;border-left:2px solid var(--chalk)}
+.tl.next ol{border-left:2px dashed var(--pink)}
+.tl li{position:relative;font-size:16px;line-height:1.45;color:var(--dust);max-width:52ch}
+.tl li::before{content:"";position:absolute;left:-29px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--chalk)}
+.tl.next li::before{background:var(--board);border:2px solid var(--pink)}
+.tl time{display:block;font:italic 20px/1.2 var(--serif);color:var(--chalk)}
+.here{border:1.5px solid var(--chalk);border-radius:6px;padding:14px 18px;margin-bottom:26px}
+.here b{display:block;font:italic 27px/1.15 var(--serif);font-weight:400;color:var(--chalk);margin-bottom:6px}
+.here p{font-size:16px;max-width:none}
+@media (max-width:900px){.tl-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* chalk buttons and toggles */
 .btn{background:none;border:1.5px solid var(--chalk);border-radius:6px;padding:7px 14px;font-size:15px;cursor:pointer;line-height:1.3}
 .btn:hover{background:rgba(238,240,230,.09)}
@@ -153,7 +169,7 @@ kbd{font:500 13px var(--sans);border:1.5px solid var(--dust);border-radius:5px;p
 .title-q button{font:inherit;background:none;border:0;padding:0 .04em;cursor:pointer;border-bottom:2px dashed rgba(238,240,230,.4);line-height:1.05;text-align:left}
 .title-q button:hover{border-bottom-color:var(--chalk)}
 .title-q button[aria-pressed="true"]{color:var(--yellow);border-bottom:2px solid var(--yellow);font-style:italic}
-.note-box{border-left:2px solid var(--yellow);padding:2px 0 2px 20px;min-height:8.5em}
+.note-box{border-left:2px solid var(--yellow);padding:2px 0 2px 20px;min-height:8em}
 .note-box p{font-size:17px}
 .note-box h3{font:italic 26px var(--serif);font-weight:400;color:var(--yellow);margin-bottom:6px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
@@ -202,6 +218,19 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .prec p{font-size:16px}
 .src{margin-top:34px;font-size:13px;color:var(--dust);max-width:70ch}
 
+/* tracks */
+html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
+html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.title-q{min-height:0}
+html:not([data-track=kid]) .t-k{display:none!important}
+html[data-track=kid] .t-n{display:none!important}
+.track{position:absolute;left:14px;display:flex;gap:6px;align-items:center}
+.track button{background:none;border:1.5px solid rgba(238,240,230,.55);border-radius:5px;color:var(--chalk);padding:3px 10px;font-size:14px;line-height:1.3;cursor:pointer;white-space:nowrap}
+.track button:hover{background:rgba(238,240,230,.1)}
+.track button[aria-pressed="true"]{background:var(--chalk);color:#4f3521;border-color:var(--chalk)}
+.track .short{display:none}
+@media (max-width:900px){.track{position:fixed;top:10px;right:10px;left:auto;background:rgba(29,53,48,.92);padding:5px;border-radius:8px;z-index:6}.track .long{display:none}.track .short{display:inline}}
+
 /* nav tray */
 nav{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:16px;
   background:linear-gradient(#6b4a2f,#4f3521);border-top:2px solid #86603f;box-shadow:0 -6px 18px rgba(0,0,0,.28);z-index:5;padding:0 14px}
@@ -243,48 +272,115 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 <main>
 
 <!-- 0 · title -->
-<section id="s0" data-name="Title">
+<section id="s0" data-name="Title" data-name-k="Title">
   <div class="wrap">
     <div>
-      <p class="status">Status on 30 November 2026: a rumour, a leaked title, no paper.</p>
-      <h1 class="chalk">A crack in <em>the lattice?</em></h1>
-      <p class="lede">What the reported result could mean for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
-      <p class="hint">Step through with <kbd>←</kbd><kbd>→</kbd> or scroll. The figures are live: drag, toggle, slide.</p>
+      <p class="status t-n">Status on 30 November 2026: a rumour, a leaked title, no paper.</p>
+      <p class="status t-k">30 November 2026: grown-ups have heard a rumour. Nobody has seen proof.</p>
+      <h1 class="chalk t-n">A crack in <em>the lattice?</em></h1>
+      <h1 class="chalk t-k">Can someone pick <em>the lock?</em></h1>
+      <p class="lede t-n">What the reported result could mean for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
+      <p class="lede t-k">Every time you open a website, your computer and the website quietly agree on a secret. This is the story of the lock that protects that secret, and a rumour that somebody found a trick to open it.</p>
+      <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures are live: drag, toggle, slide.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the pages. The pictures are live: drag, tick, slide.</span> Press <kbd>T</kbd> to switch between the programmer story and the explain-like-I'm-five story.</p>
     </div>
     <svg id="hero" class="fig chalk" viewBox="0 0 460 460" role="img" aria-label="A lattice of points with a crack running through it"></svg>
   </div>
 </section>
 
+<!-- where things stand -->
+<section id="sq" data-name="Where things stand" data-name-k="What happened">
+  <div class="wrap solo">
+    <div>
+      <h2 class="t-n">Where things stand tonight</h2>
+      <h2 class="t-k">What happened, in short</h2>
+      <div class="tl-grid t-n">
+        <div class="tl past">
+          <h3>So far</h3>
+          <ol>
+            <li><time>August 2024</time>NIST publishes FIPS 203, 204 and 205. ML-KEM becomes the standard key exchange, and browsers and CDNs ship it as a hybrid with X25519.</li>
+            <li><time>July 2026</time>Anthropic reports cryptanalysis done with Claude: weaknesses in the signature candidate HAWK and in reduced-round AES.</li>
+            <li><time>16 and 17 November</time>An invitation-only lattice workshop takes place at MIT. Reports link it to the new result; that link is speculation.</li>
+            <li><time>Late November</time>A cryptographer publishes a SHA3-256 hash as a commitment. A researcher finds a paper title that hashes to it.</li>
+            <li><time>Late November</time>A rumour spreads that RSA-2048 is broken. The title points at lattices instead.</li>
+            <li><time>30 November</time>Reuters, citing three sources: an announcement on post-quantum encryption is being prepared and could come today.</li>
+          </ol>
+        </div>
+        <div class="tl next">
+          <div class="here"><b>You are here</b><p>No paper. No statement from Anthropic, NIST, the IETF or the CFRG. No demonstrated attack, and no advice from anyone to switch post-quantum or hybrid key exchange off.</p></div>
+          <h3>Likely next</h3>
+          <ol>
+            <li><time>Hours to days</time>The announcement and the paper. Only then is it clear whether the leaked title is the real one.</li>
+            <li><time>Days to weeks</time>Cryptographers check the proof. In 2024 it took eight days to find the flaw in a similar claim.</li>
+            <li><time>Weeks</time>If it survives: concrete estimates of qubits and running time, and statements from NIST, the IETF and national agencies.</li>
+            <li><time>Months and longer</time>New parameters or other foundations. Code-based HQC and hash-based SLH-DSA are the ones already standardised or selected.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tl-grid t-k">
+        <div class="tl past">
+          <h3>So far</h3>
+          <ol>
+            <li><time>A few years ago</time>The world's lock-makers picked a new kind of lock, built on a puzzle about a huge field of dots. Browsers started using it next to the old lock.</li>
+            <li><time>This summer</time>Anthropic said its AI, Claude, helped find weak spots in two other locks.</li>
+            <li><time>Late November</time>Someone posted a fingerprint of a science paper's title, before the paper itself. Later, a clever person guessed a title that makes the same fingerprint. It is about the dot-field puzzle.</li>
+            <li><time>A rumour</time>Some people said the old locks that protect money were broken. The title says otherwise.</li>
+            <li><time>Today</time>A news agency says Anthropic will share news about the new locks.</li>
+          </ol>
+        </div>
+        <div class="tl next">
+          <div class="here"><b>You are here</b><p>Nobody has shown the trick. Nobody has said "switch the new lock off". Everybody is waiting.</p></div>
+          <h3>What comes next</h3>
+          <ol>
+            <li><time>Soon</time>The paper comes out and everyone can read it.</li>
+            <li><time>Days or weeks</time>Many maths experts hunt for a mistake in it.</li>
+            <li><time>If it holds up</time>They work out how big the trick is, and whether it needs a computer that does not exist yet.</li>
+            <li><time>After that</time>Lock-makers change the recipe, or use a different kind of lock.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 1 · handshake -->
-<section id="s1" data-name="The handshake">
+<section id="s1" data-name="The handshake" data-name-k="Two locks">
   <div class="wrap">
     <div>
-      <h2>Your browser already bets on a lattice</h2>
-      <p class="lede">Open a site today and the key exchange is most likely <code>X25519MLKEM768</code>: two key agreements run side by side, both secrets fed into one HKDF.</p>
-      <p>The <span class="b">elliptic-curve half</span> is the Diffie-Hellman you know. A large quantum computer breaks it with Shor's algorithm. The <span class="y">lattice half</span>, ML-KEM, exists because no quantum algorithm was known to break it.</p>
-      <p>An attacker needs <strong>both</strong> secrets. That is the whole point of hybrid, and the reason people record traffic now to decrypt it later.</p>
-      <p class="aside">Tick the boxes. Find the one combination that opens the session.</p>
+      <div class="t-n">
+        <h2>Your browser already bets on a lattice</h2>
+        <p class="lede">Open a site today and the key exchange is most likely <code>X25519MLKEM768</code>: two key agreements run side by side, both secrets fed into one HKDF.</p>
+        <p>The <span class="b">elliptic-curve half</span> is the Diffie-Hellman you know. A large quantum computer breaks it with Shor's algorithm. The <span class="y">lattice half</span>, ML-KEM, exists because no quantum algorithm was known to break it.</p>
+        <p>An attacker needs <strong>both</strong> secrets. That is the whole point of hybrid, and the reason people record traffic now to decrypt it later.</p>
+        <p class="aside">Tick the boxes. Find the one combination that opens the session.</p>
+      </div>
+      <div class="t-k">
+        <h2>Two locks are better than one</h2>
+        <p class="lede">When you open a website, your computer and the website must agree on a secret key. A nosy person can hear everything they say, and still must not learn the key.</p>
+        <p>Picture two friends mixing paint. Each adds a private colour to one shared bucket and passes it on. A spy who only sees the buckets cannot unmix the paint. Computers do the same thing with numbers.</p>
+        <p>Today they do it twice, with two different locks. The <span class="b">blue lock</span> is the old kind. The <span class="y">yellow lock</span> is the new kind, made to hold against the computers of the future. A burglar must open <strong>both</strong>.</p>
+        <p class="aside">Tick the boxes to see when both locks fail.</p>
+      </div>
     </div>
     <div class="hs" id="hs">
       <div>
-        <div class="msg-h"><b>ClientHello</b><span>key_share, 1216 bytes</span></div>
-        <div class="bar"><div class="seg m" style="flex:1184" data-part="m">ML-KEM-768 public key, 1184 bytes</div><div class="seg x" style="flex:32" data-part="x" title="X25519 share, 32 bytes"></div></div>
-        <div class="sliver" data-part="x">X25519 share, 32 bytes</div>
+        <div class="msg-h"><b><span class="t-n">ClientHello</span><span class="t-k">Your computer sends</span></b><span class="t-n">key_share, 1216 bytes</span><span class="t-k">two locks</span></div>
+        <div class="bar"><div class="seg m" style="flex:1184" data-part="m"><span class="t-n">ML-KEM-768 public key, 1184 bytes</span><span class="t-k">yellow lock, the new kind (big)</span></div><div class="seg x" style="flex:32" data-part="x"></div></div>
+        <div class="sliver" data-part="x"><span class="t-n">X25519 share, 32 bytes</span><span class="t-k">blue lock, the old kind (tiny)</span></div>
       </div>
       <div>
-        <div class="msg-h"><b>ServerHello</b><span>key_share, 1120 bytes</span></div>
-        <div class="bar"><div class="seg m" style="flex:1088" data-part="m">ML-KEM-768 ciphertext, 1088 bytes</div><div class="seg x" style="flex:32" data-part="x" title="X25519 share, 32 bytes"></div></div>
+        <div class="msg-h"><b><span class="t-n">ServerHello</span><span class="t-k">The website answers</span></b><span class="t-n">key_share, 1120 bytes</span><span class="t-k">two locks</span></div>
+        <div class="bar"><div class="seg m" style="flex:1088" data-part="m"><span class="t-n">ML-KEM-768 ciphertext, 1088 bytes</span><span class="t-k">yellow lock, closed</span></div><div class="seg x" style="flex:32" data-part="x"></div></div>
       </div>
       <div class="mix">
-        <div class="sec m" data-part="m"><b>lattice secret</b>32 bytes from ML-KEM</div>
+        <div class="sec m" data-part="m"><b><span class="t-n">lattice secret</span><span class="t-k">yellow secret</span></b><span class="t-n">32 bytes from ML-KEM</span><span class="t-k">from the new lock</span></div>
         <div class="op">‖</div>
-        <div class="sec x" data-part="x"><b>curve secret</b>32 bytes from X25519</div>
+        <div class="sec x" data-part="x"><b><span class="t-n">curve secret</span><span class="t-k">blue secret</span></b><span class="t-n">32 bytes from X25519</span><span class="t-k">from the old lock</span></div>
         <div class="op arrow">→</div>
-        <div class="keys" id="hs-keys"><b>HKDF</b>session keys</div>
+        <div class="keys" id="hs-keys"><b><span class="t-n">HKDF</span><span class="t-k">mixed</span></b><span class="t-n">session keys</span><span class="t-k">the secret key</span></div>
       </div>
       <div class="togs">
-        <label class="tog"><input type="checkbox" id="t-q"><span>A large quantum computer exists<small>Shor's algorithm recovers the curve secret.</small></span></label>
-        <label class="tog"><input type="checkbox" id="t-r"><span>The rumoured algorithm is real<small>A quantum computer can also solve the lattice problem.</small></span></label>
+        <label class="tog"><input type="checkbox" id="t-q"><span><span class="t-n">A large quantum computer exists</span><span class="t-k">A giant new kind of computer exists</span><small class="t-n">Shor's algorithm recovers the curve secret.</small><small class="t-k">It can open the old blue lock.</small></span></label>
+        <label class="tog"><input type="checkbox" id="t-r"><span><span class="t-n">The rumoured algorithm is real</span><span class="t-k">The rumoured trick is real</span><small class="t-n">A quantum computer can also solve the lattice problem.</small><small class="t-k">The giant computer can open the yellow lock too.</small></span></label>
       </div>
       <p class="verdict" id="hs-v" aria-live="polite"></p>
     </div>
@@ -292,41 +388,60 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- 2 · LWE -->
-<section id="s2" data-name="Secrets in noise">
+<section id="s2" data-name="Secrets in noise" data-name-k="Treasure in fog">
   <div class="wrap">
     <div>
-      <h2>A secret hidden in noise</h2>
-      <p class="lede">ML-KEM publishes <span class="math">t = A·s + e</span>. The matrix <span class="math">A</span> is public, <span class="math">s</span> is the secret, and <span class="math">e</span> is a little random error.</p>
-      <p>Without <span class="math">e</span> this is Gaussian elimination. With it, you are looking for the lattice point closest to a point that sits slightly off the lattice.</p>
-      <p>Here is that problem in two dimensions. The same dots can be described by a <span class="y">short, square basis</span> or a <span class="p">long, skewed one</span>. Decoding means rounding to the nearest corner of the basis tile, so the shape of the tile decides everything.</p>
-      <p class="aside">Drag the loose point. Then decode it with each basis.</p>
+      <div class="t-n">
+        <h2>A secret hidden in noise</h2>
+        <p class="lede">ML-KEM publishes <span class="math">t = A·s + e</span>. The matrix <span class="math">A</span> is public, <span class="math">s</span> is the secret, and <span class="math">e</span> is a little random error.</p>
+        <p>Without <span class="math">e</span> this is Gaussian elimination. With it, you are looking for the lattice point closest to a point that sits slightly off the lattice.</p>
+        <p>Here is that problem in two dimensions. The same dots can be described by a <span class="y">short, square basis</span> or a <span class="p">long, skewed one</span>. Decoding means rounding to the nearest corner of the basis tile, so the shape of the tile decides everything.</p>
+        <p class="aside">Drag the loose point. Then decode it with each basis.</p>
+      </div>
+      <div class="t-k">
+        <h2>Finding treasure in the fog</h2>
+        <p class="lede">Imagine a field with pegs in neat rows. Someone buries treasure next to one peg, and tells you the spot only roughly, through fog. Your job: say which peg.</p>
+        <p>The pegs never move, but you can read the field with different maps. A <span class="y">neat, square map</span> makes the right peg easy to see. A <span class="p">stretched, skewed map</span> makes you pick the wrong one.</p>
+        <p>The owner of the lock has the neat map. Everybody else only gets the stretched one.</p>
+        <p class="aside">Drag the loose dot, then try each map.</p>
+      </div>
     </div>
     <div>
       <svg id="lat1" class="fig lat lite" viewBox="0 0 560 400" role="img" aria-label="Lattice with a draggable target point"></svg>
       <div class="row">
-        <button class="btn" data-basis="sk" aria-pressed="true">Decode with the short basis</button>
-        <button class="btn" data-basis="pk" aria-pressed="false">Decode with the skewed basis</button>
+        <button class="btn" data-basis="sk" aria-pressed="true"><span class="t-n">Decode with the short basis</span><span class="t-k">Use the neat map</span></button>
+        <button class="btn" data-basis="pk" aria-pressed="false"><span class="t-n">Decode with the skewed basis</span><span class="t-k">Use the stretched map</span></button>
       </div>
       <p class="verdict" id="lat1-v" aria-live="polite"></p>
-      <p class="cap">A cartoon. ML-KEM-768 works in 768 dimensions modulo 3329, with every error coefficient between −2 and 2.</p>
+      <p class="cap t-n">A cartoon. ML-KEM-768 works in 768 dimensions modulo 3329, with every error coefficient between −2 and 2.</p>
+      <p class="cap t-k">A cartoon with two directions. The real lock has about 768 directions, and the fog is a few tiny nudges.</p>
     </div>
   </div>
 </section>
 
 <!-- 3 · reduction -->
-<section id="s3" data-name="The attack">
+<section id="s3" data-name="The attack" data-name-k="The burglar's trick">
   <div class="wrap">
     <div>
-      <h2>Every attack is the same attack</h2>
-      <p class="lede">Turn the skewed basis into a short one and the noise stops protecting anything. This is lattice reduction.</p>
-      <p>In two dimensions Gauss solved it around 1800: subtract a multiple of the shorter vector from the longer, swap, repeat.</p>
-      <p>In hundreds of dimensions the best known method, BKZ, has to find shortest vectors in blocks of size <span class="math">β</span>, and that inner step costs about <span class="math">2<sup>0.292·β</sup></span>. For ML-KEM-768, <span class="math">β ≈ 625</span>.</p>
-      <p>A quantum computer only improves the exponent to <span class="math">0.265·β</span>. <strong>Quantum barely helps.</strong> That one fact is why lattices became the post-quantum standard.</p>
+      <div class="t-n">
+        <h2>Every attack is the same attack</h2>
+        <p class="lede">Turn the skewed basis into a short one and the noise stops protecting anything. This is lattice reduction.</p>
+        <p>In two dimensions Gauss solved it around 1800: subtract a multiple of the shorter vector from the longer, swap, repeat.</p>
+        <p>In hundreds of dimensions the best known method, BKZ, has to find shortest vectors in blocks of size <span class="math">β</span>, and that inner step costs about <span class="math">2<sup>0.292·β</sup></span>. For ML-KEM-768, <span class="math">β ≈ 625</span>.</p>
+        <p>A quantum computer only improves the exponent to <span class="math">0.265·β</span>. <strong>Quantum barely helps.</strong> That one fact is why lattices became the post-quantum standard.</p>
+      </div>
+      <div class="t-k">
+        <h2>The burglar's only trick</h2>
+        <p class="lede">To open the lock, a burglar must turn the stretched map into a neat one. Then the fog stops mattering.</p>
+        <p>In a flat field that is easy. A mathematician called Gauss showed how around 1800: make the long arrow shorter by taking away copies of the short one.</p>
+        <p>In a field with hundreds of directions it takes so many steps that all the computers on Earth would not finish in the lifetime of the universe. Even the giant new kind of computer only helps a tiny bit.</p>
+        <p><strong>That is why this kind of lock was chosen to protect us from the computers of the future.</strong></p>
+      </div>
     </div>
     <div>
       <svg id="lat2" class="fig lat lite" viewBox="0 0 560 400" role="img" aria-label="Lattice basis being reduced step by step"></svg>
       <div class="row">
-        <button class="btn" id="red-step">Reduce one step</button>
+        <button class="btn" id="red-step"><span class="t-n">Reduce one step</span><span class="t-k">Straighten one step</span></button>
         <button class="btn" id="red-reset">Start over</button>
       </div>
       <div class="log" id="red-log" aria-live="polite"></div>
@@ -335,30 +450,43 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- 4 · the title -->
-<section id="s4" data-name="The leaked title">
+<section id="s4" data-name="The leaked title" data-name-k="The mystery label">
   <div class="wrap">
     <div>
-      <h2>Read the title like a diff</h2>
-      <p>This is the title reported to match a hash that was published in advance. Nobody has confirmed it. Each phrase lines up with something in ML-KEM.</p>
+      <h2 class="t-n">Read the title like a diff</h2>
+      <h2 class="t-k">Reading the mystery label</h2>
+      <p class="t-n">This is the title reported to match a hash that was published in advance. Nobody has confirmed it. Each phrase lines up with something in ML-KEM.</p>
+      <p class="t-k">Someone published a fingerprint of the paper's title before the paper. A clever person guessed a matching title. Nobody has confirmed it. Tap the parts to see what they mean.</p>
       <p class="title-q" id="tq"></p>
       <div class="note-box" id="tn" aria-live="polite"></div>
     </div>
     <div class="cols">
       <div class="known">
-        <h3>Reported</h3>
-        <ul>
+        <h3 class="t-n">Reported</h3><h3 class="t-k">What people say</h3>
+        <ul class="t-n">
           <li>Reuters, citing three sources: Anthropic is preparing an announcement about the security of post-quantum encryption.</li>
           <li>A paper title matches a SHA3-256 hash published beforehand. The Block verified the match.</li>
           <li>The cryptographer who published the hash says RSA and elliptic curves are not affected.</li>
         </ul>
+        <ul class="t-k">
+          <li>A news agency says three people told it that Anthropic will announce something about how safe the new locks are.</li>
+          <li>The title fingerprint matched, and a news site checked that.</li>
+          <li>The person who posted the fingerprint says the old locks are not the target.</li>
+        </ul>
       </div>
       <div class="unknown">
-        <h3>Not known</h3>
-        <ul>
+        <h3 class="t-n">Not known</h3><h3 class="t-k">Nobody knows yet</h3>
+        <ul class="t-n">
           <li>Whether a paper with this title exists, and whether its proof holds.</li>
           <li>The exponent, the constants, and the number of qubits.</li>
           <li>Which parameter sets fall, if any.</li>
           <li>Whether a model found it, helped find it, or checked it.</li>
+        </ul>
+        <ul class="t-k">
+          <li>Whether the paper is real, and whether its maths is right.</li>
+          <li>How big the shortcut is.</li>
+          <li>Which locks, if any, would get weaker.</li>
+          <li>How it was found, and whether an AI helped.</li>
         </ul>
       </div>
     </div>
@@ -366,45 +494,71 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- 5 · how bad -->
-<section id="s5" data-name="How bad">
+<section id="s5" data-name="How bad" data-name-k="Mountain or hill">
   <div class="wrap">
     <div>
-      <h2>Exponential was the moat</h2>
-      <p class="lede">Today the best quantum attack on ML-KEM grows <span class="y">exponentially</span> with the dimension. Quasi-polynomial means roughly <span class="math p">2<sup>c·(log n)²</sup></span>, and that curve goes flat.</p>
-      <p>Nobody outside knows <span class="math">c</span>. Slide it and watch what each value would do to the three ML-KEM parameter sets. A flat curve also means bigger keys stop being a fix.</p>
-      <ul class="scope">
-        <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>In scope if the title is accurate:</strong> ML-KEM and ML-DSA. Both are small-rank module lattices over this exact ring.</span></li>
-        <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.600c-1 .600-1.5 1.2-1.5 2.400M10 16v.500"/></svg><span><strong>Unclear:</strong> FN-DSA (Falcon), whose NTRU lattice is a rank-2 module over the same ring, and unstructured schemes such as FrodoKEM.</span></li>
-        <li><svg viewBox="0 0 20 20" stroke="#f3d77a"><path d="M3.5 10.500l4.5 4.5 8.5-10"/></svg><span><strong>Untouched:</strong> SLH-DSA (hashes), HQC and Classic McEliece (codes), AES and SHA.</span></li>
-      </ul>
+      <div class="t-n">
+        <h2>Exponential was the moat</h2>
+        <p class="lede">Today the best quantum attack on ML-KEM grows <span class="y">exponentially</span> with the dimension. Quasi-polynomial means roughly <span class="math p">2<sup>c·(log n)²</sup></span>, and that curve goes flat.</p>
+        <p>Nobody outside knows <span class="math">c</span>. Slide it and watch what each value would do to the three ML-KEM parameter sets. A flat curve also means bigger keys stop being a fix.</p>
+        <ul class="scope">
+          <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>In scope if the title is accurate:</strong> ML-KEM and ML-DSA. Both are small-rank module lattices over this exact ring.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>Unclear:</strong> FN-DSA (Falcon), whose NTRU lattice is a rank-2 module over the same ring, and unstructured schemes such as FrodoKEM.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#f3d77a"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg><span><strong>Untouched:</strong> SLH-DSA (hashes), HQC and Classic McEliece (codes), AES and SHA.</span></li>
+        </ul>
+      </div>
+      <div class="t-k">
+        <h2>A mountain or a hill?</h2>
+        <p class="lede">Right now, cracking the yellow lock is like climbing a mountain that gets much taller with every step. A trick called <span class="p">quasi-polynomial</span> would turn the mountain into a gentle hill.</p>
+        <p>Nobody outside knows how gentle. Slide it and see what happens to the three sizes of the lock. A gentle hill also means that making the lock bigger would not help much.</p>
+        <ul class="scope">
+          <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>Might be affected:</strong> the yellow lock, and the signing stamp built the same way.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>Not sure:</strong> a cousin lock called Falcon, and a few other relatives.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#f3d77a"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg><span><strong>Not affected:</strong> locks built from other puzzles, like fingerprints (hashes) and secret codes.</span></li>
+        </ul>
+      </div>
     </div>
     <div>
       <svg id="chart" class="fig chart lite" viewBox="0 0 560 380" role="img" aria-label="Attack cost against lattice dimension"></svg>
-      <div class="slider"><span>flatter</span><input type="range" id="c" min="0.3" max="2.4" step="0.05" value="1" aria-label="Constant c in the quasi-polynomial exponent"><span>steeper</span></div>
+      <div class="slider"><span class="t-n">flatter</span><span class="t-k">gentler</span><input type="range" id="c" min="0.3" max="2.4" step="0.05" value="1" aria-label="Constant c in the quasi-polynomial exponent"><span class="t-n">steeper</span><span class="t-k">steeper</span></div>
       <div class="read" id="read"></div>
-      <p class="cap">Yellow: published quantum core-SVP estimates for Kyber. Pink: an illustration of the curve's shape, not a claim about the paper. Both need a fault-tolerant quantum computer that does not exist.</p>
+      <p class="cap t-n">Yellow: published quantum core-SVP estimates for Kyber. Pink: an illustration of the curve's shape, not a claim about the paper. Both need a fault-tolerant quantum computer that does not exist.</p>
+      <p class="cap t-k">Yellow line: how hard the lock is today. Pink line: what a shortcut could look like. Only an illustration, not from the paper. Both need the giant computer, which does not exist yet.</p>
     </div>
   </div>
 </section>
 
 <!-- 6 · monday -->
-<section id="s6" data-name="On Monday">
+<section id="s6" data-name="On Monday" data-name-k="What next">
   <div class="wrap">
     <div>
-      <h2>What to do on Monday</h2>
-      <ol class="todo">
+      <h2 class="t-n">What to do on Monday</h2>
+      <h2 class="t-k">What <span style="white-space:nowrap">grown-ups</span> do next</h2>
+      <ol class="todo t-n">
         <li><b>Leave hybrid switched on.</b><span>Without a quantum computer the attack cannot run, and X25519 still stands. Removing ML-KEM gains nothing.</span></li>
         <li><b>Stop treating recorded traffic as safe.</b><span>If the result holds, harvest-now-decrypt-later is back for everything that relied on ML-KEM for long-term secrecy.</span></li>
         <li><b>Find where you run ML-KEM alone.</b><span>Pure post-quantum deployments have no second lock. Those are the ones to list first.</span></li>
         <li><b>Make the algorithm a config value.</b><span>The next key exchange may be built on codes, the next signature on hashes. Swapping should be a deploy, not a project.</span></li>
       </ol>
+      <ol class="todo t-k">
+        <li><b>Keep both locks on.</b><span>The giant computer is not here, and the blue lock still works. Switching the yellow lock off gains nothing.</span></li>
+        <li><b>Remember that secrets can be saved.</b><span>Someone could record a chat today and try to open it years later. If the trick is real, that matters for secrets that must last.</span></li>
+        <li><b>Find places with only one lock.</b><span>They have no second lock to fall back on, so check them first.</span></li>
+        <li><b>Make locks easy to swap.</b><span>The next lock may come from a different puzzle. Changing it should be easy.</span></li>
+      </ol>
     </div>
     <div>
-      <p class="aside" style="margin:0 0 22px">Then wait for the paper. We have been here before, both ways.</p>
-      <div class="prec">
+      <p class="aside t-n" style="margin:0 0 22px">Then wait for the paper. We have been here before, both ways.</p>
+      <p class="aside t-k" style="margin:0 0 22px">Then wait for the paper. Rumours have been right and wrong before.</p>
+      <div class="prec t-n">
         <div><b>2022: SIKE, a real break</b><p>A NIST fourth-round candidate, broken on one laptop core in about an hour by an attack that used mathematics published in 1997.</p></div>
         <div><b>2022: Rainbow, a real break</b><p>A signature finalist. Key recovery in a weekend on a laptop.</p></div>
         <div><b>2024: a quantum algorithm for LWE, withdrawn</b><p>A claimed polynomial-time quantum attack on lattice problems. Readers found a bug in a step of the algorithm within eight days.</p></div>
+      </div>
+      <div class="prec t-k">
+        <div><b>2022: a lock that broke</b><p>A lock that was nearly chosen turned out to be weak. One ordinary computer opened it in about an hour.</p></div>
+        <div><b>2022: another lock that broke</b><p>A signing stamp that reached the final round. Opened in a weekend on a laptop.</p></div>
+        <div><b>2024: a claim that was wrong</b><p>Someone claimed a quick trick for this puzzle. Other experts found a mistake in about a week, and the claim was withdrawn.</p></div>
       </div>
       <p class="src">Based on reporting by Reuters, The Block and others on 30 November 2026, none of it confirmed by a published paper. Sizes follow FIPS 203 and the X25519MLKEM768 TLS group. Security figures are the core-SVP estimates from the Kyber round-3 specification.</p>
     </div>
@@ -414,6 +568,10 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </main>
 
 <nav aria-label="Sections">
+  <div class="track" role="group" aria-label="Story">
+    <button type="button" data-set="nerd" aria-pressed="true"><span class="long">For programmers</span><span class="short">Dev</span></button>
+    <button type="button" data-set="kid" aria-pressed="false"><span class="long">Explain like I'm five</span><span class="short">ELI5</span></button>
+  </div>
   <button class="step" id="prev" aria-label="Previous section">‹</button>
   <div class="dots" id="dots"></div>
   <span class="where" id="where"></span>
@@ -425,6 +583,12 @@ const NS='http://www.w3.org/2000/svg';
 const $=s=>document.querySelector(s);
 const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const html=document.documentElement,onTrack=[];
+const kid=()=>html.dataset.track==='kid',tx=(n,k)=>kid()?k:n;
+(function(){let t=null;
+  try{const q=new URLSearchParams(location.search).get('track');if(q==='eli5'||q==='kid')t='kid';else if(q==='nerd'||q==='dev')t='nerd'}catch(e){}
+  if(!t){try{t=localStorage.getItem('track')}catch(e){}}
+  html.dataset.track=t==='kid'?'kid':'nerd'})();
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1], len=a=>Math.hypot(a[0],a[1]);
 
 function arrow(g,o,v,cls){
@@ -451,18 +615,18 @@ function arrow(g,o,v,cls){
 (function(){
   const q=$('#t-q'),r=$('#t-r'),v=$('#hs-v'),hs=$('#hs');
   const txt={
-    '00':['good','Today. Nobody can compute either secret, so the session is protected twice.'],
-    '10':['good','Shor recovers the curve secret. The lattice secret holds, half of HKDF\'s input stays unknown, and the session stays closed. This is the future post-quantum cryptography was built for.'],
-    '01':['','The algorithm exists on paper, but it needs a machine nobody has. Both secrets hold. Nothing changes today.'],
-    '11':['bad','One machine recovers both secrets. Every session recorded since the day hybrid shipped opens.']};
+    '00':['good','Today. Nobody can compute either secret, so the session is protected twice.','Today. Nobody can open either lock, so everything is safe twice over.'],
+    '10':['good','Shor recovers the curve secret. The lattice secret holds, half of HKDF\'s input stays unknown, and the session stays closed. This is the future post-quantum cryptography was built for.','The giant computer opens the blue lock, but the yellow lock still holds. That is exactly why it was added.'],
+    '01':['','The algorithm exists on paper, but it needs a machine nobody has. Both secrets hold. Nothing changes today.','The trick works on paper, but nobody has the giant computer. Both locks hold.'],
+    '11':['bad','One machine recovers both secrets. Every session recorded since the day hybrid shipped opens.','Both locks open. Everything that was recorded earlier could be read.']};
   function upd(){
     const Q=q.checked,R=r.checked,bx=Q,bm=Q&&R;
     hs.querySelectorAll('[data-part=x]').forEach(e=>e.dataset.broken=bx?1:0);
     hs.querySelectorAll('[data-part=m]').forEach(e=>e.dataset.broken=bm?1:0);
     $('#hs-keys').dataset.broken=bx&&bm?1:0;
-    const [c,t]=txt[(Q?'1':'0')+(R?'1':'0')];v.className='verdict '+c;v.textContent=t;
+    const [c,tn,tk]=txt[(Q?'1':'0')+(R?'1':'0')];v.className='verdict '+c;v.textContent=tx(tn,tk);
   }
-  q.onchange=r.onchange=upd;upd();
+  q.onchange=r.onchange=upd;onTrack.push(upd);upd();
 })();
 
 /* ── lattice widgets ── */
@@ -506,14 +670,14 @@ function lattice(svg,onChange){
   const L=lattice($('#lat1'),(ok,d)=>{
     v.className='verdict '+(ok?'good':'bad');
     v.textContent=ok
-      ?(basis==='sk'?'Correct. The tile is small and square, so rounding lands on the nearest dot.':'Correct this time. Move the point a little and the long tile will miss.')
-      :'Wrong dot. The tile is so long and thin that rounding lands '+d+' steps away from the point. The right answer is the dashed circle.';
+      ?(basis==='sk'?tx('Correct. The tile is small and square, so rounding lands on the nearest dot.','Right peg! With the neat map the nearest peg is easy to see.'):tx('Correct this time. Move the point a little and the long tile will miss.','Right, but only by luck. Nudge the dot a little and the stretched map will fail.'))
+      :tx('Wrong dot. The tile is so long and thin that rounding lands '+d+' steps away from the point. The right answer is the dashed circle.','Wrong peg! The stretched map points to a peg '+d+' steps away. The right one is the dashed circle.');
   });
   document.querySelectorAll('[data-basis]').forEach(b=>b.onclick=()=>{
     basis=b.dataset.basis;document.querySelectorAll('[data-basis]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     Object.assign(L.st,basis==='sk'?{b1:G1,b2:G2,cls:'sk'}:{b1:P1,b2:P2,cls:'pk'});L.render();
   });
-  L.render();
+  onTrack.push(()=>L.render());L.render();
 })();
 
 (function(){
@@ -522,8 +686,8 @@ function lattice(svg,onChange){
   function show(){
     log.replaceChildren();
     const l=lines.slice(-2);
-    if(!steps)l.push('The attacker starts with the public, skewed basis. It decodes the point '+(lastOk?'correctly here, but only by luck.':'wrongly.'));
-    l.forEach(t=>{const s=document.createElement('span');s.textContent=t;log.append(s)});
+    if(!steps)l.push([ 'The attacker starts with the public, skewed basis. It decodes the point '+(lastOk?'correctly here, but only by luck.':'wrongly.'), 'The burglar starts with the stretched map and picks the '+(lastOk?'right peg, but only by luck.':'wrong peg.')]);
+    l.forEach(t=>{const s=document.createElement('span');s.textContent=tx(t[0],t[1]);log.append(s)});
   }
   const done=(b1,b2)=>{if(len(b2)<len(b1))[b1,b2]=[b2,b1];return Math.round(dot(b1,b2)/dot(b1,b1))===0};
   function reset(){Object.assign(L.st,{b1:P1,b2:P2,cls:'pk'});steps=0;lines=[];btn.disabled=false;L.render()}
@@ -531,27 +695,30 @@ function lattice(svg,onChange){
     if(busy)return;let{b1,b2}=L.st;
     if(len(b2)<len(b1))[b1,b2]=[b2,b1];
     const m=Math.round(dot(b1,b2)/dot(b1,b1)),nb=add(b2,mul(b1,-m)),from=b2;steps++;
-    lines.push(`Step ${steps}: long vector − ${m<0?'('+m+')':m} × short vector. Length ${Math.round(len(from))} → ${Math.round(len(nb))}.`);
-    const fin=()=>{L.st.b1=b1;L.st.b2=nb;if(done(b1,nb)){L.st.cls='sk';btn.disabled=true;lines.push(`Reduced in ${steps} steps. The attacker now decodes exactly like the key holder.`)}busy=false;L.render()};
+    lines.push([`Step ${steps}: long vector − ${m<0?'('+m+')':m} × short vector. Length ${Math.round(len(from))} → ${Math.round(len(nb))}.`,`Step ${steps}: made the long arrow shorter (${Math.round(len(from))} → ${Math.round(len(nb))}).`]);
+    const fin=()=>{L.st.b1=b1;L.st.b2=nb;if(done(b1,nb)){L.st.cls='sk';btn.disabled=true;lines.push([`Reduced in ${steps} steps. The attacker now decodes exactly like the key holder.`,`Done in ${steps} steps. The map is neat now, so the burglar finds the right peg too.`])}busy=false;L.render()};
     if(still){fin();return}
     busy=true;L.st.b1=b1;const t0=performance.now();
     (function tick(now){const k=Math.min(1,(now-t0)/650),e=k*k*(3-2*k);L.st.b2=add(from,mul(add(nb,mul(from,-1)),e));L.render();k<1?requestAnimationFrame(tick):fin()})(t0);
   }
-  btn.onclick=step;$('#red-reset').onclick=reset;reset();
+  btn.onclick=step;$('#red-reset').onclick=reset;onTrack.push(show);reset();
 })();
 
 /* ── title dissection ── */
 (function(){
   const parts=[
-    ['Quasi-polynomial','Quasi-polynomial','Running time around 2 to the power (log n)², between polynomial and exponential. Every known attack on these lattices, classical or quantum, is exponential. This phrase is the whole story.'],
-    [' quantum algorithms','quantum algorithms','It runs on a fault-tolerant quantum computer. No classical attacker gains anything, and nothing breaks until such a machine exists. It also means the "post-quantum" label is what is in question.'],
+    ['Quasi-polynomial','Quasi-polynomial','Running time around 2 to the power (log n)², between polynomial and exponential. Every known attack on these lattices, classical or quantum, is exponential. This phrase is the whole story.','Quasi-polynomial|A very fast kind of shortcut. Today the lock gets much, much harder to crack with every extra direction. This shortcut would make it gentle. That is the big claim.'],
+    [' quantum algorithms','quantum algorithms','It runs on a fault-tolerant quantum computer. No classical attacker gains anything, and nothing breaks until such a machine exists. It also means the "post-quantum" label is what is in question.','Quantum algorithms|A recipe for the giant new kind of computer. It would not help a normal computer, and the giant computer does not exist yet.'],
     [' for integral lattices and ',null],
-    ['module lattices of small rank','module lattices of small rank','ML-KEM builds its lattice from a k × k matrix of polynomials, with k = 2, 3 or 4 for the three security levels. That is a module lattice of small rank. ML-DSA uses the same construction with slightly larger k.'],
+    ['module lattices of small rank','module lattices of small rank','ML-KEM builds its lattice from a k × k matrix of polynomials, with k = 2, 3 or 4 for the three security levels. That is a module lattice of small rank. ML-DSA uses the same construction with slightly larger k.','Module lattices of small rank|The exact kind of dot field the yellow lock uses. It is built from only a few directions at a time.'],
     [' over ',null],
-    ['power-of-two cyclotomic rings','power-of-two cyclotomic rings','The polynomials live in ℤ[x] / (x²⁵⁶ + 1). 256 is a power of two, which makes multiplication fast through the NTT. Cryptographers have worried for fifteen years that this extra structure could be exploited.']];
+    ['power-of-two cyclotomic rings','power-of-two cyclotomic rings','The polynomials live in ℤ[x] / (x²⁵⁶ + 1). 256 is a power of two, which makes multiplication fast through the NTT. Cryptographers have worried for fifteen years that this extra structure could be exploited.','Power-of-two cyclotomic rings|The special number system the lock calculates in. Its tidy shape makes the lock fast, and experts have worried for years that the tidiness could be a weakness.']];
   const tq=$('#tq'),tn=$('#tn'),btns=[];
-  function pick(i){btns.forEach(([b,j])=>b.setAttribute('aria-pressed',j===i));
-    tn.innerHTML='';const h=document.createElement('h3');h.textContent=parts[i][1];const p=document.createElement('p');p.textContent=parts[i][2];tn.append(h,p)}
+  let sel=0;
+  function pick(i){sel=i;btns.forEach(([b,j])=>b.setAttribute('aria-pressed',j===i));
+    const pr=parts[i],[hk,pk]=pr[3].split('|');
+    tn.innerHTML='';const h=document.createElement('h3');h.textContent=tx(pr[1],hk);const p=document.createElement('p');p.textContent=tx(pr[2],pk);tn.append(h,p)}
+  onTrack.push(()=>pick(sel));
   tq.append('“');
   parts.forEach(([t,k],i)=>{if(k==null){tq.append(t);return}
     if(t[0]===' ')tq.append(' ');const b=document.createElement('button');b.textContent=t.trim();b.onclick=()=>pick(i);tq.append(b);btns.push([b,i])});
@@ -594,18 +761,40 @@ function lattice(svg,onChange){
 (function(){
   const secs=[...document.querySelectorAll('section')],dots=$('#dots'),where=$('#where');let cur=0;
   secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}. ${s.dataset.name}`);b.title=s.dataset.name;b.append(document.createElement('i'));b.onclick=()=>go(i);dots.append(b)});
-  function mark(i){cur=i;[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=secs[i].dataset.name;$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
-  function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'});mark(i)}
+  const nm=s=>tx(s.dataset.name,s.dataset.nameK||s.dataset.name);
+  function labels(){[...dots.children].forEach((b,j)=>{b.setAttribute('aria-label',`${j+1}. ${nm(secs[j])}`);b.title=nm(secs[j])});where.textContent=nm(secs[cur])}
+  function mark(i){cur=i;[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=nm(secs[i]);$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
+  function go(i){i=Math.max(0,Math.min(secs.length-1,i));
+    const top=secs[i].getBoundingClientRect().top+scrollY;
+    scrollTo({top,behavior:still?'auto':'smooth'});mark(i)}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(secs.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
   secs.forEach(s=>io.observe(s));
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+  // A slide much taller than the window (phones) scrolls normally first; otherwise up and down step slides.
+  const room=dir=>{const r=secs[cur].getBoundingClientRect();return dir>0?r.bottom-innerHeight>90:r.top<-90};
   addEventListener('keydown',e=>{
-    if(e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;
+    if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;const t=e.target,k=e.key;
     if(t.matches&&t.matches('input[type=range]'))return;
-    if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!t.matches('button,input,label'))){go(cur+1);e.preventDefault()}
-    else if(['ArrowLeft','PageUp'].includes(e.key)){go(cur-1);e.preventDefault()}
+    const typing=t.matches&&t.matches('button,input,label');
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!typing&&!e.shiftKey)){go(cur+1);e.preventDefault()}
+    else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&!typing&&e.shiftKey)){go(cur-1);e.preventDefault()}
+    else if(k==='ArrowDown'){if(!room(1)){go(cur+1);e.preventDefault()}}
+    else if(k==='ArrowUp'){if(!room(-1)){go(cur-1);e.preventDefault()}}
+    else if(k==='Home'){go(0);e.preventDefault()}
+    else if(k==='End'){go(secs.length-1);e.preventDefault()}
   });
-  mark(0);
+  function setTrack(t){
+    html.dataset.track=t;
+    document.querySelectorAll('.track [data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===t));
+    try{localStorage.setItem('track',t)}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set('track',t==='kid'?'eli5':'nerd');history.replaceState(null,'',u)}catch(e){}
+    labels();onTrack.forEach(f=>f());
+    secs[cur].scrollIntoView({block:'start'});
+  }
+  document.querySelectorAll('.track [data-set]').forEach(b=>b.onclick=()=>setTrack(b.dataset.set));
+  addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.matches&&e.target.matches('textarea,input[type=text],input[type=search]'))){setTrack(kid()?'nerd':'kid');e.preventDefault()}});
+  document.querySelectorAll('.track [data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===html.dataset.track));
+  labels();mark(0);
 })();
 </script>
 </body>
