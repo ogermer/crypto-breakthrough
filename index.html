@@ -296,6 +296,14 @@ html[data-track=short] section:not(.t-s){display:none!important}
 @keyframes ship{from{transform:translateX(0)}to{transform:translateX(250px)}}
 .r5-state{font:italic 18px var(--serif)}
 
+/* footer below the last page */
+.foot{border-top:1.5px dashed rgba(238,240,230,.25);padding:44px max(clamp(20px,5vw,72px),calc((100% - 1200px)/2)) 104px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;max-width:1200px}
+.foot a{color:var(--chalk);text-decoration:underline;text-decoration-color:rgba(238,240,230,.45);text-underline-offset:3px}
+.foot a:hover{text-decoration-color:var(--chalk)}
+.foot .privacy{margin-top:16px;font-size:13px;color:var(--dust);max-width:70ch}
+.foot .privacy a{color:var(--chalk)}
+
 /* tracks */
 html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
 html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -308,11 +316,7 @@ html[data-track=kid] .t-n{display:none!important}
 .track button[aria-pressed="true"]{background:var(--chalk);color:#4f3521;border-color:var(--chalk)}
 .track .short{display:none}
 @media (max-width:1100px){.track .long{display:none}.track .short{display:inline}}
-.legal{position:fixed;top:10px;left:10px;display:flex;gap:10px;font-size:12px;background:rgba(29,53,48,.92);padding:7px 10px;border-radius:8px;z-index:6}
-.legal a{color:var(--chalk);opacity:.88;text-decoration:underline;text-decoration-color:rgba(238,240,230,.45);text-underline-offset:3px}
-.legal a:hover{opacity:1;text-decoration-color:var(--chalk)}
-@media (max-width:480px){.track{top:8px;right:8px;gap:4px;padding:4px}.track button{font-size:12.5px;padding:3px 7px}.legal{top:8px;left:8px;gap:7px;font-size:11px;padding:6px 8px}}
-@media (max-width:350px){.legal a:nth-child(3){display:none}}
+@media (max-width:480px){.track{top:8px;right:8px;gap:4px;padding:4px}.track button{font-size:12.5px;padding:3px 7px}}
 .privacy{margin-top:14px;font-size:13px;color:var(--dust);max-width:70ch}
 .privacy a{color:var(--chalk)}
 
@@ -965,7 +969,6 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <div><b>2024: a rumour that was wrong</b><p>Experts found the mistake in about a week.</p></div>
       </div>
       <p class="src">Based on reporting by Reuters, The Block and others on 30 November 2026, none of it confirmed by a published paper. Sizes follow FIPS 203 and the X25519MLKEM768 TLS group. Security figures are the core-SVP estimates from the Kyber round-3 specification.</p>
-      <p class="privacy">Privacy: this page sets no cookies, runs no analytics and loads nothing from other sites. Your choice of story is kept in your browser's local storage and is never sent anywhere. The host, Vercel, logs the technical data needed to deliver the page, such as your IP address. More in the <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a> and the <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener">Impressum</a>.</p>
     </div>
   </div>
 </section>
@@ -1022,7 +1025,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         </ul>
         <p class="fine">These are guesses about the maths. Nobody has opened a lock yet.</p>
       </div>
-      <p class="fine">Source: an AI-written analysis of the leaked title (ChatGPT, 30 November 2026). Not a statement from Anthropic or NIST.</p>
+      <p class="fine">Source: an AI-written analysis of the leaked title (ChatGPT, 30 November 2026). Not a statement from Anthropic or NIST. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
     </div>
   </div>
 </section>
@@ -1148,6 +1151,16 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 
 </main>
 
+<footer class="foot">
+  <p class="foot-links">
+    <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener" title="Legal notice">Impressum</a>
+    <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener" title="Privacy notice">Datenschutz</a>
+    <a href="https://swarmsay.com/contact" target="_blank" rel="noopener">Contact</a>
+    <a href="links.html">Sources and links</a>
+  </p>
+  <p class="privacy">Privacy: this page sets no cookies, runs no analytics and loads nothing from other sites. Your choice of story is kept in your browser's local storage and is never sent anywhere. The host, Vercel, logs the technical data needed to deliver the page, such as your IP address. More in the <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a> and the <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener">Impressum</a>.</p>
+</footer>
+
 <nav aria-label="Sections">
   <div class="track" role="group" aria-label="Story">
     <button type="button" data-set="nerd" aria-pressed="true"><span class="long">For programmers</span><span class="short">Dev</span></button>
@@ -1158,11 +1171,6 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   <div class="dots" id="dots"></div>
   <span class="where" id="where"></span>
   <button class="step" id="next" aria-label="Next section">›</button>
-  <div class="legal">
-    <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener" title="Legal notice">Impressum</a>
-    <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener" title="Privacy notice">Datenschutz</a>
-    <a href="https://swarmsay.com/contact" target="_blank" rel="noopener">Contact</a>
-  </div>
 </nav>
 
 <script>
