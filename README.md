@@ -1,7 +1,8 @@
 # A crack in the lattice?
 
-A single-file explainer for programmers about the reported (unconfirmed) quantum
-result on module lattices, and what it would mean for ML-KEM and hybrid TLS.
+A single-file explainer about the reported (unconfirmed) quantum result on module
+lattices. It tells the story twice: explain-like-I'm-five (the default) and for
+programmers, about ML-KEM and hybrid TLS. Switch with the tray buttons or `T`.
 
 Open `index.html` in a browser. It needs no server and no network: fonts are
 embedded. Step through with the arrow keys or scroll.
