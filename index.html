@@ -287,7 +287,13 @@ html[data-track=kid] .t-n{display:none!important}
 .track button:hover{background:rgba(238,240,230,.1)}
 .track button[aria-pressed="true"]{background:var(--chalk);color:#4f3521;border-color:var(--chalk)}
 .track .short{display:none}
-@media (max-width:900px){.track{position:fixed;top:10px;right:10px;left:auto;background:rgba(29,53,48,.92);padding:5px;border-radius:8px;z-index:6}.track .long{display:none}.track .short{display:inline}}
+@media (max-width:1180px){.track{position:fixed;top:10px;right:10px;left:auto;background:rgba(29,53,48,.92);padding:5px;border-radius:8px;z-index:6}.track .long{display:none}.track .short{display:inline}}
+.legal{position:absolute;right:14px;display:flex;gap:14px;font-size:13px}
+.legal a{color:var(--chalk);opacity:.88;text-decoration:underline;text-decoration-color:rgba(238,240,230,.45);text-underline-offset:3px}
+.legal a:hover{opacity:1;text-decoration-color:var(--chalk)}
+@media (max-width:1180px){.legal{position:fixed;top:10px;left:10px;right:auto;gap:10px;background:rgba(29,53,48,.92);padding:7px 10px;border-radius:8px;z-index:6;font-size:12px}}
+.privacy{margin-top:14px;font-size:13px;color:var(--dust);max-width:70ch}
+.privacy a{color:var(--chalk)}
 
 .pick{margin-top:26px}
 .pick .btn{font-size:17px;padding:10px 18px}
@@ -897,6 +903,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <div><b>2024: a rumour that was wrong</b><p>Experts found the mistake in about a week.</p></div>
       </div>
       <p class="src">Based on reporting by Reuters, The Block and others on 30 November 2026, none of it confirmed by a published paper. Sizes follow FIPS 203 and the X25519MLKEM768 TLS group. Security figures are the core-SVP estimates from the Kyber round-3 specification.</p>
+      <p class="privacy">Privacy: this page sets no cookies, runs no analytics and loads nothing from other sites. Your choice of story is kept in your browser's local storage and is never sent anywhere. The host, Vercel, logs the technical data needed to deliver the page, such as your IP address. More in the <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a> and the <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener">Impressum</a>.</p>
     </div>
   </div>
 </section>
@@ -912,6 +919,11 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   <div class="dots" id="dots"></div>
   <span class="where" id="where"></span>
   <button class="step" id="next" aria-label="Next section">›</button>
+  <div class="legal">
+    <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener" title="Legal notice">Impressum</a>
+    <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener" title="Privacy notice">Datenschutz</a>
+    <a href="https://swarmsay.com/contact" target="_blank" rel="noopener">Contact</a>
+  </div>
 </nav>
 
 <script>

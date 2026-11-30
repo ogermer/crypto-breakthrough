@@ -13,3 +13,7 @@ embedded. Step through with the arrow keys or scroll.
 
 Status of the content: 30 November 2026. Nothing in it is confirmed by a
 published paper; the page says so on every relevant screen.
+
+Legal: the Impressum, Datenschutz and Contact links point to swarmsay.com. The page
+sets no cookies and loads nothing from other sites; it keeps the chosen story in
+local storage.
