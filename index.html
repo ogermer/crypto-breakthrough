@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A crack in the lattice?</title>
-<meta name="description" content="What the rumoured lattice result could mean for ML-KEM and hybrid TLS, explained for programmers.">
+<meta name="description" content="What the published lattice result means for ML-KEM and hybrid TLS, explained for programmers.">
 <style>
 /*FONTS:START*/
 @font-face {
@@ -457,11 +457,11 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 <section id="s0" data-name="Title" data-name-k="Title">
   <div class="wrap">
     <div>
-      <p class="status t-n">Status on 30 November 2026: press reports, a leaked title, no paper yet.</p>
-      <p class="status t-k">30 November 2026. The news says a shortcut was found. Nobody outside has seen the proof.</p>
+      <p class="status t-n">Status on 1 December 2026: paper published, first expert assessment out, no practical attack.</p>
+      <p class="status t-k">1 December 2026. The paper is out. Experts say the trick is real, but far too big to use today.</p>
       <h1 class="chalk t-n">A crack in <em>the lattice?</em></h1>
       <h1 class="chalk t-k">Can the fox <em>pick the lock?</em></h1>
-      <p class="lede t-n">What the reported result could mean for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
+      <p class="lede t-n">What the published result means for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
       <p class="lede t-k">Mia and Leo send each other secret notes. A sneaky fox wants to read them. This is a story about their lock, and news that the fox may have found a trick.</p>
       <div class="row pick" role="group" aria-label="Story">
         <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
@@ -489,15 +489,14 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
             <li><time>16 and 17 November</time>Invitation-only lattice workshop at MIT. Reports link it to the new result; that is speculation.</li>
             <li><time>Late November</time>A cryptographer publishes a SHA3-256 hash as a commitment. A researcher finds a paper title that hashes to it.</li>
             <li><time>Late November</time>A rumour says RSA-2048 is broken. The title points at lattices instead.</li>
-            <li><time>30 November</time>Reuters, citing three sources: an announcement is coming. The Guardian: it concerns ML-KEM, and Kobeissi has seen the result.</li>
+            <li><time>30 November</time>Reuters and the Guardian report an announcement. Anthropic publishes the paper, and the CIRG its first assessment.</li>
           </ol>
         </div>
         <div class="tl next">
-          <div class="here"><b>You are here</b><p>No paper yet. The Guardian says Anthropic will announce a quantum algorithm affecting ML-KEM; Kobeissi says he has seen it. No statement from Anthropic, NIST or the IETF, and no demonstrated attack.</p></div>
+          <div class="here"><b>You are here</b><p>The paper is out: 283 pages, with a Lean formalisation. The CIRG calls the attack real but galactic and says the current standards are not compromised. No statement from NIST or the IETF yet.</p></div>
           <h3>Likely next</h3>
           <ol>
-            <li><time>Hours to days</time>The announcement and the paper. Only then is it clear whether the leaked title is the real one.</li>
-            <li><time>Days to weeks</time>Cryptographers check the proof. In 2024 it took eight days to find the flaw in a similar claim.</li>
+            <li><time>Days to weeks</time>Cryptographers check the proof and try to improve the attack. The CIRG expects improvements soon. In 2024 it took eight days to find the flaw in a similar claim.</li>
             <li><time>Weeks</time>If it survives: concrete estimates of qubits and running time, and statements from NIST, the IETF and national agencies.</li>
             <li><time>Months and longer</time>New parameters or other foundations. Code-based HQC and hash-based SLH-DSA are the ones already standardised or selected.</li>
           </ol>
@@ -510,16 +509,16 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
             <li><time>Long ago</time>Mia and Leo locked their notes with one strong lock. Then they heard about a giant new kind of computer that might open it one day.</li>
             <li><time>So they added a second lock</time>A yellow lock, made to hold even against giant computers. Now the fox must open both.</li>
             <li><time>This week</time>Someone posted a fingerprint of a paper's title. A clever person guessed the title. It is about the yellow lock.</li>
-            <li><time>Today</time>The news says Anthropic will share it. An expert says he has seen it and calls it very important. The paper itself is not out.</li>
+            <li><time>Today</time>Anthropic shared the paper. Experts who read it say the trick is real, but so big that nobody can use it on the real lock.</li>
           </ol>
         </div>
         <div class="tl next">
-          <div class="here"><b>You are here</b><p>The news says the trick is real, but nobody outside can check it yet. Everybody is waiting.</p></div>
+          <div class="here"><b>You are here</b><p>The trick is real, but it is far too big to use today. Experts are still checking the paper.</p></div>
           <h3>What happens next</h3>
           <ol>
-            <li><time>Soon</time>The paper comes out.</li>
-            <li><time>Then</time>Experts hunt for mistakes in it.</li>
-            <li><time>If it holds up</time>Mia and Leo change their lock.</li>
+            <li><time>Soon</time>Experts hunt for mistakes in the paper.</li>
+            <li><time>Then</time>They look for ways to make the trick smaller.</li>
+            <li><time>If it gets small</time>Mia and Leo change their lock.</li>
           </ol>
         </div>
       </div>
@@ -598,7 +597,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <svg id="locks" class="fig scene" viewBox="0 0 560 400" role="img" aria-label="A box with two locks, a giant computer, and a shelf of boxes the fox has kept"></svg>
       <div class="togs">
         <label class="tog"><input type="checkbox" id="e3-q"><span>The fox gets a giant new computer<small>It opens the old blue lock.</small></span></label>
-        <label class="tog"><input type="checkbox" id="e3-r"><span>The fox learns the rumoured trick<small>It opens the yellow lock too.</small></span></label>
+        <label class="tog"><input type="checkbox" id="e3-r"><span>The fox's trick gets small enough<small>It opens the yellow lock too.</small></span></label>
       </div>
       <p class="verdict" id="e3-v" aria-live="polite"></p>
     </div>
@@ -642,7 +641,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       </div>
       <div class="togs">
         <label class="tog"><input type="checkbox" id="t-q"><span><span class="t-n">A large quantum computer exists</span><span class="t-k">The fox gets a giant new computer</span><small class="t-n">Shor's algorithm recovers the curve secret.</small><small class="t-k">It opens the old blue lock.</small></span></label>
-        <label class="tog"><input type="checkbox" id="t-r"><span><span class="t-n">The rumoured algorithm is real</span><span class="t-k">The fox learns the rumoured trick</span><small class="t-n">A quantum computer can also solve the lattice problem.</small><small class="t-k">It opens the yellow lock too.</small></span></label>
+        <label class="tog"><input type="checkbox" id="t-r"><span><span class="t-n">The algorithm works at real sizes</span><span class="t-k">The fox's trick gets small enough</span><small class="t-n">A quantum computer can also solve the lattice problem.</small><small class="t-k">It opens the yellow lock too.</small></span></label>
       </div>
       <p class="verdict" id="hs-v" aria-live="polite"></p>
     </div>
@@ -711,42 +710,42 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- 4 · the title -->
-<section id="s4" data-name="The leaked title" data-name-k="The mystery label">
+<section id="s4" data-name="The title" data-name-k="The mystery label">
   <div class="wrap">
     <div>
       <h2 class="t-n">Read the title like a diff</h2>
       <h2 class="t-k">The mystery label</h2>
-      <p class="t-n">This is the title reported to match a hash that was published in advance. Nobody has confirmed it. Each phrase lines up with something in ML-KEM.</p>
-      <p class="t-k">Someone posted a fingerprint of a paper's title. A clever person guessed a title that matches. Tap the words to see what they might mean.</p>
+      <p class="t-n">The leaked title matches a hash published in advance. The paper is titled “Galactic quasi-polynomial quantum algorithms for integral and module lattices”. Each phrase of the leaked one lines up with something in ML-KEM.</p>
+      <p class="t-k">Someone posted a fingerprint of a paper's title before it came out. The real paper has a slightly different name, and the word “galactic” in it means huge. Tap the words of the leaked title to see what they mean.</p>
       <p class="title-q" id="tq"></p>
       <div class="note-box" id="tn" aria-live="polite"></div>
     </div>
     <div class="cols">
       <div class="known">
-        <h3 class="t-n">Reported</h3><h3 class="t-k">What people say</h3>
+        <h3 class="t-n">Published</h3><h3 class="t-k">What we know</h3>
         <ul class="t-n">
-          <li>Reuters, citing three sources, and the Guardian: Anthropic is preparing an announcement about post-quantum encryption. The Guardian says it concerns ML-KEM and a quantum algorithm.</li>
-          <li>A paper title matches a SHA3-256 hash published beforehand. The Block verified the match.</li>
-          <li>The cryptographer who published the hash says RSA and elliptic curves are not affected.</li>
+          <li>Anthropic put the paper on GitHub on 30 November, with three companion papers and a Lean formalisation. The repository says an internal Claude model found the results.</li>
+          <li>The paper calls its own algorithms galactic: not practical for the ML-KEM and ML-DSA parameter sets.</li>
+          <li>The CIRG, 21 cryptographers, published a first assessment the same day: keep migrating.</li>
         </ul>
         <ul class="t-k">
-          <li>Newspapers say Anthropic will share news soon, about the yellow lock.</li>
-          <li>A title matches the fingerprint.</li>
-          <li>The old locks are not the target.</li>
+          <li>Anthropic shared the paper.</li>
+          <li>The trick is real, but huge.</li>
+          <li>Experts say: keep both locks.</li>
         </ul>
       </div>
       <div class="unknown">
-        <h3 class="t-n">Not known</h3><h3 class="t-k">Nobody knows yet</h3>
+        <h3 class="t-n">Still open</h3><h3 class="t-k">Still open</h3>
         <ul class="t-n">
-          <li>Whether a paper with this title exists, and whether its proof holds.</li>
-          <li>The exponent, the constants, and the number of qubits.</li>
-          <li>Which parameter sets fall, if any.</li>
-          <li>Whether a model found it, as Kobeissi says, or only helped.</li>
+          <li>Whether the 283-page proof holds. Review has just begun.</li>
+          <li>How far the attack can be improved. The CIRG expects improvements.</li>
+          <li>Whether it ever reaches the real sets, with n fixed at 256.</li>
+          <li>Falcon: its own keys are not treated in the paper.</li>
         </ul>
         <ul class="t-k">
-          <li>Is the paper real?</li>
-          <li>How big is the trick?</li>
-          <li>Which locks are affected?</li>
+          <li>Is the proof right?</li>
+          <li>Can the trick get smaller?</li>
+          <li>Will it ever reach the real lock?</li>
         </ul>
       </div>
     </div>
@@ -762,14 +761,14 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <p class="lede">Today the best quantum attack on ML-KEM grows <span class="y">exponentially</span> with the dimension. Quasi-polynomial means roughly <span class="math p">2<sup>c·(log n)²</sup></span>, and that curve goes flat.</p>
         <p>Nobody outside knows <span class="math">c</span>. Slide it and watch what each value would do to the three ML-KEM parameter sets. A flat curve also means bigger keys stop being a fix.</p>
         <ul class="scope">
-          <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>In scope if the title is accurate:</strong> ML-KEM and ML-DSA. Both are small-rank module lattices over this exact ring.</span></li>
-          <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>Unclear:</strong> FN-DSA (Falcon), whose NTRU lattice is a rank-2 module over the same ring, and unstructured schemes such as FrodoKEM.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>In scope, but only asymptotically:</strong> ML-KEM and ML-DSA are small-rank module lattices over this exact ring. The speed-up needs the degree n to grow, and the standards fix n = 256.</span></li>
+          <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>Not treated:</strong> Falcon's own keys. Unstructured schemes such as FrodoKEM saw no improvement, says the CIRG.</span></li>
           <li><svg viewBox="0 0 20 20" stroke="#f3d77a"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg><span><strong>Untouched:</strong> SLH-DSA (hashes), HQC and Classic McEliece (codes), AES and SHA.</span></li>
         </ul>
       </div>
             <div class="t-k">
         <h2>A mountain or a hill?</h2>
-        <p class="lede">Today, cracking the yellow lock is like climbing a huge mountain. The rumoured trick could turn it into a hill.</p>
+        <p class="lede">Today, cracking the yellow lock is like climbing a huge mountain. The published trick shortens the climb for ever bigger rings, but for the real parameters it is still a galactic hill.</p>
         <p>Nobody knows how big the hill is. Slide to see what changes.</p>
         <ul class="scope">
           <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>Might be affected:</strong> the yellow lock.</span></li>
@@ -793,7 +792,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   <div class="wrap">
     <div>
       <h2>A mountain or a hill?</h2>
-      <p class="lede">Today, cracking the yellow lock is like climbing a huge <span class="y">mountain</span>. The rumoured trick could turn it into a <span class="p">hill</span>.</p>
+      <p class="lede">Today, cracking the yellow lock is like climbing a huge <span class="y">mountain</span>. The new trick makes the climb shorter for bigger and bigger locks. For the lock we really use, it is still impossibly long.</p>
       <p>The mountain is special. Make the lock one size bigger and it gets twice as high. Double one grain of rice twenty times and you have a million.</p>
       <p>A hill grows slowly. Then a bigger lock no longer keeps the fox out. Nobody knows how big the hill really is.</p>
       <ul class="scope">
@@ -813,19 +812,19 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- paper triage -->
-<section id="st" data-name="When the paper lands" data-name-k="Three questions">
+<section id="st" data-name="Now the paper is out" data-name-k="Three questions">
   <div class="wrap">
     <div>
       <div class="t-n">
-        <h2>When the paper lands: five questions</h2>
-        <p class="lede">The title and the press reports prove nothing yet. Five details decide whether this is a footnote or a crisis.</p>
-        <p>Precedent: since 2016, quantum algorithms have solved approximate SVP in ideal, rank-one lattices, with an approximation factor too loose to break Ring-LWE. If the title is accurate, this extends that story to module lattices, which is what ML-KEM and ML-DSA use.</p>
+        <h2>Now the paper is out: five questions</h2>
+        <p class="lede">The CIRG has given a first answer: a real result, far from practical. Five details still decide whether this stays a footnote.</p>
+        <p>Precedent: since 2016, quantum algorithms have solved approximate SVP in ideal, rank-one lattices, with an approximation factor too loose to break Ring-LWE. The paper extends that story to module lattices of small rank, which is what ML-KEM and ML-DSA use.</p>
         <p class="claim"><b>Not the same claim.</b> A single-author preprint from May 2026 (arXiv 2605.17412) asserts a polynomial-time quantum attack on ML-KEM. It is not Anthropic's paper, and I found no independent confirmation.</p>
         <p class="aside">Answer as the paper does. The ladder is my rule of thumb, not a standard.</p>
       </div>
       <div class="t-k">
         <h2>Three questions for later</h2>
-        <p class="lede">When the paper comes out, grown-ups will ask three things.</p>
+        <p class="lede">Now the paper is out, grown-ups ask three things.</p>
         <p>Does the trick work on a lock as big as ours? Is it fast enough to matter? Did other experts check it?</p>
         <p class="aside">Pick the answers and see what happens.</p>
       </div>
@@ -897,18 +896,18 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <h3>What to watch for from NIST</h3>
         <p class="note">My expectations, not announcements.</p>
         <ol>
-          <li><b>A short statement</b>Once the paper is out, a note on the PQC forum first and a formal statement later.</li>
+          <li><b>A short statement</b>Now the paper is out: a note on the PQC forum first and a formal statement later.</li>
           <li><b>HQC moves up</b>The FIPS 207 draft is the first reserve to finish. Watch for its release and a comment period.</li>
           <li><b>A second look at Falcon</b>FN-DSA sits on the same kind of lattice. Watch whether it is finalised, delayed or flagged.</li>
           <li><b>A faster signature round</b>The eight round-3 candidates could be pulled forward.</li>
-          <li><b>A call for new key-exchange schemes</b>If trust in lattices erodes, NIST could reopen the KEM competition. That is the signal that matters most.</li>
+          <li><b>A call for new key-exchange schemes</b>If trust in lattices erodes, NIST could reopen the KEM competition. The CIRG already urges more diverse designs. That is the signal that matters most.</li>
         </ol>
         <p class="bottom">The powder is in the cupboard, not in the gun. Signatures have one finished reserve. Key exchange has one, unfinished.</p>
       </div>
       <div class="t-k">
         <h3>What to look out for</h3>
         <ol>
-          <li><b>A note from the lock-checkers</b>Once the paper is out.</li>
+          <li><b>A note from the lock-checkers</b>Now the paper is out.</li>
           <li><b>The spare secret lock gets finished sooner</b></li>
           <li><b>A second look at the yellow stamps</b></li>
           <li><b>Maybe a new contest</b>For new locks for sharing secrets.</li>
@@ -927,14 +926,14 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <p class="lede">Not today.</p>
       <ul class="scope">
         <li><svg viewBox="0 0 20 20" stroke="#f3d77a"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg><span><strong>Your messages today:</strong> still locked. No computer that exists can open either lock.</span></li>
-        <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>The rumour:</strong> a guessed title and news reports. No paper, and nobody has checked the work.</span></li>
-        <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>If it is true:</strong> the yellow lock no longer stops a giant computer, and the boxes the fox kept are at risk once such a computer exists.</span></li>
+        <li><svg viewBox="0 0 20 20" stroke="#eef0e6"><path d="M7 7a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M10 16v.5"/></svg><span><strong>The paper:</strong> published, 283 pages. A first expert assessment calls it far from practical, and others are still checking.</span></li>
+        <li><svg viewBox="0 0 20 20" stroke="#f6a9b4"><path d="M4 4l12 12M16 4L4 16"/></svg><span><strong>If the trick gets small:</strong> the yellow lock no longer stops a giant computer, and the boxes the fox kept are at risk once such a computer exists.</span></li>
       </ul>
     </div>
     <div class="qa" id="qa">
       <div class="q"><button aria-expanded="true">Can the fox read my messages right now?</button><div class="a"><div><p>No. The trick would only work on a giant computer, and nobody has built one. The old blue lock still holds against every computer that exists.</p></div></div></div>
-      <div class="q"><button aria-expanded="false">Is the rumour even true?</button><div class="a"><div><p>Nobody knows yet. In 2024 a similar rumour was wrong, and experts found the mistake in about a week. In 2022 a different new lock really did break. It can go either way.</p></div></div></div>
-      <div class="q"><button aria-expanded="false">What happens if it is true?</button><div class="a"><div><p>Then the yellow lock would not stop a giant computer after all. That matters most for secrets that must stay secret for many years, because the fox can keep a box now and open it later.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">Is the news true?</button><div class="a"><div><p>The paper is public, and experts who read it say the trick is real, but huge: far too big to use on the real lock. They expect it to get smaller over time, so they are checking it carefully.</p></div></div></div>
+      <div class="q"><button aria-expanded="false">What if the trick gets small?</button><div class="a"><div><p>Then the yellow lock would not stop a giant computer after all. That matters most for secrets that must stay secret for many years, because the fox can keep a box now and open it later.</p></div></div></div>
       <div class="q"><button aria-expanded="false">Do I have to do anything?</button><div class="a"><div><p>No. Keep your phone and browser updated, as always. The people who build the locks do the work: they keep both locks on, and they have locks made from other puzzles ready.</p></div></div></div>
     </div>
   </div>
@@ -948,19 +947,19 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <h2 class="t-k">How does it end?</h2>
       <ol class="todo t-n">
         <li><b>Leave hybrid switched on.</b><span>Without a quantum computer the attack cannot run, and X25519 still stands. Removing ML-KEM gains nothing.</span></li>
-        <li><b>Stop treating recorded traffic as safe.</b><span>If the result holds, harvest-now-decrypt-later is back for everything that relied on ML-KEM for long-term secrecy.</span></li>
-        <li><b>Find where you run ML-KEM alone.</b><span>Pure post-quantum deployments have no second lock. Those are the ones to list first.</span></li>
+        <li><b>Keep migrating.</b><span>The CIRG: delaying the move prolongs reliance on RSA and ECC, which break with far fewer quantum resources than this attack needs.</span></li>
+        <li><b>Find where you run ML-KEM alone.</b><span>Pure post-quantum deployments have no second lock. List those first, and pick the highest security level you can, as the CIRG advises.</span></li>
         <li><b>Make the algorithm a config value.</b><span>The next key exchange may be built on codes, the next signature on hashes. Swapping should be a deploy, not a project.</span></li>
       </ol>
       <ol class="todo t-k">
         <li><b>Keep both locks on.</b><span>The yellow lock still helps. Nothing needs switching off.</span></li>
-        <li><b>Wait for the paper.</b><span>Experts will check it before anyone panics.</span></li>
+        <li><b>Let the experts check it.</b><span>Their first advice: keep going, nothing is broken.</span></li>
         <li><b>Look for single locks.</b><span>Anything with only one lock has no back-up.</span></li>
         <li><b>Be ready to swap.</b><span>If a lock gets weak, changing it should be easy.</span></li>
       </ol>
     </div>
     <div>
-      <p class="aside t-n" style="margin:0 0 22px">Then wait for the paper. We have been here before, both ways.</p>
+      <p class="aside t-n" style="margin:0 0 22px">Now let others check the paper. We have been here before, both ways.</p>
       <p class="aside t-k" style="margin:0 0 22px">Locks have broken before. Rumours have been wrong before. That is why grown-ups wait for proof.</p>
       <div class="prec t-n">
         <div><b>2022: SIKE, a real break</b><p>A NIST fourth-round candidate, broken on one laptop core in about an hour by an attack that used mathematics published in 1997.</p></div>
@@ -971,7 +970,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <div><b>2022: a lock that broke</b><p>A lock that was nearly chosen was opened in about an hour.</p></div>
         <div><b>2024: a rumour that was wrong</b><p>Experts found the mistake in about a week.</p></div>
       </div>
-      <p class="src">Based on reporting by Reuters, The Block and others on 30 November 2026, none of it confirmed by a published paper. Sizes follow FIPS 203 and the X25519MLKEM768 TLS group. Security figures are the core-SVP estimates from the Kyber round-3 specification.</p>
+      <p class="src">Based on the paper and the CIRG assessment of 30 November 2026, and on press reports. Sizes follow FIPS 203 and the X25519MLKEM768 TLS group. Security figures are the core-SVP estimates from the Kyber round-3 specification.</p>
     </div>
   </div>
 </section>
@@ -982,53 +981,53 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
     <div>
       <div class="t-n">
         <h2>Latest news</h2>
-        <p class="lede">Still no paper, but the story has moved. The Guardian reports that Anthropic will announce a quantum algorithm affecting ML-KEM; Kobeissi says he has seen it. The analysis of the title: take it very seriously, but nothing is broken.</p>
+        <p class="lede">The paper is out, and so is the first expert assessment. The result is real as mathematics and galactic as an attack: it does not threaten ML-KEM or ML-DSA today.</p>
         <ul class="clocks">
-          <li><b>Quasi-polynomial is the headline.</b> Roughly 2^((log n)^c): at n = 1,024 about 2^100 operations, against 2^30 for a polynomial n³ and 2^1024 for an exponential. Not yet a practical attack.</li>
-          <li><b>The ring is the worry.</b> ML-KEM and ML-DSA both work in Z_q[x]/(x²⁵⁶ + 1): fast, but with structure to exploit. Rank 3 over degree 256 is dimension 768.</li>
-          <li><b>Bigger keys would not save us.</b> For a hypothetical 2^((log₂ n)²), 2^256 needs dimension 65,536.</li>
+          <li><b>Quasi-polynomial, for large n.</b> n^O(log n) at fixed rank k, for module lattices over Z[x]/(xⁿ + 1). The standards fix n = 256 and raise k instead.</li>
+          <li><b>Galactic in practice.</b> For ML-KEM-512 the sampler runs on lattices of rank above 2^10400. The CIRG: even 2^1000 quantum operations is far below the cost.</li>
+          <li><b>The asymptotics are the worry.</b> Bigger rings would gain much less security than believed, and the CIRG expects the attack to be improved.</li>
         </ul>
-        <p class="bottom">Unknown: the exact theorem, the approximation guarantees, and key recovery. The Guardian adds that it may be hard to deploy even once quantum computers exist.</p>
+        <p class="bottom">Not treated: general LWE and SIS, unstructured lattices and Falcon's own keys. Everything needs a large quantum computer.</p>
       </div>
       <div class="t-k">
         <h2>Latest news</h2>
-        <p class="lede">The paper is still not out, but newspapers say Anthropic will share it soon. An expert says he has seen it and calls it very important.</p>
+        <p class="lede">The paper is out. Experts who read it say the trick is real, but so big that nobody can use it on the real lock today.</p>
         <ul class="clocks">
-          <li><b>The big word is a shortcut.</b> Much faster than anything known today. But fast on paper is not always fast in real life.</li>
-          <li><b>The worry is the yellow lock's special numbers.</b> Their tidy shape makes the lock fast, and might also give the fox a hint.</li>
+          <li><b>The trick is a shortcut.</b> It helps more the bigger the lock gets. For the lock we really use, the climb is still impossibly long.</li>
+          <li><b>Experts expect it to improve.</b> That is why they want spare locks ready.</li>
           <li><b>The spare locks are safe.</b> They are built from different puzzles.</li>
         </ul>
-        <p class="bottom">The expert's advice: take it seriously, but nothing is broken yet.</p>
+        <p class="bottom">The experts' advice: keep both locks, pick the strongest setting, and be ready to swap.</p>
       </div>
     </div>
     <div>
       <div class="t-n">
         <h3 class="news-h">Who is exposed</h3>
         <ul class="reserve" style="margin-top:6px">
-          <li><span class="st r">high</span><span><b>ML-KEM, ML-DSA</b> (Module-LWE, Module-SIS)</span></li>
-          <li><span class="st rd">maybe high</span><span><b>Falcon</b> (NTRU lattices), <b>homomorphic encryption</b> (CKKS, BFV, BGV)</span></li>
-          <li><span class="st w">unclear</span><span><b>FrodoKEM</b> (unstructured LWE) depends on the integral-lattice part</span></li>
+          <li><span class="st r">in scope</span><span><b>ML-KEM, ML-DSA</b> (Module-LWE, Module-SIS), galactic cost</span></li>
+          <li><span class="st w">unclear</span><span><b>Falcon</b> (its keys are not treated), <b>homomorphic encryption</b> (CKKS, BFV, BGV)</span></li>
+          <li><span class="st f">no gain</span><span><b>FrodoKEM</b> (unstructured LWE): the CIRG finds no improvement</span></li>
           <li><span class="st f">no direct impact</span><span><b>HQC, Classic McEliece, SLH-DSA</b>, RSA, ECC, AES</span></li>
         </ul>
-        <p class="fine">Assessments of mathematical relevance, not demonstrated vulnerabilities.</p>
-        <h3 class="news-h" style="margin-top:20px">Four possible outcomes</h3>
+        <p class="fine">From the paper and the CIRG. No attack on a real parameter set is known.</p>
+        <h3 class="news-h" style="margin-top:20px">What the paper claims</h3>
         <ol class="out">
-          <li><span>Poor approximation guarantees</span><b>An important academic advance</b></li>
-          <li><span>Useful rank-one problems solved</span><b>A major break in structured-lattice cryptanalysis</b></li>
-          <li><span>Generalises to Module-LWE</span><b>Fundamental disruption of the post-quantum move</b></li>
-          <li><span>General lattice problems solved</span><b>Historic, comparable to Shor's algorithm</b></li>
+          <li><span>Approximate SVP, SIVP, CVP</span><b>Factor O(kn), small rank, large n</b></li>
+          <li><span>Search Module-LWE</span><b>Short secret, suitable moduli, large n</b></li>
+          <li><span>ML-KEM-512 at n = 256</span><b>Not practical: galactic</b></li>
+          <li><span>General or unstructured lattices</span><b>No improvement</b></li>
         </ol>
       </div>
       <div class="t-k">
         <h3 class="news-h">Who might be affected</h3>
         <ul class="reserve" style="margin-top:6px">
-          <li><span class="st r">maybe</span><span><b>The yellow lock</b> and the thin yellow stamp</span></li>
-          <li><span class="st w">not sure</span><span><b>A cousin lock</b> with no special numbers</span></li>
+          <li><span class="st w">far away</span><span><b>The yellow lock</b> and the thin yellow stamp</span></li>
+          <li><span class="st f">no change</span><span><b>A cousin lock</b> with no special numbers</span></li>
           <li><span class="st f">safe</span><span><b>The old blue locks and the spare locks</b></span></li>
         </ul>
-        <p class="fine">These are guesses about the maths. Nobody has opened a lock yet.</p>
+        <p class="fine">Nobody has opened a lock. The trick is too big for that today.</p>
       </div>
-      <p class="fine">Sources: an AI-written analysis of the title (ChatGPT, 30 Nov 2026), the Guardian and Reuters. Not a statement from Anthropic or NIST. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
+      <p class="fine">Sources: the paper (Anthropic, Nov 2026), the CIRG first statement (30 Nov 2026), the Guardian and Reuters. Not a statement from NIST. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
     </div>
   </div>
 </section>
@@ -1092,32 +1091,32 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   </div>
 </section>
 
-<section id="r4" class="t-s" data-name="The rumour">
+<section id="r4" class="t-s" data-name="The paper">
   <div class="wrap">
     <div>
-      <h2>Then came a rumour</h2>
-      <p class="lede">Someone leaked the title of a science paper. It sounds like a shortcut for the puzzle behind the yellow lock.</p>
-      <p>Newspapers now say the shortcut is real and will be announced. But nobody outside has seen the paper, so nobody can check it yet.</p>
+      <h2>Then came the paper</h2>
+      <p class="lede">Anthropic published a very long science paper. It describes a shortcut for the puzzle behind the yellow lock.</p>
+      <p>Experts read it first. They say the shortcut is real, but far too big to use on the real lock today.</p>
     </div>
     <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="The yellow lock with a tag that says: a shortcut?">
       <use href="#sh-lock" x="150" y="70" width="120" height="165" class="s-y"/>
       <path d="M210 82 C250 40 320 52 336 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       <use href="#sh-tag" x="318" y="98" width="170" height="93"/>
       <text x="408" y="150" text-anchor="middle" class="s-p">a shortcut?</text>
-      <text x="408" y="226" text-anchor="middle">no paper yet</text>
+      <text x="408" y="226" text-anchor="middle">far too big</text>
       <use href="#sh-fox" x="40" y="236" width="72" height="65" class="s-p"/><text x="76" y="326" text-anchor="middle" class="s-p">the fox listens</text>
     </svg>
   </div>
 </section>
 
-<section id="r5" class="t-s" data-name="If it were true">
+<section id="r5" class="t-s" data-name="If it got small">
   <div class="wrap">
     <div>
-      <h2>If the rumour were true…</h2>
+      <h2>If the shortcut got small…</h2>
       <p class="lede">Pick one and see what the giant computer could open.</p>
       <div class="row">
-        <button class="btn" id="r5-wrong" aria-pressed="true">The rumour is wrong</button>
-        <button class="btn" id="r5-true" aria-pressed="false">The rumour is true</button>
+        <button class="btn" id="r5-wrong" aria-pressed="true">The shortcut stays huge</button>
+        <button class="btn" id="r5-true" aria-pressed="false">The shortcut gets small</button>
       </div>
       <p class="verdict" id="r5-v" aria-live="polite"></p>
     </div>
@@ -1145,7 +1144,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
     </div>
     <ol class="todo">
       <li><b>Keep both locks on.</b><span>The yellow lock still helps. Nothing needs switching off.</span></li>
-      <li><b>Wait for the paper.</b><span>Then we will know what the shortcut really is.</span></li>
+      <li><b>Read what the experts say.</b><span>Their first answer: real, but far too big to use today.</span></li>
       <li><b>Let experts check it.</b><span>It takes days or weeks to find mistakes.</span></li>
       <li><b>Finish the spare locks.</b><span>Locks made from different puzzles, just in case.</span></li>
     </ol>
@@ -1508,7 +1507,7 @@ document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>b.setAttribute(
   const msg={
     n:['A good paper for the journals. The standards stay as they are.','A real advance. Expect NIST to comment and to re-examine parameters.','Serious. Expect the HQC schedule to move up and a hard look at ML-KEM, ML-DSA and Falcon.','A historic result. Plan the move off structured lattices.'],
     k:['Nothing to worry about. Just nice maths.','Keep an eye on it. The lock-checkers will take a look.','Serious. The spare locks get finished sooner.','Big news. Time to swap the locks.']};
-  const none={n:'Nothing is known yet. Set each answer once the paper is out.',k:'Nobody knows yet. Pick the answers once the paper is out.'};
+  const none={n:'Set each answer as the paper does.',k:'Pick the answers, one by one.'};
   const lad=$('#tri-l'),v=$('#tri-v');
   for(const key in sets){const S=sets[key];S.ans=S.rows.map(()=>null);
     S.rows.forEach(([q,a,b],i)=>{

@@ -91,8 +91,17 @@ footer{border-top:1.5px dashed rgba(238,240,230,.25);padding:34px clamp(20px,5vw
 <a class="back" href="./">← Back to the explainer</a>
 <main>
   <h1>Sources and links</h1>
-  <p class="lede">Where the facts in the explainer come from, and who to follow when the paper is out.</p>
-  <p class="status"><b>Status on the evening of 30 November 2026.</b> The paper is not published, and the reports below are secondhand until it is. The Guardian reports that Anthropic will announce a quantum algorithm that affects ML-KEM; Nadim Kobeissi says he has seen the result and calls it very significant. Anthropic’s own newsroom had no post on the topic when checked. The first CIRG statement is announced but not yet out.</p>
+  <p class="lede">Where the facts in the explainer come from, and who to follow as the review goes on.</p>
+  <p class="status"><b>Status on 1 December 2026.</b> Anthropic has published the paper, and the CIRG has published its first assessment. Both say the same thing about today’s standards: the algorithm is galactic, far beyond practical reach for ML-KEM and ML-DSA, and the transition to post-quantum cryptography should continue. Independent checking of the 283-page proof has only just begun.</p>
+
+  <section>
+    <h2>The paper and the first assessment</h2><p class="intro">Primary sources. Read these before the press.</p>
+    <ul>
+      <li><a class="t" href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" target="_blank" rel="noopener">Galactic quasi-polynomial quantum algorithms for integral and module lattices</a><span class="tag">Anthropic, November 2026</span><p>The paper, 283 pages. Quantum algorithms that are quasi-polynomial in the rank for module lattices of small rank over power-of-two cyclotomic rings. The overview states plainly that they are not practical for the ML-KEM and ML-DSA parameter sets.</p></li>
+      <li><a class="t" href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">Four papers on lattices, with a Lean 4 formalisation</a><span class="tag">GitHub, anthropics/formal-math</span><p>The repository around the paper: three companion papers and the Lean formalisation of their results. The README says an internal research Claude model found the results and AI models wrote the formalisation.</p></li>
+      <li><a class="t" href="https://cirg.org/statements/1/" target="_blank" rel="noopener">Initial Assessment of Anthropic’s Findings on Lattice Cryptography</a><span class="tag">CIRG, 30 Nov 2026</span><p>The first statement of the Cryptography Incident Review Group. The attack is real but galactic; no improvement was found against unstructured lattices or classical attacks. It recommends continuing the transition, choosing the highest security level, using hybrids, building agile systems, and standardising more diverse schemes.</p></li>
+    </ul>
+  </section>
 
   <section>
     <h2>Press and reports</h2><p class="intro">Newest first within each source. Links open in a new tab.</p>
@@ -100,10 +109,10 @@ footer{border-top:1.5px dashed rgba(238,240,230,.25);padding:34px clamp(20px,5vw
       <li><a class="t" href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers" target="_blank" rel="noopener">Anthropic to announce it has cracked advanced data protection encryption</a><span class="tag">The Guardian, 30 Nov 2026</span><p>Reports that Anthropic will announce a quantum algorithm that affects ML-KEM, and that it needs a quantum computer to run. Quotes Scott Aaronson and Nadim Kobeissi, who says he has seen the result. Anthropic had not commented.</p></li>
       <li><a class="t" href="https://www.theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer" target="_blank" rel="noopener">What is Anthropic’s encryption breakthrough and how will it affect data security?</a><span class="tag">The Guardian, 30 Nov 2026</span><p>The explainer that runs alongside the news story.</p></li>
       <li><a class="t" href="https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos" target="_blank" rel="noopener">AI labs sitting on ‘bombshell’ revelations that could cause global chaos, experts believe</a><span class="tag">The Guardian, 28 Nov 2026</span><p>Background from two days earlier.</p></li>
-      <li><a class="t" href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079" target="_blank" rel="noopener">Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ethereum</a><span class="tag">The Block, 30 Nov 2026</span><p>Reports that its team recomputed the SHA3-256 hash and that it matches the candidate paper title. A matching hash shows the title was fixed in advance, not that the result is right.</p></li>
+      <li><a class="t" href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079" target="_blank" rel="noopener">Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ethereum</a><span class="tag">The Block, 30 Nov 2026</span><p>Reports that its team recomputed the SHA3-256 hash and that it matches the leaked title. The published paper has a slightly different title.</p></li>
       <li><a class="t" href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/" target="_blank" rel="noopener">Anthropic plans announcement around the security of post-quantum encryption, sources say</a><span class="tag">Reuters, 30 Nov 2026</span><p>Cites three people familiar with the matter. <span class="note">May need a subscription.</span></p></li>
       <li><a class="t" href="https://news.ycombinator.com/item?id=50693569" target="_blank" rel="noopener">Post-quantum encryption adoption</a><span class="tag">Hacker News</span><p>The discussion thread where the candidate title was picked apart.</p></li>
-      <li><a class="t" href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic newsroom</a><span class="tag">Anthropic</span><p>The place a press release or paper would appear first. <span class="note">Checked on the evening of 30 November: no post on this topic yet.</span></p></li>
+      <li><a class="t" href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic newsroom</a><span class="tag">Anthropic</span><p>Anthropic’s own announcements. <span class="note">When checked on the evening of 30 November there was no post on this topic; the paper is on GitHub.</span></p></li>
     </ul>
   </section>
 
@@ -111,8 +120,7 @@ footer{border-top:1.5px dashed rgba(238,240,230,.25);padding:34px clamp(20px,5vw
     <h2>Groups to follow</h2>
     <ul>
       <li><a class="t" href="https://cirg.org/" target="_blank" rel="noopener">CIRG, the Cryptography Incident Review Group</a><span class="tag">cirg.org</span><p>Twenty-one cryptographers, among them Dan Boneh, Matthew Green, Nadia Heninger, Vadim Lyubashevsky, Daniele Micciancio and Chris Peikert, who serve in a personal capacity. They advise on how to disclose a break, how to talk to those affected, and how to plan for resilience.</p></li>
-      <li><a class="t" href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG, first statement</a><span class="tag">cirg.org</span><p>Announced as forthcoming. The page said on 30 November that it had not been published yet.</p></li>
-      <li><a class="t" href="https://www.irtf.org/cfrg.html" target="_blank" rel="noopener">IRTF Crypto Forum Research Group (CFRG)</a><span class="tag">IRTF</span><p>The research group’s own page and charter. It is a forum for reviewing cryptographic mechanisms for the IETF, and it turns new techniques into Informational RFCs.</p></li>
+            <li><a class="t" href="https://www.irtf.org/cfrg.html" target="_blank" rel="noopener">IRTF Crypto Forum Research Group (CFRG)</a><span class="tag">IRTF</span><p>The research group’s own page and charter. It is a forum for reviewing cryptographic mechanisms for the IETF, and it turns new techniques into Informational RFCs.</p></li>
       <li><a class="t" href="https://datatracker.ietf.org/rg/cfrg/about/" target="_blank" rel="noopener">CFRG on the IETF Datatracker</a><span class="tag">IETF</span><p>Documents, meetings and chairs of the group.</p></li>
       <li><a class="t" href="https://mailarchive.ietf.org/arch/browse/cfrg/" target="_blank" rel="noopener">CFRG mailing list archive</a><span class="tag">IETF</span><p>Watch this for the first technical discussion once the paper is out.</p></li>
       <li><a class="t" href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST post-quantum cryptography project</a><span class="tag">NIST</span><p>The official home of the standards and of the ongoing selection of backups.</p></li>
@@ -132,7 +140,7 @@ footer{border-top:1.5px dashed rgba(238,240,230,.25);padding:34px clamp(20px,5vw
   </section>
 
   <section>
-    <h2>Not the same claim</h2><p class="intro">Easy to mix up with the leaked title.</p>
+    <h2>Not the same claim</h2><p class="intro">Easy to mix up with Anthropic’s paper.</p>
     <ul>
       <li><a class="t" href="https://arxiv.org/abs/2605.17412" target="_blank" rel="noopener">Module Lattice Security (Part IV): Probabilistic Polynomial Quantum Attack on Module-LWE over 2-Power Cyclotomics</a><span class="tag">arXiv, May 2026</span><p>A single-author preprint that claims a polynomial-time quantum attack on ML-KEM. It is not Anthropic’s paper, and no independent confirmation has been found.</p></li>
     </ul>
