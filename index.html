@@ -262,6 +262,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .watch li b{display:block;font:italic 20px/1.2 var(--serif);font-weight:400;color:var(--chalk)}
 .bottom{border:1.5px solid var(--chalk);border-radius:6px;padding:12px 16px;margin-top:18px;font:italic 21px/1.3 var(--serif);color:var(--chalk);max-width:none}
 
+/* paper triage */
+.tri{display:grid;gap:12px}
+.tr-row{display:grid;gap:6px;padding-bottom:11px;border-bottom:1.5px dashed rgba(238,240,230,.28)}
+.tr-q{font:italic 21px/1.2 var(--serif);color:var(--chalk)}
+.tr-b{display:flex;flex-wrap:wrap;gap:8px}
+.btn.mini{font-size:14px;padding:5px 11px;line-height:1.25;text-align:left}
+.tr-b .btn[data-v="0"][aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
+.tr-b .btn[data-v="1"][aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:var(--board)}
+.ladder{display:flex;gap:6px}
+.ladder span{flex:1;text-align:center;border:1.5px solid rgba(238,240,230,.35);border-radius:5px;padding:5px 3px;font:italic 17px/1.2 var(--serif);color:var(--dust)}
+.ladder span.on{border-color:var(--pink);color:var(--chalk);background:rgba(246,169,180,.16)}
+.claim{border-left:2px solid var(--dust);padding-left:16px;margin-top:18px;font-size:15px;color:var(--dust);max-width:54ch}
+.claim b{color:var(--chalk);font-weight:500}
+
 /* tracks */
 html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
 html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -719,6 +733,33 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <div class="row"><button class="btn" id="e4-play">Grow the lock again</button></div>
       <p class="verdict" id="e4-v" aria-live="polite"></p>
       <p class="cap">Just a picture to explain, not numbers from the paper. The trick would still need the giant computer, and nobody has one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- paper triage -->
+<section id="st" data-name="When the paper lands" data-name-k="Three questions">
+  <div class="wrap">
+    <div>
+      <div class="t-n">
+        <h2>When the paper lands: five questions</h2>
+        <p class="lede">The title proves nothing yet. Five details decide whether this is a footnote or a crisis.</p>
+        <p>Precedent: since 2016, quantum algorithms have solved approximate SVP in ideal, rank-one lattices, with an approximation factor too loose to break Ring-LWE. If the title is accurate, this extends that story to module lattices, which is what ML-KEM and ML-DSA use.</p>
+        <p class="claim"><b>Not the same claim.</b> A single-author preprint from May 2026 (arXiv 2605.17412) asserts a polynomial-time quantum attack on ML-KEM. It is not Anthropic's paper, and I found no independent confirmation.</p>
+        <p class="aside">Answer as the paper does. The ladder is my rule of thumb, not a standard.</p>
+      </div>
+      <div class="t-k">
+        <h2>Three questions for later</h2>
+        <p class="lede">When the paper comes out, grown-ups will ask three things.</p>
+        <p>Does the trick work on a lock as big as ours? Is it fast enough to matter? Did other experts check it?</p>
+        <p class="aside">Pick the answers and see what happens.</p>
+      </div>
+    </div>
+    <div class="tri" id="tri">
+      <div class="tr-set t-n" id="tri-n"></div>
+      <div class="tr-set t-k" id="tri-k"></div>
+      <div class="ladder" id="tri-l" aria-hidden="true"></div>
+      <p class="verdict" id="tri-v" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -1186,6 +1227,48 @@ document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>b.setAttribute(
     v.textContent=late?tx(`Exposed: ${n} years of your data are readable once the machine exists.`,`Too late! The fox can read ${n} years of notes.`):tx(`Margin: ${m} years to spare.`,`Safe, with ${m} years to spare.`);
   }
   for(const k in R)R[k].oninput=draw;onTrack.push(draw);draw();
+})();
+
+/* ── paper triage ── */
+(function(){
+  const sets={
+    n:{el:$('#tri-n'),rows:[
+      ['Module rank','Rank 1 only','Ranks 2 to 4, where ML-KEM and ML-DSA live'],
+      ['Approximation factor','Too loose to recover keys','Tight enough to recover keys'],
+      ['Quantum resources','Far beyond any machine on a roadmap','Modest enough to plan for'],
+      ['Key recovery or forgery shown','No, it stops at a lattice problem','Yes, against a real parameter set'],
+      ['Checked by others','Not yet reproduced','Reproduced by independent experts']],
+      cut:w=>w===0?0:w<=2?1:w<=4?2:3,ladder:['Academic','Real advance','Serious','Historic']},
+    k:{el:$('#tri-k'),rows:[
+      ['Does it work on a lock as big as ours?','Only on tiny locks','Yes, on real locks'],
+      ['Is the shortcut fast enough to matter?','No, still far too slow','Yes, fast enough'],
+      ['Did other experts check it?','Not yet, so we wait','Yes, and it holds up']],
+      cut:w=>Math.min(w,3),ladder:['Nice maths','Keep watching','Serious','Big news']}};
+  const msg={
+    n:['A good paper for the journals. The standards stay as they are.','A real advance. Expect NIST to comment and to re-examine parameters.','Serious. Expect the HQC schedule to move up and a hard look at ML-KEM, ML-DSA and Falcon.','A historic result. Plan the move off structured lattices.'],
+    k:['Nothing to worry about. Just nice maths.','Keep an eye on it. The lock-checkers will take a look.','Serious. The spare locks get finished sooner.','Big news. Time to swap the locks.']};
+  const none={n:'Nothing is known yet. Set each answer once the paper is out.',k:'Nobody knows yet. Pick the answers once the paper is out.'};
+  const lad=$('#tri-l'),v=$('#tri-v');
+  for(const key in sets){const S=sets[key];S.ans=S.rows.map(()=>null);
+    S.rows.forEach(([q,a,b],i)=>{
+      const r=document.createElement('div');r.className='tr-row';
+      const t=document.createElement('div');t.className='tr-q';t.textContent=q;
+      const bs=document.createElement('div');bs.className='tr-b';
+      [a,b].forEach((txt,j)=>{const bt=document.createElement('button');bt.type='button';bt.className='btn mini';bt.dataset.v=j;bt.textContent=txt;bt.setAttribute('aria-pressed','false');
+        bt.onclick=()=>{S.ans[i]=S.ans[i]===j?null:j;draw()};bs.append(bt)});
+      r.append(t,bs);S.el.append(r)})}
+  function draw(){
+    const key=kid()?'k':'n',S=sets[key];
+    for(const k in sets)sets[k].el.querySelectorAll('.tr-row').forEach((r,i)=>r.querySelectorAll('button').forEach(bt=>bt.setAttribute('aria-pressed',String(sets[k].ans[i]===+bt.dataset.v))));
+    const done=S.ans.filter(a=>a!==null).length,w=S.ans.filter(a=>a===1).length,idx=S.cut(w);
+    lad.replaceChildren(...S.ladder.map((t,i)=>{const s=document.createElement('span');s.textContent=t;if(done&&i===idx)s.className='on';return s}));
+    if(!done){v.className='verdict';v.textContent=none[key];return}
+    let t=msg[key][idx];
+    if(done<S.rows.length)t=tx('So far: ','So far: ')+t;
+    if(key==='n'&&S.ans[4]===0)t+=' Until others reproduce it, treat all of this as provisional.';
+    v.className='verdict '+(idx>=2?'bad':idx===1?'':'good');v.textContent=t;
+  }
+  onTrack.push(draw);draw();
 })();
 
 /* ── game changer: what stands ── */
