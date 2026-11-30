@@ -284,22 +284,35 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .out li b{font:italic 18px/1.25 var(--serif);font-weight:400;color:var(--chalk)}
 .fine{font-size:12.5px;color:var(--dust);margin-top:10px;max-width:none}
 
+/* short story track */
+html:not([data-track=short]) .t-s{display:none!important}
+html[data-track=short] section:not(.t-s){display:none!important}
+.s-b{color:var(--blue)} .s-y{color:var(--yellow)} .s-p{color:var(--pink)} .s-c{color:var(--chalk)}
+.t-s h2{font-size:clamp(42px,6vw,84px);margin-bottom:20px}
+.t-s .lede{font-size:23px;max-width:34ch}
+.t-s p{font-size:19px}
+.t-s .scene text{font-size:18px}
+.ship{animation:ship 6.5s ease-in-out infinite alternate}
+@keyframes ship{from{transform:translateX(0)}to{transform:translateX(250px)}}
+.r5-state{font:italic 18px var(--serif)}
+
 /* tracks */
 html[data-track=kid] h1{font-size:clamp(46px,7.4vw,112px);line-height:.92}
 html[data-track=kid] #s0 .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .title-q{min-height:0}
 html:not([data-track=kid]) .t-k{display:none!important}
 html[data-track=kid] .t-n{display:none!important}
-.track{position:absolute;left:14px;display:flex;gap:6px;align-items:center}
+.track{position:fixed;top:10px;right:10px;display:flex;gap:6px;align-items:center;background:rgba(29,53,48,.92);padding:5px;border-radius:8px;z-index:6}
 .track button{background:none;border:1.5px solid rgba(238,240,230,.55);border-radius:5px;color:var(--chalk);padding:3px 10px;font-size:14px;line-height:1.3;cursor:pointer;white-space:nowrap}
 .track button:hover{background:rgba(238,240,230,.1)}
 .track button[aria-pressed="true"]{background:var(--chalk);color:#4f3521;border-color:var(--chalk)}
 .track .short{display:none}
-@media (max-width:1360px){.track{position:fixed;top:10px;right:10px;left:auto;background:rgba(29,53,48,.92);padding:5px;border-radius:8px;z-index:6}.track .long{display:none}.track .short{display:inline}}
-.legal{position:absolute;right:14px;display:flex;gap:14px;font-size:13px}
+@media (max-width:1100px){.track .long{display:none}.track .short{display:inline}}
+.legal{position:fixed;top:10px;left:10px;display:flex;gap:10px;font-size:12px;background:rgba(29,53,48,.92);padding:7px 10px;border-radius:8px;z-index:6}
 .legal a{color:var(--chalk);opacity:.88;text-decoration:underline;text-decoration-color:rgba(238,240,230,.45);text-underline-offset:3px}
 .legal a:hover{opacity:1;text-decoration-color:var(--chalk)}
-@media (max-width:1360px){.legal{position:fixed;top:10px;left:10px;right:auto;gap:10px;background:rgba(29,53,48,.92);padding:7px 10px;border-radius:8px;z-index:6;font-size:12px}}
+@media (max-width:480px){.track{top:8px;right:8px;gap:4px;padding:4px}.track button{font-size:12.5px;padding:3px 7px}.legal{top:8px;left:8px;gap:7px;font-size:11px;padding:6px 8px}}
+@media (max-width:350px){.legal a:nth-child(3){display:none}}
 .privacy{margin-top:14px;font-size:13px;color:var(--dust);max-width:70ch}
 .privacy a{color:var(--chalk)}
 
@@ -420,7 +433,15 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="7" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-  </defs>
+      <symbol id="sh-fox" viewBox="0 0 80 72"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 L22 28 Q40 20 58 28 L72 6 L76 40 Q62 68 40 68 Q18 68 4 40 Z"/><path d="M34 54 H46 L40 62 Z"/><path d="M10 44 L24 48 M70 44 L56 48"/></g><circle cx="28" cy="42" r="2.8" fill="currentColor"/><circle cx="52" cy="42" r="2.8" fill="currentColor"/></symbol>
+    <symbol id="sh-box" viewBox="0 0 104 74"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 H96 V70 H8 Z"/><path d="M3 12 H101 V26 H3 Z"/><path d="M46 12 V26 M58 12 V26"/></g></symbol>
+    <symbol id="sh-lock" viewBox="0 0 32 44"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H28 V40 H4 Z"/><path d="M9 20 V12 A7 7 0 0 1 23 12 V20"/><path d="M16 27 V33"/></g></symbol>
+    <symbol id="sh-lockopen" viewBox="0 0 32 44"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H28 V40 H4 Z"/><path d="M9 20 V10 A7 7 0 0 1 23 10"/><path d="M16 27 V33"/></g></symbol>
+    <symbol id="sh-house" viewBox="0 0 80 84"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42 L40 8 L74 42"/><path d="M14 36 V80 H66 V36"/><path d="M32 80 V56 H48 V80"/></g></symbol>
+    <symbol id="sh-pc" viewBox="0 0 120 100"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 H114 V68 H6 Z"/><path d="M48 68 L44 88 M72 68 L76 88 M32 90 H88"/></g></symbol>
+    <symbol id="sh-cup" viewBox="0 0 120 150"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 H114 V144 H6 Z"/><path d="M6 52 H114 M6 98 H114"/><path d="M60 6 V144"/></g></symbol>
+    <symbol id="sh-tag" viewBox="0 0 110 60"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 L24 8 H102 V52 H24 Z"/><circle cx="26" cy="30" r="3"/></g></symbol>
+</defs>
 </svg>
 
 <main>
@@ -438,6 +459,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <div class="row pick" role="group" aria-label="Story">
         <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
         <button class="btn" data-set="nerd" data-go>For programmers</button>
+        <button class="btn" data-set="short">Short story, 6 pages</button>
       </div>
       <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures play by themselves; touch one to take over. Press <kbd>T</kbd> for the explain-like-I'm-five story.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the page. The pictures play by themselves. Touch one to try it yourself. Press <kbd>T</kbd> for the version for programmers.</span></p>
     </div>
@@ -1005,12 +1027,132 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   </div>
 </section>
 
+<!-- short story -->
+<section id="r1" class="t-s" data-name="The story">
+  <div class="wrap">
+    <div>
+      <h2>Mia, Leo and the sneaky fox</h2>
+      <p class="lede">Mia and Leo send each other secret notes. A sneaky fox wants to read them, so every note travels in a locked box.</p>
+      <p class="aside">Watch the box go.</p>
+    </div>
+    <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="A locked box travels from Mia's house to Leo's house while a fox watches">
+      <use href="#sh-house" x="20" y="116" width="92" height="97"/><text x="66" y="244" text-anchor="middle">Mia</text>
+      <use href="#sh-house" x="448" y="116" width="92" height="97"/><text x="494" y="244" text-anchor="middle">Leo</text>
+      <path d="M122 168 C210 118 350 118 438 168" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <g class="ship"><use href="#sh-box" x="126" y="136" width="64" height="46"/><use href="#sh-lock" x="146" y="161" width="14" height="19" class="s-y"/></g>
+      <path d="M280 236 V150" fill="none" stroke="currentColor" class="s-p" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <use href="#sh-fox" x="240" y="236" width="80" height="72" class="s-p"/><text x="280" y="334" text-anchor="middle" class="s-p">the sneaky fox</text>
+    </svg>
+  </div>
+</section>
+
+<section id="r2" class="t-s" data-name="Two locks">
+  <div class="wrap">
+    <div>
+      <h2>Two locks are better than one</h2>
+      <p class="lede">The blue lock is old and trusted. The yellow lock is new, built for the future.</p>
+      <p>The fox has to open <strong>both</strong>.</p>
+    </div>
+    <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="A box with an old blue lock and a new yellow lock">
+      <use href="#sh-box" x="170" y="84" width="220" height="156"/>
+      <use href="#sh-lock" x="212" y="166" width="46" height="63" class="s-b"/>
+      <use href="#sh-lock" x="300" y="166" width="46" height="63" class="s-y"/>
+      <text x="235" y="268" text-anchor="middle" class="s-b">old blue lock</text>
+      <text x="323" y="292" text-anchor="middle" class="s-y">new yellow lock</text>
+      <use href="#sh-fox" x="30" y="214" width="80" height="72" class="s-p"/><text x="70" y="312" text-anchor="middle" class="s-p">I need both!</text>
+    </svg>
+  </div>
+</section>
+
+<section id="r3" class="t-s" data-name="Why change?">
+  <div class="wrap">
+    <div>
+      <h2>Why change the locks at all?</h2>
+      <p class="lede">The fox is patient. It saves every box it sees.</p>
+      <p>One day a giant computer might open the old blue lock. Then the fox could read every saved note.</p>
+      <p class="aside">That computer does not exist yet.</p>
+    </div>
+    <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="The fox's cupboard of saved boxes, and a giant computer that is not built yet">
+      <use href="#sh-cup" x="30" y="62" width="150" height="188"/>
+      <use href="#sh-box" x="42" y="88" width="52" height="37"/><use href="#sh-box" x="114" y="88" width="52" height="37"/>
+      <use href="#sh-box" x="42" y="145" width="52" height="37"/><use href="#sh-box" x="114" y="145" width="52" height="37"/>
+      <use href="#sh-box" x="42" y="211" width="52" height="37"/><use href="#sh-box" x="114" y="211" width="52" height="37"/>
+      <text x="105" y="282" text-anchor="middle">saved boxes</text>
+      <use href="#sh-fox" x="196" y="196" width="72" height="65" class="s-p"/><text x="232" y="294" text-anchor="middle" class="s-p">the patient fox</text>
+      <use href="#sh-pc" x="318" y="62" width="206" height="172" style="stroke-dasharray:7 7" class="s-c"/>
+      <text x="421" y="166" text-anchor="middle" style="font-size:64px">?</text>
+      <text x="421" y="272" text-anchor="middle">a giant computer,</text><text x="421" y="294" text-anchor="middle">not built yet</text>
+    </svg>
+  </div>
+</section>
+
+<section id="r4" class="t-s" data-name="The rumour">
+  <div class="wrap">
+    <div>
+      <h2>Then came a rumour</h2>
+      <p class="lede">Someone leaked the title of a science paper. It sounds like a shortcut for the puzzle behind the yellow lock.</p>
+      <p>Nobody has seen the paper. Nobody knows if it is true.</p>
+    </div>
+    <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="The yellow lock with a tag that says: a shortcut?">
+      <use href="#sh-lock" x="150" y="70" width="120" height="165" class="s-y"/>
+      <path d="M210 82 C250 40 320 52 336 104" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <use href="#sh-tag" x="318" y="98" width="170" height="93"/>
+      <text x="408" y="150" text-anchor="middle" class="s-p">a shortcut?</text>
+      <text x="408" y="226" text-anchor="middle">no paper yet</text>
+      <use href="#sh-fox" x="40" y="236" width="72" height="65" class="s-p"/><text x="76" y="326" text-anchor="middle" class="s-p">the fox listens</text>
+    </svg>
+  </div>
+</section>
+
+<section id="r5" class="t-s" data-name="If it were true">
+  <div class="wrap">
+    <div>
+      <h2>If the rumour were true…</h2>
+      <p class="lede">Pick one and see what the giant computer could open.</p>
+      <div class="row">
+        <button class="btn" id="r5-wrong" aria-pressed="true">The rumour is wrong</button>
+        <button class="btn" id="r5-true" aria-pressed="false">The rumour is true</button>
+      </div>
+      <p class="verdict" id="r5-v" aria-live="polite"></p>
+    </div>
+    <svg class="fig scene lite" viewBox="0 0 560 360" role="img" aria-label="Three locks: old blue, new yellow and a spare one, shown open or closed">
+      <use id="r5-b" href="#sh-lock" x="52" y="100" width="82" height="113" class="s-b"/>
+      <use id="r5-y" href="#sh-lock" x="239" y="100" width="82" height="113" class="s-y"/>
+      <use id="r5-c" href="#sh-lock" x="426" y="100" width="82" height="113" class="s-c"/>
+      <text x="93" y="246" text-anchor="middle">old blue lock</text><text x="93" y="274" text-anchor="middle" class="r5-state" id="r5-bs"></text>
+      <text x="280" y="246" text-anchor="middle">new yellow lock</text><text x="280" y="274" text-anchor="middle" class="r5-state" id="r5-ys"></text>
+      <text x="467" y="246" text-anchor="middle">spare lock</text><text x="467" y="274" text-anchor="middle" class="r5-state" id="r5-cs"></text>
+      <text x="280" y="336" text-anchor="middle" style="font-size:15px;fill:var(--dust)">This is the future. Today no giant computer exists.</text>
+    </svg>
+  </div>
+</section>
+
+<section id="r6" class="t-s" data-name="Should you worry?">
+  <div class="wrap">
+    <div>
+      <h2>So, should you worry?</h2>
+      <p class="lede">Not today. Nothing is broken.</p>
+      <div class="row" style="margin-top:26px">
+        <button class="btn" data-set="kid">Hear the longer story</button>
+        <button class="btn" data-set="nerd">For programmers</button>
+      </div>
+    </div>
+    <ol class="todo">
+      <li><b>Keep both locks on.</b><span>The yellow lock still helps. Nothing needs switching off.</span></li>
+      <li><b>Wait for the paper.</b><span>Then we will know what the shortcut really is.</span></li>
+      <li><b>Let experts check it.</b><span>It takes days or weeks to find mistakes.</span></li>
+      <li><b>Finish the spare locks.</b><span>Locks made from different puzzles, just in case.</span></li>
+    </ol>
+  </div>
+</section>
+
 </main>
 
 <nav aria-label="Sections">
   <div class="track" role="group" aria-label="Story">
     <button type="button" data-set="nerd" aria-pressed="true"><span class="long">For programmers</span><span class="short">Dev</span></button>
     <button type="button" data-set="kid" aria-pressed="false"><span class="long">Explain like I'm five</span><span class="short">ELI5</span></button>
+    <button type="button" data-set="short" aria-pressed="false"><span class="long">Short story</span><span class="short">Short</span></button>
   </div>
   <button class="step" id="prev" aria-label="Previous section">‹</button>
   <div class="dots" id="dots"></div>
@@ -1031,9 +1173,9 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const html=document.documentElement,onTrack=[];
 const kid=()=>html.dataset.track==='kid',tx=(n,k)=>kid()?k:n;
 (function(){let t=null;
-  try{const q=new URLSearchParams(location.search).get('track');if(q==='eli5'||q==='kid')t='kid';else if(q==='nerd'||q==='dev')t='nerd'}catch(e){}
+  try{const q=new URLSearchParams(location.search).get('track');if(q==='eli5'||q==='kid')t='kid';else if(q==='nerd'||q==='dev')t='nerd';else if(q==='short')t='short'}catch(e){}
   if(!t){try{t=localStorage.getItem('track')}catch(e){}}
-  html.dataset.track=t==='nerd'?'nerd':'kid'})();
+  html.dataset.track=t==='nerd'||t==='short'?t:'kid'})();
 html.classList.add('js');
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], dot=(a,b)=>a[0]*b[0]+a[1]*b[1], len=a=>Math.hypot(a[0],a[1]);
 
@@ -1449,11 +1591,28 @@ demo('st',[[300,d=>triReset()],
 demo('sg',[[400,d=>{d.set('#g-l',false);d.set('#g-q',false)}],[3000,d=>d.set('#g-q',true)],[4200,d=>d.set('#g-l',true)]]);
 demo('e5',[1,2,3].map(i=>[5500,d=>{d.press(`.q:nth-child(${i}) button`);d.press(`.q:nth-child(${i+1}) button`)}]));
 
+/* ── short story: page 5 ── */
+(function(){
+  const bw=$('#r5-wrong'),bt=$('#r5-true'),v=$('#r5-v');let yes=false;
+  const lock=(id,open,cls,st,label)=>{const u=$('#'+id);u.setAttribute('href',open?'#sh-lockopen':'#sh-lock');u.setAttribute('class',cls);const t=$('#'+st);t.textContent=label;t.setAttribute('class','r5-state '+(open?'s-p':'s-y'))};
+  function draw(){
+    lock('r5-b',true,'s-p','r5-bs','open');
+    lock('r5-y',yes,yes?'s-p':'s-y','r5-ys',yes?'open':'holds');
+    lock('r5-c',false,'s-c','r5-cs','holds');
+    bw.setAttribute('aria-pressed',String(!yes));bt.setAttribute('aria-pressed',String(yes));
+    v.className='verdict '+(yes?'bad':'good');
+    v.textContent=yes?'Both open. Only the spare lock, built from a different puzzle, still holds.':'The giant computer opens the old blue lock. The yellow lock still holds.';
+  }
+  bw.onclick=()=>{yes=false;draw()};bt.onclick=()=>{yes=true;draw()};draw();
+})();
+
+demo('r5',[[3200,d=>d.press('#r5-true')]]);
+
 /* ── navigation ── */
 (function(){
   const all=[...document.querySelectorAll('section')],dots=$('#dots'),where=$('#where');let secs=[],cur=0,shown=null;
   function build(){
-    secs=all.filter(s=>!s.classList.contains(kid()?'t-n':'t-k'));dots.replaceChildren();
+    const tr=html.dataset.track;secs=all.filter(s=>tr==='short'?s.classList.contains('t-s'):!s.classList.contains('t-s')&&!s.classList.contains(kid()?'t-n':'t-k'));dots.replaceChildren();
     secs.forEach((s,i)=>{const b=document.createElement('button');b.append(document.createElement('i'));b.onclick=()=>go(i);dots.append(b)});
   }
   build();
@@ -1484,14 +1643,15 @@ demo('e5',[1,2,3].map(i=>[5500,d=>{d.press(`.q:nth-child(${i}) button`);d.press(
     html.dataset.track=t;
     document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===t));
     try{localStorage.setItem('track',t)}catch(e){}
-    try{const u=new URL(location.href);u.searchParams.set('track',t==='kid'?'eli5':'nerd');history.replaceState(null,'',u)}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set('track',t==='kid'?'eli5':t==='short'?'short':'nerd');history.replaceState(null,'',u)}catch(e){}
     const was=secs[cur];build();
     let i=secs.indexOf(was);if(i<0)i=secs.findIndex(s=>s.id===was.dataset.twin);if(i<0)i=Math.min(cur,secs.length-1);
+    if(t==='short'||(was&&was.classList.contains('t-s')))i=0;
     cur=i;labels();mark(i);onTrack.forEach(f=>f());
     secs[cur].scrollIntoView({block:'start'});
   }
   document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{setTrack(b.dataset.set);if('go' in b.dataset)go(1)});
-  addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.matches&&e.target.matches('textarea,input[type=text],input[type=search]'))){setTrack(kid()?'nerd':'kid');e.preventDefault()}});
+  addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.matches&&e.target.matches('textarea,input[type=text],input[type=search]'))){setTrack({nerd:'kid',kid:'short',short:'nerd'}[html.dataset.track]);e.preventDefault()}});
   document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===html.dataset.track));
   labels();mark(0);
 })();

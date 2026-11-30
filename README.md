@@ -2,7 +2,8 @@
 
 A single-file explainer about the reported (unconfirmed) quantum result on module
 lattices. It tells the story twice: explain-like-I'm-five (the default) and for
-programmers, about ML-KEM and hybrid TLS. Switch with the tray buttons or `T`.
+programmers, about ML-KEM and hybrid TLS. A third, short ELI5 story (6 pages) is also there. Switch with the buttons at the top or
+`T`, or open the page with `?track=eli5`, `?track=nerd` or `?track=short`.
 
 Open `index.html` in a browser. It needs no server and no network: fonts are
 embedded. Step through with the arrow keys or scroll.
