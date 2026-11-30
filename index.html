@@ -325,6 +325,38 @@ html[data-track=kid] .t-n{display:none!important}
 .q .a>div{overflow:hidden}
 .q .a p{padding-bottom:16px;font-size:17px}
 
+/* self-playing figures and list motion */
+.poke{animation:poke .7s ease-out}
+@keyframes poke{from{box-shadow:0 0 0 0 rgba(243,215,122,.9)}to{box-shadow:0 0 0 16px rgba(243,215,122,0)}}
+.tog{border-radius:6px}
+.chip{transition:border-color .4s,background .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.chip b,.chip small{transition:color .4s}
+.chip[data-s=broken]{transform:rotate(-1.6deg) translateY(2px)}
+.chip[data-s=broken]:nth-child(even){transform:rotate(1.4deg) translateY(2px)}
+.hs .seg,.hs .sec,.hs .keys,.hs .sliver{transition:color .4s,background .4s,opacity .3s}
+.js #s5 .now,.js #s5 .new{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease-in-out .3s}
+.js #s5 .new{transition-delay:1.2s}
+.js #s5.in .now,.js #s5.in .new{stroke-dashoffset:0}
+.js #s5 .cy,.js #s5 .cp,.js #s5 .drop{opacity:0;transition:opacity .5s 1.6s}
+.js #s5.in .cy,.js #s5.in .cp,.js #s5.in .drop{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js #s1 .seg{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) .35s,color .4s,background .4s}
+  .js #s1 .hs>div:nth-child(2) .seg{transition-delay:.8s,0s,0s}
+  .js #s1.in .seg{transform:none}
+  .js #s1 .mix>*{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,color .4s}
+  .js #s1.in .mix>*{opacity:1;transform:none}
+  .js #s1.in .mix>:nth-child(1){transition-delay:1.5s,1.5s,0s}.js #s1.in .mix>:nth-child(2){transition-delay:1.7s,1.7s,0s}.js #s1.in .mix>:nth-child(3){transition-delay:1.9s,1.9s,0s}.js #s1.in .mix>:nth-child(4){transition-delay:2.1s,2.1s,0s}.js #s1.in .mix>:nth-child(5){transition-delay:2.3s,2.3s,0s}
+  .js section :is(.tl li,.here,.todo li,.prec>div,.reserve li,.watch li,.bottom,.clocks li,.scope li,.cols li,.port>div:not(.togs)){opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .js section.in :is(.tl li,.here,.todo li,.prec>div,.reserve li,.watch li,.bottom,.clocks li,.scope li,.cols li,.port>div:not(.togs)){opacity:1;transform:none}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(1){transition-delay:.35s}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(2){transition-delay:.55s}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(3){transition-delay:.75s}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(4){transition-delay:.95s}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(5){transition-delay:1.15s}
+  .js section.in :is(li,.prec>div,.port>div):nth-child(6){transition-delay:1.35s}
+  .js section.in :is(.here,.bottom){transition-delay:1.3s}
+}
+
 /* nav tray */
 nav{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:16px;
   background:linear-gradient(#6b4a2f,#4f3521);border-top:2px solid #86603f;box-shadow:0 -6px 18px rgba(0,0,0,.28);z-index:5;padding:0 14px}
@@ -379,7 +411,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
         <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
         <button class="btn" data-set="nerd" data-go>For programmers</button>
       </div>
-      <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures are live: drag, toggle, slide. Press <kbd>T</kbd> for the explain-like-I'm-five story.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the page. Try the pictures: drag, tick, slide. Press <kbd>T</kbd> for the version for programmers.</span></p>
+      <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures play by themselves; touch one to take over. Press <kbd>T</kbd> for the explain-like-I'm-five story.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the page. The pictures play by themselves. Touch one to try it yourself. Press <kbd>T</kbd> for the version for programmers.</span></p>
     </div>
     <svg id="hero" class="fig chalk" viewBox="0 0 460 460" role="img" aria-label="A lattice of points with a crack running through it"></svg>
   </div>
@@ -1045,9 +1077,9 @@ function lattice(svg,onChange){
   s.append(el('line',{x1:X(200),x2:X(1150),y1:Y(64),y2:Y(64),class:'ref'}));
   s.append(el('text',{x:X(1150),y:Y(64)+17,'text-anchor':'end'},'2⁶⁴: classical computers do this today'));
   let d='';for(let n=260;n<=1120;n+=20)d+=(d?'L':'M')+X(n)+' '+Y(Math.max(0,now(n)));
-  s.append(el('path',{d,class:'now'}));
+  s.append(el('path',{d,pathLength:1,class:'now'}));
   s.append(el('text',{x:X(700),y:Y(now(700))-26,class:'ty','text-anchor':'end'},'known quantum attack'));
-  const curve=el('path',{class:'new'}),lab=el('text',{class:'tp'},'quasi-polynomial'),dyn=el('g');s.append(curve,lab,dyn);
+  const curve=el('path',{pathLength:1,class:'new'}),lab=el('text',{class:'tp'},'quasi-polynomial'),dyn=el('g');s.append(curve,lab,dyn);
   const sets=[[512,'ML-KEM-512'],[768,'ML-KEM-768'],[1024,'ML-KEM-1024']];
   sets.forEach(([n,name])=>{s.append(el('circle',{cx:X(n),cy:Y(now(n)),r:5.5,class:'cy'}));s.append(el('text',{x:X(n),y:Y(0)+24,'text-anchor':'middle'},n))});
   const inp=$('#c'),read=$('#read');
@@ -1135,7 +1167,7 @@ function lattice(svg,onChange){
 /* shortcut */
 (function(){
   const s=$('#piles'),inp=$('#e4-n'),v=$('#e4-v'),B=318,TOP=80,H=B-TOP,SC=1000,fmt=n=>Math.round(n).toLocaleString('en-US');
-  let target=still?14:1,shown=target,timer=0,played=false;
+  let target=still?14:1,shown=target,timer=0;
   const mk=(x,c)=>{const g=el('g',{class:c}),r=el('rect',{x,width:120,class:'pile'}),n=el('text',{x:x+60,'text-anchor':'middle',class:'num'}),o=el('text',{x:x+60,y:TOP+26,'text-anchor':'middle'},'↑ off the board');g.append(r,o,n);s.append(g);return{r,n,o}};
   s.append(el('path',{d:`M60 ${B}h440`,class:'ln'}),el('text',{x:60,y:22},'how high the fox must climb'));
   const a=mk(120,'y'),b=mk(320,'p');
@@ -1155,7 +1187,6 @@ function lattice(svg,onChange){
   $('#e4-play').onclick=()=>{if(still){shown=target=20;draw()}else play()};
   draw();
   if(!still)loop($('#e4'),()=>{
-    if(!played){played=true;play()}
     if(Math.abs(target-shown)>.004){shown+=(target-shown)*.14;if(Math.abs(target-shown)<=.004)shown=target;draw()}
   });
 })();
@@ -1224,9 +1255,35 @@ document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>b.setAttribute(
   q.onchange=l.onchange=upd;onTrack.push(upd);upd();
 })();
 
+/* ── self-playing figures ──
+   Each interactive slide runs a short script when it comes into view, pressing its own controls.
+   Touching anything on a slide hands that slide over to the reader for good. */
+const demos=[];
+function demo(id,steps){
+  const sec=$('#'+id);let timers=[],gen=0,touched=false;
+  const stop=()=>{timers.forEach(clearTimeout);timers=[];gen++};
+  const api={
+    press(e){if(typeof e==='string')e=sec.querySelector(e);if(!e||e.disabled)return;const t=e.closest('.tog')||e;t.classList.add('poke');setTimeout(()=>t.classList.remove('poke'),750);e.click()},
+    set(e,on){e=sec.querySelector(e);if(e.checked!==on)api.press(e)},
+    slide(e,to,ms=1500){e=sec.querySelector(e);const a=+e.value,g=gen;tween(ms,k=>{if(g!==gen)return;e.value=a+(to-a)*k;e.dispatchEvent(new Event('input'))})}};
+  ['pointerdown','keydown'].forEach(ev=>sec.addEventListener(ev,e=>{if(e.isTrusted){touched=true;stop()}},true));
+  demos.push({sec,stop,start(){stop();if(touched||still)return;let t=0;steps.forEach(([d,f])=>{t+=d;timers.push(setTimeout(()=>f(api),t))})}});
+}
+demo('e1',[[4200,d=>d.press('[data-lock="0"]')],[5200,d=>d.press('[data-lock="1"]')]]);
+demo('sy',[[500,d=>d.slide('#m-z',30,900)],[2600,d=>d.slide('#m-z',12)],[3200,d=>d.slide('#m-y',15)],[3200,d=>d.slide('#m-x',22)]]);
+demo('e3',[[400,d=>{d.set('#e3-r',false);d.set('#e3-q',false)}],[2600,d=>d.set('#e3-q',true)],[3600,d=>d.set('#e3-r',true)]]);
+demo('s1',[[400,d=>{d.set('#t-r',false);d.set('#t-q',false)}],[3600,d=>d.set('#t-q',true)],[4200,d=>d.set('#t-r',true)]]);
+demo('s2',[[2600,d=>d.press('[data-basis=pk]')],[2800,d=>d.press('#lat1-drop')],[2600,d=>d.press('#lat1-drop')],[2800,d=>d.press('[data-basis=sk]')],[2600,d=>d.press('#lat1-drop')]]);
+demo('s3',[[400,d=>d.press('#red-reset')],[2400,d=>d.press('#red-step')],...Array(6).fill([1700,d=>d.press('#red-step')])]);
+demo('s4',[[400,d=>d.press('#tq button:nth-of-type(1)')],...[2,3,4].map(i=>[5200,d=>d.press(`#tq button:nth-of-type(${i})`)])]);
+demo('s5',[[300,d=>d.slide('#c',1,300)],[3400,d=>d.slide('#c',.4,1800)],[4200,d=>d.slide('#c',2,2200)],[4200,d=>d.slide('#c',1)]]);
+demo('e4',[[700,d=>d.press('#e4-play')]]);
+demo('sg',[[400,d=>{d.set('#g-l',false);d.set('#g-q',false)}],[3000,d=>d.set('#g-q',true)],[4200,d=>d.set('#g-l',true)]]);
+demo('e5',[1,2,3].map(i=>[5500,d=>{d.press(`.q:nth-child(${i}) button`);d.press(`.q:nth-child(${i+1}) button`)}]));
+
 /* ── navigation ── */
 (function(){
-  const all=[...document.querySelectorAll('section')],dots=$('#dots'),where=$('#where');let secs=[],cur=0;
+  const all=[...document.querySelectorAll('section')],dots=$('#dots'),where=$('#where');let secs=[],cur=0,shown=null;
   function build(){
     secs=all.filter(s=>!s.classList.contains(kid()?'t-n':'t-k'));dots.replaceChildren();
     secs.forEach((s,i)=>{const b=document.createElement('button');b.append(document.createElement('i'));b.onclick=()=>go(i);dots.append(b)});
@@ -1234,7 +1291,7 @@ document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>b.setAttribute(
   build();
   const nm=s=>tx(s.dataset.name,s.dataset.nameK||s.dataset.name);
   function labels(){[...dots.children].forEach((b,j)=>{b.setAttribute('aria-label',`${j+1}. ${nm(secs[j])}`);b.title=nm(secs[j])});where.textContent=nm(secs[cur])}
-  function mark(i){if(i<0)return;cur=i;[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=nm(secs[i]);$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
+  function mark(i){if(i<0)return;cur=i;if(secs[i]!==shown){shown=secs[i];demos.forEach(d=>d.sec===shown?d.start():d.stop())}[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=nm(secs[i]);$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
   function go(i){i=Math.max(0,Math.min(secs.length-1,i));
     const top=secs[i].getBoundingClientRect().top+scrollY;
     scrollTo({top,behavior:still?'auto':'smooth'});mark(i)}
