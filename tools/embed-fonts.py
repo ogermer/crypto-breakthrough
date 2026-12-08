@@ -13,7 +13,7 @@ for m in re.finditer(r"/\* latin \*/\s*(@font-face\s*{[^}]*})", css):
     url = re.search(r"url\((https://[^)]+)\)", block).group(1)
     data = base64.b64encode(get(url)).decode()
     out.append(block.replace(url, "data:font/woff2;base64," + data))
-for name in ("index.html", "links.html"):
+for name in ("index.html", "de.html", "links.html", "rework-mockup.html", "impressum.html", "datenschutz.html"):
     p = pathlib.Path(name)
     html = p.read_text()
     html = re.sub(r"/\*FONTS:START\*/.*?/\*FONTS:END\*/",

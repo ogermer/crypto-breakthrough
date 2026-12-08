@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A crack in the lattice?</title>
-<meta name="description" content="What the published lattice result means for ML-KEM and hybrid TLS, explained for programmers.">
+<title>Two findings about internet encryption, December 2026</title>
+<meta name="description" content="The lattice paper and the P-256 warnings of November and December 2026: what happened when, and what it means for ML-KEM, hybrid TLS and your certificates.">
 <link rel="canonical" href="https://crypto-explainer.swarmsay.com/">
+<link rel="alternate" hreflang="en" href="https://crypto-explainer.swarmsay.com/">
+<link rel="alternate" hreflang="de" href="https://crypto-explainer.swarmsay.com/de.html">
+<link rel="alternate" hreflang="x-default" href="https://crypto-explainer.swarmsay.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Crypto explainer">
-<meta property="og:title" content="A crack in the lattice?">
-<meta property="og:description" content="What the published lattice result means for ML-KEM and hybrid TLS, explained for programmers.">
+<meta property="og:title" content="Two findings about internet encryption, December 2026">
+<meta property="og:description" content="The lattice paper and the P-256 warnings of November and December 2026: what happened when, and what it means for ML-KEM, hybrid TLS and your certificates.">
 <meta property="og:url" content="https://crypto-explainer.swarmsay.com/">
 <meta property="og:image" content="https://crypto-explainer.swarmsay.com/og-image.jpg">
 <meta property="og:image:width" content="1733">
 <meta property="og:image:height" content="907">
-<meta property="og:image:alt" content="A crack in the lattice? Quantum algorithms and the future of encryption. Two padlocks, X25519 and ML-KEM, on a glowing lattice with a crack and a fox.">
+<meta property="og:image:alt" content="Two findings about internet encryption. One to watch. One with a deadline. December 2026. Two padlocks, P-256 and ML-KEM, on a glowing lattice with a crack and a fox.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A crack in the lattice?">
-<meta name="twitter:description" content="What the published lattice result means for ML-KEM and hybrid TLS, explained for programmers.">
+<meta name="twitter:title" content="Two findings about internet encryption, December 2026">
+<meta name="twitter:description" content="The lattice paper and the P-256 warnings of November and December 2026: what happened when, and what it means for ML-KEM, hybrid TLS and your certificates.">
 <meta name="twitter:image" content="https://crypto-explainer.swarmsay.com/og-image.jpg">
 <style>
 /*FONTS:START*/
@@ -300,7 +304,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* short story track */
 html:not([data-track=short]) .t-s{display:none!important}
-html[data-track=short] section:not(.t-s){display:none!important}
+html[data-track=short] section:not(.t-s):not(.t-all){display:none!important}
 .s-b{color:var(--blue)} .s-y{color:var(--yellow)} .s-p{color:var(--pink)} .s-c{color:var(--chalk)}
 .t-s h2{font-size:clamp(42px,6vw,84px);margin-bottom:20px}
 .t-s .lede{font-size:23px;max-width:34ch}
@@ -331,6 +335,10 @@ html[data-track=kid] .t-n{display:none!important}
 .track button{background:none;border:1.5px solid rgba(238,240,230,.55);border-radius:5px;color:var(--chalk);padding:3px 10px;font-size:14px;line-height:1.3;cursor:pointer;white-space:nowrap}
 .track button:hover{background:rgba(238,240,230,.1)}
 .track button[aria-pressed="true"]{background:var(--chalk);color:#4f3521;border-color:var(--chalk)}
+.track .lang{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding-left:8px;border-left:1px solid rgba(238,240,230,.4)}
+.track .lang a,.track .lang b{font-size:13.5px;font-weight:500;line-height:1.3;padding:3px 7px;border-radius:5px;color:var(--chalk);text-decoration:none}
+.track .lang a:hover{background:rgba(238,240,230,.1)}
+.track .lang b{background:rgba(238,240,230,.2)}
 .track .short{display:none}
 @media (max-width:1100px){.track .long{display:none}.track .short{display:inline}}
 @media (max-width:480px){.track{top:8px;right:8px;gap:4px;padding:4px}.track button{font-size:12.5px;padding:3px 7px}}
@@ -430,13 +438,213 @@ nav .dots button[aria-current="true"] i{background:var(--chalk);width:28px;heigh
 nav .step{background:none;border:0;cursor:pointer;font:400 30px/1 var(--serif);color:var(--chalk);width:40px;height:40px}
 nav .step:disabled{opacity:.3;cursor:default}
 nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-align:center}
-@media (max-width:640px){nav .where{display:none}nav .dots button{width:19px}nav .dots i{width:12px}nav .dots button[aria-current="true"] i{width:16px}nav{gap:8px}}
+@media (max-width:640px){nav .dots button{width:19px}nav .dots i{width:12px}nav .dots button[aria-current="true"] i{width:16px}nav{gap:8px}}
 
 @media (max-width:900px){
   .wrap,#s0 .wrap{grid-template-columns:minmax(0,1fr)}
   section{align-items:flex-start}
   html{scroll-snap-type:none}
 }
+/* shared slides: shown in every track; .v-n is the developers' wording, .v-k the simple one */
+html:not([data-track=nerd]) .v-n{display:none!important}
+html[data-track=nerd] .v-k{display:none!important}
+
+/* home · status board */
+#home .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:900px){#home .wrap{grid-template-columns:minmax(0,1fr)}}
+html #home h1.home-h{font-size:clamp(38px,4.4vw,68px);line-height:1.02}
+.home-h em{display:block}
+#home .lede{margin-top:26px;max-width:42ch}
+#home .jump{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:italic 16px var(--serif);color:var(--dust);max-width:none}
+#home .hint{margin-top:16px}
+.board{display:grid;gap:12px}
+.story{border:1.5px solid var(--yellow);border-radius:8px;padding:14px 18px 16px}
+.story.e{border-color:var(--pink);border-style:dashed}
+.story .kick{font:italic 18px/1.3 var(--serif);color:var(--yellow);max-width:none}
+.story.e .kick{color:var(--pink)}
+.story h3{font:400 clamp(28px,2.7vw,38px)/1.05 var(--serif);margin:2px 0 8px}
+.story p{font-size:14.5px;line-height:1.42;max-width:none}
+.story .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.story .tags .st{padding:3px 9px}
+.btn.ghost{border-style:dashed;opacity:.85}
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-top:1.5px dashed rgba(238,240,230,.35);padding-top:16px}
+.count b{font:400 clamp(58px,6vw,86px)/.9 var(--serif);color:var(--pink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.count p{font-size:15.5px;max-width:none}
+
+/* story 2 */
+html #c0 h1.s2-h{font-size:clamp(48px,6.4vw,104px)}
+#c0 .lede{margin-top:24px;max-width:46ch}
+.s2-fig{margin:0;text-align:center}
+.locks2{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px)}
+.lk2{display:grid;justify-items:center;gap:4px;font-size:15px}
+.lk2 svg{width:clamp(110px,12vw,170px);height:auto;overflow:visible}
+.lk2.b{color:var(--blue)} .lk2.y{color:var(--yellow)}
+.lk2 b{font:400 20px var(--serif);color:var(--chalk)} .lk2 i{font:italic 18px var(--serif)}
+.lk2.b i{color:var(--pink)} .lk2.y i{color:#a8dcae}
+.plus{font:400 44px var(--serif);color:var(--dust)}
+.wob{transform-origin:45px 98px;animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-5deg)}76%{transform:rotate(4deg)}84%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.wob{animation:none}}
+.s2-fig .cap{max-width:38ch;margin:16px auto 0}
+.kl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.klc{border-top:4px solid var(--chalk);background:rgba(0,0,0,.12);border-radius:0 0 8px 8px;padding:12px 16px 16px}
+.klc.k{border-color:var(--yellow)} .klc.l{border-color:var(--chalk);border-top-style:dashed} .klc.o{border-color:var(--dust);border-top-style:dotted}
+.klc h3{font:400 28px/1.1 var(--serif);margin:0 0 10px} .klc.k h3{color:var(--yellow)}
+.klc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.klc li{font-size:15px;line-height:1.42;color:var(--dust)}
+html:not([data-track=nerd]) .klc li{font-size:17px}
+.klc .st{font-size:13px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.clues{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.clues li{display:grid;grid-template-columns:14ch minmax(0,1fr);gap:14px;border-left:3px solid var(--blue);padding:2px 0 2px 12px;font-size:15px;line-height:1.42;color:var(--dust)}
+.clues b{font:italic 16px/1.3 var(--serif);color:var(--chalk);font-weight:400}
+.s2-side{display:grid;gap:18px;align-content:start}
+.s2-side h3{font:400 26px/1.1 var(--serif);margin:0 0 8px}
+.counter,.x255,.s2-side .why,.s2-side .next{border:1.5px solid rgba(238,240,230,.4);border-radius:8px;padding:14px 18px}
+.x255{border-color:var(--blue);border-style:dashed} .x255 h3{color:var(--blue)}
+.s2-side p,.s2-side li{font-size:15px;line-height:1.45;max-width:none;color:var(--dust)}
+.s2-side ul{padding-left:18px;margin:0;display:grid;gap:6px} .s2-side li b{color:var(--chalk);font-weight:500}
+.s2-side .next .row{margin-top:10px;gap:8px;flex-wrap:wrap}
+.dang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dg{border:1.5px solid var(--pink);border-radius:8px;padding:16px 20px}
+.dg.rec{border-color:var(--blue);border-style:dashed}
+.dg h3{font:400 28px/1.1 var(--serif);margin:0 0 8px} .dg.id h3{color:var(--pink)} .dg.rec h3{color:var(--blue)}
+.dg p{font-size:15.5px;line-height:1.45;max-width:none}
+.dg .fix{margin-top:10px;color:var(--chalk)} .dg .fix b{color:var(--yellow);font-weight:500}
+.lives{margin-top:20px} .lives h3{font:400 24px/1.1 var(--serif);margin-bottom:6px} .lives p{max-width:none;font-size:15.5px;line-height:1.5}
+.dates{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:10px}
+.dates li{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:14px;align-items:baseline;border-left:3px solid var(--pink);padding:4px 0 4px 12px;font-size:15.5px;line-height:1.42;color:var(--dust)}
+.dates b{font:400 22px/1.1 var(--serif);color:var(--chalk);font-weight:400}
+.dates li.big{border-left-width:6px} .dates li.big b{color:var(--pink);font-size:28px}
+.dates li.soft{border-left-style:dashed;border-left-color:var(--dust)}
+@media (max-width:1100px){.kl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.dang{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.clues li,.dates li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* what to do, by persona */
+#do .lede-s{max-width:none;margin:-6px 0 18px;font-size:16px}
+.u{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px;flex:none}
+.u.g{background:#a8dcae} .u.y{background:var(--yellow)} .u.r{background:var(--pink)}
+.do-grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.plist{display:grid;gap:3px}
+.plist button{display:flex;align-items:center;gap:4px;text-align:left;background:none;border:1.5px solid transparent;border-radius:6px;padding:6px 10px 6px 2px;color:var(--chalk);font-size:15.5px;line-height:1.25;cursor:pointer}
+.plist button:hover{background:rgba(238,240,230,.07)}
+.plist button[aria-pressed="true"]{border-color:var(--chalk);background:rgba(238,240,230,.1)}
+.pd{border-left:2px dashed rgba(238,240,230,.3);padding-left:clamp(16px,2.5vw,32px);min-height:420px}
+.pd h3{font:400 clamp(30px,3vw,42px)/1.05 var(--serif);margin:0}
+.pd .who{font:italic 17px/1.3 var(--serif);color:var(--dust);margin:4px 0 10px;max-width:none}
+.pd .urg{display:inline-flex;align-items:center;font:italic 15px var(--serif);border:1.5px solid currentColor;border-radius:5px;padding:2px 10px 2px 2px;margin-bottom:12px}
+.pd .urg.g{color:#a8dcae} .pd .urg.y{color:var(--yellow)} .pd .urg.r{color:var(--pink)}
+.pd h4{font:italic 18px/1.2 var(--serif);color:var(--yellow);font-weight:400;margin:14px 0 6px}
+.pd p{max-width:70ch;font-size:15.5px;line-height:1.45}
+.pd ol.rules{padding-left:22px;font:400 22px/1.3 var(--serif);color:var(--chalk);display:grid;gap:4px}
+.pd ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.pd ul.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.42;color:var(--dust);cursor:pointer}
+.pd ul.chk input{margin-top:3px;accent-color:var(--yellow);width:16px;height:16px;flex:none}
+.pd ul.chk input:checked+span{text-decoration:line-through;opacity:.6}
+.pd code{font:13.5px/1.3 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.25);padding:1px 4px;border-radius:3px;color:var(--chalk);word-break:break-word}
+.pd dl{display:grid;gap:6px;margin:0}
+.pd dl div{display:grid;grid-template-columns:15ch minmax(0,1fr);gap:12px}
+.pd dt{font:italic 16px/1.35 var(--serif);color:var(--chalk)} .pd dd{margin:0;font-size:15px;line-height:1.42;color:var(--dust)}
+.pd .dont{border-left:3px solid var(--pink);padding-left:10px}
+.pd .one{margin-top:14px;font:italic 20px/1.3 var(--serif);color:var(--chalk);max-width:none}
+@media (max-width:900px){.do-grid{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:repeat(2,minmax(0,1fr))}.pd{border-left:0;padding-left:0;border-top:2px dashed rgba(238,240,230,.3);padding-top:16px;min-height:0}}
+@media (max-width:640px){.pd dl div{grid-template-columns:minmax(0,1fr);gap:2px}.plist button{font-size:14.5px}}
+
+/* bigger picture */
+.big-w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.cve-fig{margin:16px 0 0} .cve{width:100%;height:auto;display:block}
+.cve text{font:italic 13px var(--serif);fill:var(--dust)}
+.big-side{display:grid;gap:18px;align-content:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{border-top:2px solid rgba(238,240,230,.35);padding-top:8px}
+.stats b{display:block;font:400 clamp(30px,3vw,42px)/1 var(--serif);color:var(--yellow)}
+.stats span{font-size:14px;line-height:1.38;color:var(--dust);display:block;margin-top:4px}
+.stats span.v-n,.stats span.v-k{display:block}
+.breach h3{font:400 24px/1.1 var(--serif);margin:0 0 8px}
+.bbar{display:flex;gap:3px;border-radius:6px;overflow:hidden;font-size:13.5px;color:var(--board);font-weight:500}
+.bbar div{padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar .ph{background:var(--pink)} .bbar .sw{background:var(--yellow)} .bbar .un{background:var(--dust)}
+.breach p{font-size:15px;line-height:1.45;margin-top:8px;max-width:none}
+.zero{font:400 26px var(--serif);color:#a8dcae}
+.thread{font-size:15px;line-height:1.45;max-width:none;border-left:3px solid var(--yellow);padding-left:12px}
+.thread b{color:var(--chalk);font-weight:500}
+@media (max-width:900px){.big-w{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}.bbar{flex-direction:column}.bbar div{flex:none!important}}
+
+/* risks and outlook */
+.risk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.rc{border:1.5px solid rgba(238,240,230,.45);border-radius:8px;padding:14px 16px 16px}
+.rc.a{border-color:var(--yellow)} .rc.b{border-color:var(--pink);border-style:dashed} .rc.c{border-color:var(--blue)} .rc.d{border-style:dotted}
+.rc h3{font:400 clamp(22px,2vw,28px)/1.05 var(--serif);margin:0 0 10px}
+.rc.a h3{color:var(--yellow)} .rc.b h3{color:var(--pink)} .rc.c h3{color:var(--blue)}
+.rc ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.rc li,.rc p{font-size:14.5px;line-height:1.4;color:var(--dust);max-width:none}
+html:not([data-track=nerd]) .rc p{font-size:17px}
+.lk{font:italic 13px/1 var(--serif);white-space:nowrap;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:2px}
+.lk.h{color:var(--pink)} .lk.m{color:var(--yellow)} .lk.l{color:var(--blue)}
+#risks .fine,#outlook .fine{margin-top:16px}
+.win{display:grid;gap:8px;margin:18px 0}
+.win div{display:grid;grid-template-columns:12ch minmax(0,1fr);gap:14px;border-left:3px solid rgba(238,240,230,.3);padding:3px 0 3px 12px}
+.win div.pk{border-left-color:var(--pink)}
+.win dt{font:italic 17px/1.25 var(--serif);color:var(--chalk)} .win div.pk dt{color:var(--pink)}
+.win dd{margin:0;font-size:15px;line-height:1.4;color:var(--dust)}
+.expo-fig{margin:0}
+.expo{width:100%;height:auto;display:block}
+.expo text{font:italic 14px var(--serif);fill:var(--dust)}
+.expo .ax{stroke:rgba(238,240,230,.18);stroke-dasharray:3 5}
+.scen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.sc{border-top:4px solid var(--chalk);background:rgba(0,0,0,.12);border-radius:0 0 8px 8px;padding:12px 16px 16px}
+.sc.g{border-color:#a8dcae} .sc.y{border-color:var(--yellow)} .sc.p{border-color:var(--pink)} .sc.n{border-color:var(--dust);border-top-style:dashed}
+.sc .pc{display:block;font:400 30px/1 var(--serif);color:var(--chalk)}
+.sc h3{font:400 24px/1.1 var(--serif);margin:4px 0 8px}
+.sc.g h3{color:#a8dcae} .sc.y h3{color:var(--yellow)} .sc.p h3{color:var(--pink)}
+.sc p{font-size:14.5px;line-height:1.4;max-width:none}
+html:not([data-track=nerd]) .sc p{font-size:17px}
+.sc .sig{margin-top:8px;font-size:13.5px;font-style:italic;color:rgba(195,207,195,.85)}
+.follow{margin-top:22px}
+.follow h3{font:400 26px/1.1 var(--serif);margin-bottom:10px}
+.follow ol{columns:2;column-gap:36px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--dust)}
+.follow li{margin-bottom:6px;break-inside:avoid} .follow b{color:var(--chalk);font-weight:500}
+@media (max-width:1100px){.risk-grid,.scen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.risk-grid,.scen{grid-template-columns:minmax(0,1fr)}.follow ol{columns:1}.win div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* contents menu */
+nav .where{background:none;border:1.5px solid rgba(238,240,230,.45);border-radius:6px;padding:4px 12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+nav .where:hover,nav .where[aria-expanded="true"]{background:rgba(238,240,230,.12)}
+nav .where .ic{font:normal 17px/1 var(--sans);opacity:.85}
+.toc{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 20px));max-height:calc(100svh - 120px);overflow:auto;z-index:6;
+  background:linear-gradient(#21403a,#1a332e);border:2px solid #86603f;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:16px 20px 18px}
+.toc[hidden]{display:none}
+.toc h4{font:italic 17px/1.2 var(--serif);color:var(--yellow);margin:12px 0 4px;font-weight:400}
+.toc h4:first-of-type{margin-top:0}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:1px}
+.toc button,.toc a{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:5px;padding:5px 8px;color:var(--chalk);font-size:15.5px;line-height:1.3;cursor:pointer;text-decoration:none}
+.toc button:hover,.toc a:hover{background:rgba(238,240,230,.1)}
+.toc button[aria-current="true"]{background:rgba(238,240,230,.16)}
+.toc .n{min-width:2ch;text-align:right;color:var(--dust);font-variant-numeric:tabular-nums}
+.toc .x{font-size:13px;color:var(--dust);margin-top:12px}
+@media (max-width:640px){nav .dots{display:none}nav .where{display:inline-flex;min-width:0;flex:1;max-width:260px;font-size:16px}}
+
+/* timeline */
+#timeline h2{margin-bottom:12px}
+#timeline .legend{margin-top:22px;line-height:2}
+.filt{margin:0 0 24px}
+.filt .btn i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.filt [data-thread=L] i{background:var(--yellow)} .filt [data-thread=E] i{background:var(--pink)} .filt [data-thread=P] i{background:var(--chalk)}
+.filt [data-thread][aria-pressed="true"]{background:rgba(238,240,230,.1);color:var(--chalk)}
+.filt [data-thread][aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+#timeline .tl-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#timeline .tl ol{gap:8px}
+@media (max-width:900px){#timeline .tl-grid{grid-template-columns:minmax(0,1fr)}}
+#timeline .tl li{font-size:15.5px}
+#timeline .tl li[data-t=L]::before{background:var(--yellow)}
+#timeline .tl li[data-t=E]::before{background:var(--pink)}
+#timeline .tl.next li::before{background:var(--board);border:2px solid var(--chalk)}
+#timeline .tl.next li[data-t=E]::before{border-color:var(--pink)}
+#timeline .tl li.hide{display:none}
+#timeline .tl .st{display:inline-block;margin-left:8px;padding:0 7px;font-size:14px;vertical-align:1px;text-decoration:none}
+#timeline .tl li.due time{color:var(--pink)}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -467,76 +675,109 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 
 <main>
 
-<!-- 0 · title -->
-<section id="s0" data-name="Title" data-name-k="Title">
+<!-- home · status board (all tracks) -->
+<section id="home" class="t-all" data-name="Where things stand" data-name-k="Today">
   <div class="wrap">
     <div>
-      <p class="status t-n">Status on 1 December 2026: paper published, first expert assessment out, no practical attack.</p>
-      <p class="status t-k">1 December 2026. The paper is out. Experts say the trick is real, but far too big to use today.</p>
+      <p class="status"><span class="v-n">Updated <span data-status></span> · what happened, how certain it is, what follows</span><span class="v-k"><span data-status></span> · what happened this week</span></p>
+      <h1 class="chalk home-h"><span class="v-n">Two findings about internet encryption. <em>One to watch. One with a deadline.</em></span><span class="v-k">Experts found two weak spots in the locks of the internet. <em>One to watch. One with a deadline.</em></span></h1>
+      <p class="lede v-n">In one week, two separate findings about the cryptography that protects the web were published. This site explains both with sources, marks what is confirmed and what is not, and says what each means for users, administrators and companies.</p>
+      <p class="lede v-k">Here is what happened, how sure the experts are, and what it means for you. For most people: keep your phone and computer up to date.</p>
+      <div class="row pick" role="group" aria-label="Story">
+        <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
+        <button class="btn" data-set="nerd" data-go>For developers</button>
+        <button class="btn" data-set="short" data-go>Short story</button>
+      </div>
+      <p class="jump"><span class="v-n">Jump to</span><span class="v-k">Or go straight to</span>
+        <button class="btn mini" data-goto="timeline"><span class="v-n">Timeline</span><span class="v-k">What happened</span></button>
+        <button class="btn mini" data-goto="do"><span class="v-n">What do I do?</span><span class="v-k">What should I do?</span></button>
+        <button class="btn mini" data-goto="risks"><span class="v-n">Risks and outlook</span><span class="v-k">What comes next</span></button>
+        <button class="btn mini" onclick="openToc()">☰ <span class="v-n">All sections</span><span class="v-k">Everything</span></button></p>
+      <p class="hint"><span class="v-n">For everyone and for parents: explain like I'm five. For admins, developers and researchers: the developers' story. <kbd>←</kbd><kbd>→</kbd> turn the page, <kbd>M</kbd> opens the contents, <kbd>T</kbd> switches the story.</span><span class="v-k"><kbd>←</kbd><kbd>→</kbd> turn the page. <kbd>M</kbd> shows everything. <kbd>T</kbd> switches the story.</span></p>
+    </div>
+    <div class="board">
+      <article class="story l">
+        <p class="kick"><span class="v-n">Finding 1 · Lattice · 30 November</span><span class="v-k">Weak spot 1 · the new yellow lock</span></p>
+        <h3><span class="v-n">The new standard holds, for now.</span><span class="v-k">The yellow lock holds, for now.</span></h3>
+        <p><span class="v-n">Anthropic published a quantum attack on the lattice mathematics behind ML-KEM and ML-DSA, the new post-quantum standards. NIST and the 21 cryptographers of the CIRG say the attack is real but far too expensive to threaten the standards today. The CIRG expects the attack to be improved. Its advice: keep migrating, choose the highest security level, and combine schemes built on different mathematics.</span><span class="v-k">The trick is real, but far too big to use. Experts think someone will make it smaller, so they keep a close eye on it and keep spare locks ready.</span></p>
+        <p class="tags"><span class="st f"><span class="v-n">no urgent action</span><span class="v-k">nothing to change now</span></span><span class="st w"><span class="v-n">watch closely</span><span class="v-k">keep watching</span></span><span class="st f v-n">confirmed</span></p>
+        <button class="btn mini" data-goto="s0"><span class="v-n">Read about finding 1 →</span><span class="v-k">Read the story →</span></button>
+      </article>
+      <article class="story e">
+        <p class="kick"><span class="v-n">Finding 2 · Elliptic curve · 2 to 5 December</span><span class="v-k">Weak spot 2 · the old blue lock</span></p>
+        <h3><span class="v-n">An old curve is weakened.</span><span class="v-k">The blue lock wobbles.</span></h3>
+        <p><span class="v-n">The US government (NSA, CISA, White House), Anthropic and OpenAI confirmed a weakness in widely used classical cryptography. The algorithm has not been named. The evidence points at the P-256 elliptic curve. X25519 (Curve25519) is a possible candidate too: Mozilla counts it among the weaker algorithms. The post-quantum standards are not affected.</span><span class="v-k">Many websites still use this old lock. Nobody is opening it yet, but browsers will stop accepting it in March.</span></p>
+        <p class="tags"><span class="st r"><span class="v-n">deadline 15 March 2027</span><span class="v-k">swap by March</span></span><span class="st rd"><span class="v-n">algorithm not confirmed</span><span class="v-k">not confirmed</span></span></p>
+        <button class="btn mini" data-goto="c0"><span class="v-n">Read about finding 2 →</span><span class="v-k">Read the story →</span></button> <button class="btn mini ghost" data-goto="timeline" data-filter="E,P"><span class="v-n">On the timeline</span><span class="v-k">Day by day</span></button>
+      </article>
+      <div class="count" aria-live="off">
+        <b id="cd">97</b>
+        <p><span class="v-n">days until Chrome and Edge reject certificate chains with a P-256 CA key (full-page warning). Windows removes P-256 root certificates on 23 February.</span><span class="v-k">days until browsers stop accepting the old blue lock.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- timeline (all tracks) -->
+<section id="timeline" class="t-all" data-name="Timeline" data-name-k="What happened">
+  <div class="wrap solo">
+    <div>
+      <h2><span class="v-n">What happened when</span><span class="v-k">What happened, step by step</span></h2>
+      <div class="row filt" role="group" aria-label="Show threads">
+        <button class="btn mini" data-thread="L" aria-pressed="true"><i></i><span class="v-n">Lattice</span><span class="v-k">Yellow lock</span></button>
+        <button class="btn mini" data-thread="E" aria-pressed="true"><i></i><span class="v-n">Classical break</span><span class="v-k">Blue lock</span></button>
+        <button class="btn mini" data-thread="P" aria-pressed="true"><i></i><span class="v-n">Response</span><span class="v-k">Lock shops</span></button>
+        <button class="btn mini v-n" id="tl-all" aria-pressed="false">Show all</button>
+      </div>
+      <div class="tl-grid">
+        <div class="tl past">
+          <h3><span class="v-n">So far</span><span class="v-k">The story so far</span></h3>
+          <ol id="tl-past"></ol>
+        </div>
+        <div class="tl next">
+          <div class="here"><b>You are here</b><p class="v-n">Lattice: real, galactic, standards safe. Curve: the algorithm is still not named. Everything points at P-256, and nothing is published. The browser deadlines hold either way.</p><p class="v-k">The yellow lock holds. The old blue lock wobbles, and the lock shops have set a date to swap it.</p></div>
+          <h3><span class="v-n">Coming up</span><span class="v-k">What happens next</span></h3>
+          <ol id="tl-next"></ol>
+          <p class="fine v-n legend">Marks: <span class="st f">confirmed</span> in the primary source, <span class="st w">reported</span> by credible press, <span class="st n">unconfirmed</span> single source or rumour. Each mark links to its source. <a href="links.html" style="color:var(--chalk)">All sources and links</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- what to do, by persona (all tracks) -->
+<section id="do" class="t-all" data-group="do" data-name="What do I do?" data-name-k="What should I do?">
+  <div class="wrap solo">
+    <div>
+      <p class="status"><span class="v-n">What to do · ten roles · status 8 December 2026</span><span class="v-k">What should I do? · pick who you are</span></p>
+      <h2><span class="v-n">What do I do?</span><span class="v-k">What should I do?</span></h2>
+      <p class="lede-s"><span class="v-n">Pick your role. <i class="u g"></i> nothing urgent <i class="u y"></i> plan now <i class="u r"></i> hard deadline. Ticked items are remembered in this browser.</span><span class="v-k">Pick who you are. For most people, keeping phone and computer up to date is enough. <i class="u g"></i> nothing urgent <i class="u y"></i> plan now <i class="u r"></i> hard deadline</span></p>
+      <div class="do-grid">
+        <div class="plist" id="plist" role="group" aria-label="Roles"></div>
+        <article class="pd" id="pd" aria-live="polite"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 0 · title -->
+<section id="s0" data-name="Story 1: the lattice" data-name-k="Story 1">
+  <div class="wrap">
+    <div>
+      <p class="status t-n">Story 1 of 2 · the lattice result. Paper published 30 November, first expert assessment out, no practical attack.</p>
+      <p class="status t-k">Story 1 · the yellow lock. The paper is out. Experts say the trick is real, but far too big to use today.</p>
       <h1 class="chalk t-n">A crack in <em>the lattice?</em></h1>
       <h1 class="chalk t-k">Can the fox <em>pick the lock?</em></h1>
       <p class="lede t-n">What the published result means for ML-KEM, for hybrid TLS, and for every handshake somebody has already recorded.</p>
       <p class="lede t-k">Mia and Leo send each other secret notes. A sneaky fox wants to read them. This is a story about their lock, and news that the fox may have found a trick.</p>
       <div class="row pick" role="group" aria-label="Story">
         <button class="btn" data-set="kid" data-go>Explain like I'm five</button>
-        <button class="btn" data-set="nerd" data-go>For programmers</button>
+        <button class="btn" data-set="nerd" data-go>For developers</button>
         <button class="btn" data-set="short">Short story, 6 pages</button>
       </div>
-      <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures play by themselves; touch one to take over. Press <kbd>T</kbd> for the explain-like-I'm-five story.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the page. The pictures play by themselves. Touch one to try it yourself. Press <kbd>T</kbd> for the version for programmers.</span></p>
+      <p class="hint"><span class="t-n">Step through with the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> or scroll. The figures play by themselves; touch one to take over. Press <kbd>T</kbd> for the explain-like-I'm-five story.</span><span class="t-k">Use the arrow keys <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to turn the page. The pictures play by themselves. Touch one to try it yourself. Press <kbd>T</kbd> for the version for developers.</span></p>
     </div>
     <svg id="hero" class="fig chalk" viewBox="0 0 460 460" role="img" aria-label="A lattice of points with a crack running through it"></svg>
-  </div>
-</section>
-
-<!-- where things stand -->
-<section id="sq" data-name="Where things stand" data-name-k="What happened">
-  <div class="wrap solo">
-    <div>
-      <h2 class="t-n">Where things stand tonight</h2>
-      <h2 class="t-k">Once upon a time</h2>
-      <div class="tl-grid t-n">
-        <div class="tl past">
-          <h3>So far</h3>
-          <ol>
-            <li><time>August 2024</time>NIST publishes FIPS 203, 204 and 205. ML-KEM becomes the standard key exchange, and browsers and CDNs ship it as a hybrid with X25519.</li>
-            <li><time>July 2026</time>Anthropic reports cryptanalysis done with Claude: weaknesses in the signature candidate HAWK and in reduced-round AES.</li>
-            <li><time>16 and 17 November</time>Invitation-only lattice workshop at MIT. Reports link it to the new result; that is speculation.</li>
-            <li><time>Late November</time>A cryptographer publishes a SHA3-256 hash as a commitment. A researcher finds a paper title that hashes to it.</li>
-            <li><time>Late November</time>A rumour says RSA-2048 is broken. The title points at lattices instead.</li>
-            <li><time>30 November</time>Reuters and the Guardian report an announcement. Anthropic publishes the paper, and the CIRG its first assessment.</li>
-          </ol>
-        </div>
-        <div class="tl next">
-          <div class="here"><b>You are here</b><p>The paper is out: 283 pages, with a Lean formalisation. The CIRG calls the attack real but galactic and says the current standards are not compromised. No statement from NIST or the IETF yet.</p></div>
-          <h3>Likely next</h3>
-          <ol>
-            <li><time>Days to weeks</time>Cryptographers check the proof and try to improve the attack. The CIRG expects improvements soon. In 2024 it took eight days to find the flaw in a similar claim.</li>
-            <li><time>Weeks</time>If it survives: concrete estimates of qubits and running time, and statements from NIST, the IETF and national agencies.</li>
-            <li><time>Months and longer</time>New parameters or other foundations. Code-based HQC and hash-based SLH-DSA are the ones already standardised or selected.</li>
-          </ol>
-        </div>
-      </div>
-      <div class="tl-grid t-k">
-        <div class="tl past">
-          <h3>The story so far</h3>
-          <ol>
-            <li><time>Long ago</time>Mia and Leo locked their notes with one strong lock. Then they heard about a giant new kind of computer that might open it one day.</li>
-            <li><time>So they added a second lock</time>A yellow lock, made to hold even against giant computers. Now the fox must open both.</li>
-            <li><time>This week</time>Someone posted a fingerprint of a paper's title. A clever person guessed the title. It is about the yellow lock.</li>
-            <li><time>Today</time>Anthropic shared the paper. Experts who read it say the trick is real, but so big that nobody can use it on the real lock.</li>
-          </ol>
-        </div>
-        <div class="tl next">
-          <div class="here"><b>You are here</b><p>The trick is real, but it is far too big to use today. Experts are still checking the paper.</p></div>
-          <h3>What happens next</h3>
-          <ol>
-            <li><time>Soon</time>Experts hunt for mistakes in the paper.</li>
-            <li><time>Then</time>They look for ways to make the trick smaller.</li>
-            <li><time>If it gets small</time>Mia and Leo change their lock.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -960,7 +1201,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <h2 class="t-n">What to do on Monday</h2>
       <h2 class="t-k">How does it end?</h2>
       <ol class="todo t-n">
-        <li><b>Leave hybrid switched on.</b><span>Without a quantum computer the attack cannot run, and X25519 still stands. Removing ML-KEM gains nothing.</span></li>
+        <li><b>Leave hybrid switched on.</b><span>Without a quantum computer the attack cannot run. Removing ML-KEM gains nothing, all the more since finding 2 may have weakened X25519 as well.</span></li>
         <li><b>Keep migrating.</b><span>The CIRG: delaying the move prolongs reliance on RSA and ECC, which break with far fewer quantum resources than this attack needs.</span></li>
         <li><b>Find where you run ML-KEM alone.</b><span>Pure post-quantum deployments have no second lock. List those first, and pick the highest security level you can, as the CIRG advises.</span></li>
         <li><b>Make the algorithm a config value.</b><span>The next key exchange may be built on codes, the next signature on hashes. Swapping should be a deploy, not a project.</span></li>
@@ -990,7 +1231,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
 </section>
 
 <!-- latest news -->
-<section id="sn" data-name="Latest news" data-name-k="Latest news">
+<section id="sn" data-name="Latest on the lattice" data-name-k="Latest news">
   <div class="wrap">
     <div>
       <div class="t-n">
@@ -1153,7 +1394,7 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
       <p class="lede">Not today. Nothing is broken.</p>
       <div class="row" style="margin-top:26px">
         <button class="btn" data-set="kid">Hear the longer story</button>
-        <button class="btn" data-set="nerd">For programmers</button>
+        <button class="btn" data-set="nerd">For developers</button>
       </div>
     </div>
     <ol class="todo">
@@ -1165,29 +1406,331 @@ nav .where{font:italic 18px var(--serif);color:var(--chalk);min-width:15ch;text-
   </div>
 </section>
 
+<!-- story 2 · the old curve (all tracks) -->
+<section id="c0" class="t-all" data-group="story2" data-name="Story 2: the old curve" data-name-k="Story 2">
+  <div class="wrap">
+    <div>
+      <p class="status"><span class="v-n">Story 2 of 2 · confirmed 2 to 5 December · the algorithm has not been named</span><span class="v-k">Story 2 · the old blue lock</span></p>
+      <h1 class="chalk s2-h"><span class="v-n">The curve <em>nobody named.</em></span><span class="v-k">A trick for the <em>blue lock.</em></span></h1>
+      <p class="lede v-n">Three days after the lattice paper, the US government, Anthropic and OpenAI confirmed a second, unrelated finding: a weakness in widely used classical cryptography. It is not a quantum attack, and the post-quantum standards are not affected. The method is withheld. The evidence points at the P-256 elliptic curve, and the browsers have already set dates.</p>
+      <p class="lede v-k">Remember Mia and Leo? They put two locks on their box: the old blue one and the new yellow one. This time the fox found a trick for the <b>blue</b> lock. The yellow lock holds, so the box stays shut. But the lock shops want everyone to swap the blue lock for a bigger one by spring.</p>
+      <p class="hint"><span class="v-n">Five pages: what is known, why everyone says P-256, the two dangers, and the deadlines.</span><span class="v-k">Five pages. Use <kbd>←</kbd><kbd>→</kbd> to turn the page.</span></p>
+    </div>
+    <figure class="s2-fig">
+      <div class="locks2" aria-hidden="true">
+        <div class="lk2 b"><svg viewBox="0 0 90 104"><g class="wob"><path d="M22 46V30a23 23 0 0 1 46 0v16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><rect x="10" y="44" width="70" height="54" rx="10" fill="currentColor"/><path d="M47 56l-7 13 9 3-6 15" stroke="var(--board)" stroke-width="3.5" fill="none" stroke-linejoin="round"/></g></svg><b><span class="v-n">P-256 / X25519</span><span class="v-k">blue lock</span></b><i><span class="v-n">weakened</span><span class="v-k">wobbles</span></i></div>
+        <div class="plus">+</div>
+        <div class="lk2 y"><svg viewBox="0 0 90 104"><path d="M22 46V30a23 23 0 0 1 46 0v16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><rect x="10" y="44" width="70" height="54" rx="10" fill="currentColor"/><circle cx="45" cy="67" r="6" fill="var(--board)"/><rect x="42" y="69" width="6" height="14" rx="2" fill="var(--board)"/></svg><b><span class="v-n">ML-KEM</span><span class="v-k">yellow lock</span></b><i><span class="v-n">holds</span><span class="v-k">holds</span></i></div>
+      </div>
+      <figcaption class="cap"><span class="v-n">Browsers already combine both in one key exchange, X25519MLKEM768. A session only falls if both locks fall.</span><span class="v-k">Two different locks: a trick for one is not enough.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="c1" class="t-all" data-group="story2" data-name="Known, likely, open" data-name-k="How sure are we?">
+  <div class="wrap solo">
+    <div>
+      <p class="status"><span class="v-n">Story 2 · status 8 December 2026</span><span class="v-k">Story 2 · how sure are we?</span></p>
+      <h2><span class="v-n">What is known, what is likely, what is open</span><span class="v-k">What we know, what we guess</span></h2>
+      <div class="kl">
+        <div class="klc k"><h3><span class="v-n">Known</span><span class="v-k">Sure</span></h3>
+          <ul class="v-n">
+            <li>Anthropic and OpenAI researchers <i>separately</i> found weaknesses "in the underlying mathematics" of some widely used cryptography, while testing unreleased models. Both reported them to the US government. <span class="st f">confirmed</span></li>
+            <li>The NSA, CISA and the White House ONCD: it affects "some cryptography currently in use", but is not "an immediate and widespread threat". <span class="st f">confirmed</span></li>
+            <li>It is unrelated to the lattice papers. ML-KEM and ML-DSA are not affected. <span class="st f">confirmed</span></li>
+            <li>Chrome and Edge stop trusting P-256 CA keys on 15 March 2027. Windows drops P-256 roots on 23 February. <span class="st f">confirmed</span></li>
+          </ul>
+          <ul class="v-k">
+            <li>Two clever programs found a weak spot in an old lock.</li>
+            <li>The government says: nobody is opening locks with it yet.</li>
+            <li>The new yellow lock is fine.</li>
+            <li>Browsers stop accepting the old blue stamp in March.</li>
+          </ul></div>
+        <div class="klc l"><h3><span class="v-n">Likely</span><span class="v-k">Probably</span></h3>
+          <ul class="v-n">
+            <li>The weakness concerns 256-bit elliptic curves, above all P-256. Inferred from the NSA advisory, Schneier's source and what the browsers target. <span class="st w">reported</span></li>
+            <li>Well-funded state actors could use it against single, valuable keys. Mozilla: an "immediate but narrow threat". <span class="st f">confirmed</span></li>
+            <li>Traffic recorded without hybrid post-quantum protection could be decrypted later. <span class="st w">structural</span></li>
+          </ul>
+          <ul class="v-k">
+            <li>The weak lock is the one called P-256.</li>
+            <li>Only very rich spies could use the trick, and only on a few important locks.</li>
+            <li>Letters someone copied could be opened later, if they only had the blue lock.</li>
+          </ul></div>
+        <div class="klc o"><h3><span class="v-n">Open or rumour</span><span class="v-k">Nobody knows yet</span></h3>
+          <ul class="v-n">
+            <li>"P-256 was broken": Schneier's unnamed source, without details. <span class="st n">unconfirmed</span></li>
+            <li>Is X25519 (Curve25519) affected too? Mozilla counts it among the weaker algorithms. No official statement. <span class="st n">open</span></li>
+            <li>How expensive is one key? Nobody has published a cost. <span class="st n">open</span></li>
+            <li>RSA-2048 broken: a rumour on 29 November, not borne out. Rob Joyce: "no break of RSA". <span class="st n">not borne out</span></li>
+            <li>A research pause at the NSA's request: one report, citing Reuters. <span class="st n">unconfirmed</span></li>
+          </ul>
+          <ul class="v-k">
+            <li>Do other locks that look similar have the same weak spot?</li>
+            <li>How hard is the trick, exactly?</li>
+            <li>Some people said every lock is broken. That was not true.</li>
+          </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c2" class="t-all" data-group="story2" data-name="Why P-256?" data-name-k="Why the blue lock?">
+  <div class="wrap">
+    <div>
+      <p class="status"><span class="v-n">Story 2 · the evidence, as of 8 December</span><span class="v-k">Story 2 · following the clues</span></p>
+      <h2><span class="v-n">Why everyone says <span class="nw">P-256</span></span><span class="v-k">Why the blue lock?</span></h2>
+      <p class="v-n">Nobody has named the algorithm. The conclusion rests on five clues that point the same way, and two strong counter-voices.</p>
+      <p class="v-k">Nobody said which lock it is. But there are clues, like in a detective story.</p>
+      <ol class="clues">
+        <li><b><span class="v-n">1–2 Dec · NSA advisory</span><span class="v-k">Clue 1</span></b><span class="v-n">Inventory everything outside CNSA, "e.g. elliptic curves other than P-384 or P-521, EdDSA". P-256 is not named, only left out.</span><span class="v-k">The lock police said: check all small round locks. Only the big ones are fine.</span></li>
+        <li><b><span class="v-n">2 Dec · Filippo Valsorda</span><span class="v-k">Clue 2</span></b><span class="v-n">Reads the advisory as: 256-bit curves, P-256 and Curve25519, "likely broken or significantly weaker".</span><span class="v-k">A lock expert read the warning and said: it must be the blue lock.</span></li>
+        <li><b><span class="v-n">3 Dec · Bruce Schneier</span><span class="v-k">Clue 3</span></b><span class="v-n">A "reliable source" told him "ECC P-256 was broken". He does not know the details.</span><span class="v-k">Someone whispered to another expert: it is the blue lock.</span></li>
+        <li><b><span class="v-n">3–4 Dec · browsers and CAs</span><span class="v-k">Clue 4</span></b><span class="v-n">Chrome, Edge, Windows and Google Trust Services act on exactly one thing: P-256 CA keys. Mozilla moves P-384 ahead of X25519 and P-256.</span><span class="v-k">The lock shops all started swapping exactly one lock: the blue one.</span></li>
+        <li><b><span class="v-n">5 Dec · Anthropic and OpenAI</span><span class="v-k">Clue 5</span></b><span class="v-n">Weaknesses "in the underlying mathematics", not in an implementation, and not in post-quantum schemes.</span><span class="v-k">The programs that found it say: the yellow lock is safe.</span></li>
+      </ol>
+    </div>
+    <div class="s2-side">
+      <div class="counter"><h3><span class="v-n">Counter-voices</span><span class="v-k">Not so fast</span></h3>
+        <p class="v-n">Rob Joyce, former NSA cybersecurity director: "no break of RSA", ECC "still solid". Chris Krebs and NCC Group: nothing is broken in practice. Officially: no immediate and widespread threat.</p>
+        <p class="v-k">Some experts say: nobody has really opened a blue lock yet. They are right. But the lock shops swap it anyway, to be safe.</p></div>
+      <div class="x255"><h3><span class="v-n">And X25519?</span><span class="v-k">And the other round lock?</span></h3>
+        <p class="v-n">Curve25519 (X25519, Ed25519) is the other common 256-bit curve. Valsorda includes it, and Mozilla counts it among the weaker algorithms. No official statement covers it. It matters for Signal, WhatsApp, SSH and WireGuard. In hybrid X25519MLKEM768, ML-KEM still protects the session. secp256k1 (Bitcoin, Ethereum) is not mentioned anywhere.</p>
+        <p class="v-k">There is another round lock that looks a bit like the blue one. Nobody knows yet whether it has the same weak spot. Where it sits next to a yellow lock, the box stays shut either way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="c3" class="t-all" data-group="story2" data-name="Two dangers" data-name-k="Two ways it hurts">
+  <div class="wrap solo">
+    <div>
+      <p class="status"><span class="v-n">Story 2 · what a weakened curve can do</span><span class="v-k">Story 2 · two ways a weak lock hurts</span></p>
+      <h2><span class="v-n">Two different dangers, two different fixes</span><span class="v-k">Two ways a weak lock hurts</span></h2>
+      <div class="dang">
+        <article class="dg id">
+          <h3><span class="v-n">1 · Forged identity</span><span class="v-k">1 · A fake ID card</span></h3>
+          <p class="v-n">P-256 signs certificates. If an attacker can compute a CA's P-256 key, they can issue a valid-looking certificate for any website and sit in the middle of the connection. This needs the key <i>now</i>, during the connection, so it is a risk for targeted attacks by a well-funded actor.</p>
+          <p class="v-k">Websites show an ID card stamped by a lock shop. With the trick, a spy could make a fake stamp and pretend to be your bank.</p>
+          <p class="fix"><b><span class="v-n">Fix:</span><span class="v-k">Fix:</span></b> <span class="v-n">stop trusting P-256 CA keys. Chrome and Edge on 15 March 2027, Windows on 23 February. CAs move to P-384 or RSA. Later: Merkle Tree Certificates and post-quantum signatures.</span><span class="v-k">browsers stop accepting the blue stamp in March. Lock shops use a bigger stamp.</span></p>
+        </article>
+        <article class="dg rec">
+          <h3><span class="v-n">2 · Recorded traffic</span><span class="v-k">2 · Copied letters</span></h3>
+          <p class="v-n">P-256 and X25519 also agree the session keys. Traffic recorded today with only a classical key exchange could be decrypted once the method is usable. This works in hindsight: migration later does not help data already captured.</p>
+          <p class="v-k">Someone could copy Mia's letters today and open them later, once the trick is easy. Only letters with just the blue lock.</p>
+          <p class="fix"><b>Fix:</b> <span class="v-n">hybrid key exchange, X25519MLKEM768. ML-KEM still protects the session. 73 % of browser connections to Cloudflare and 52 % of Firefox handshakes already use it. VPNs, APIs, apps and SSH lag behind.</span><span class="v-k">two different locks. Most browsers already use both, so the yellow lock keeps the letter shut.</span></p>
+        </article>
+      </div>
+      <div class="lives">
+        <h3><span class="v-n">Where else P-256 lives</span><span class="v-k">Where else the blue lock is</span></h3>
+        <p class="v-n">TLS server keys · VPN gateways · SSH host keys (ecdsa-sha2-nistp256) · code and firmware signing · JWTs signed with ES256 · passkeys and WebAuthn (ES256) · smartcards, TPMs and secure elements · eID cards and digital identity wallets. Many of these keys sit in hardware and change only with the device.</p>
+        <p class="v-k">In many gadgets, cards and computer chips. Some of them can only be fixed by buying a new one. That takes years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c4" class="t-all" data-group="story2" data-name="The deadlines" data-name-k="The swap dates">
+  <div class="wrap">
+    <div>
+      <p class="status"><span class="v-n">Story 2 · the dates, as announced</span><span class="v-k">Story 2 · when the locks get swapped</span></p>
+      <h2><span class="v-n">The deadlines hold, whatever the details</span><span class="v-k">The swap dates</span></h2>
+      <ol class="dates">
+        <li><b>23 Feb 2027</b><span class="v-n">Windows: the Microsoft Trusted Root Program removes P-256 roots.</span><span class="v-k">Windows computers stop trusting the blue stamp.</span></li>
+        <li><b><span class="v-n">≈ 3 Mar 2027</span><span class="v-k">Early March</span></b><span class="v-n">Google Trust Services revokes its P-256 intermediates (90 days after 3 December).</span><span class="v-k">One big lock shop takes back its blue stamps.</span></li>
+        <li class="big"><b>15 Mar 2027</b><span class="v-n">Chrome and Edge, WebView2 apps too: full-page warning for chains with a P-256 CA key.</span><span class="v-k">Chrome and Edge show a big warning on websites with the blue stamp.</span></li>
+        <li class="soft"><b><span class="v-n">No date yet</span><span class="v-k">Not yet</span></b><span class="v-n">Mozilla is evaluating, and prefers P-384 already. No Apple statement found. NIST announces a more aggressive deprecation timeline.</span><span class="v-k">Firefox and Apple have not set a date yet.</span></li>
+      </ol>
+      <p class="v-n">Let's Encrypt is not affected: its ECDSA chain already uses P-384.</p>
+    </div>
+    <div class="s2-side">
+      <div class="why"><h3><span class="v-n">Why act before anyone sees an attack?</span><span class="v-k">Why swap now?</span></h3>
+        <ul class="v-n">
+          <li><b>CA keys live for years.</b> A weakness found today hits keys that will still sign in 2030.</li>
+          <li><b>The method will spread.</b> Two labs found it independently, and global research is now looking.</li>
+          <li><b>The swap is cheap.</b> Certificates rotate within 200 days anyway, 100 days from March 2027.</li>
+          <li><b>Browsers can act fast:</b> when eMudhra intermediates were compromised in October, Firefox protected users within three hours.</li>
+        </ul>
+        <p class="v-k">The lock shops would rather swap too early than too late. Swapping a stamp is quick. A fake ID card could do a lot of harm.</p></div>
+      <div class="next"><h3><span class="v-n">What now?</span><span class="v-k">What should I do?</span></h3>
+        <p class="v-n">Most people: keep browsers updated, don't click through warnings. Operators: check your chains today.</p>
+        <p class="v-k">Keep your phone and computer up to date. If you see a big red warning page, stop.</p>
+        <div class="row"><button class="btn mini" data-goto="do"><span class="v-n">What do I do? →</span><span class="v-k">What should I do? →</span></button><button class="btn mini" data-goto="risks"><span class="v-n">Risks and outlook →</span><span class="v-k">What comes next →</span></button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- the bigger picture (all tracks) -->
+<section id="big" class="t-all" data-group="outlook" data-name="The bigger picture" data-name-k="Why now?">
+  <div class="wrap big-w">
+    <div>
+      <p class="status"><span class="v-n">The bigger picture · agentic attacks, the CVE flood, the breaches of 2026</span><span class="v-k">The bigger picture</span></p>
+      <h2><span class="v-n">Not an isolated event</span><span class="v-k">Why now?</span></h2>
+      <p class="v-n">The same AI capability that finds zero-days in FFmpeg now finds weaknesses in mathematics. Two days separate CISA's alert on agentic attack frameworks (30 Nov) from the NSA's push on cryptography (2 Dec). Both say the same: <b>the tactics are not new, the time to act is shorter.</b></p>
+      <p class="v-k">Clever computer programs now find weak spots much faster than people can. First in software, and now in the maths behind the locks. That is why everything has to be fixed faster.</p>
+      <figure class="cve-fig">
+        <svg id="cve" class="cve" viewBox="0 0 560 270" role="img" aria-label="Published CVEs per year, 2017 to 2026"></svg>
+        <figcaption class="cap"><span class="v-n">Published vulnerabilities (CVEs) per year, NVD. 2017–2022 approximate; 2026 is January to October only. Volume is not the risk: about 1 in 431 is exploited (Google GTIG).</span><span class="v-k">Known weak spots in software, per year. By October 2026 there were already almost twice as many as in all of 2025.</span></figcaption>
+      </figure>
+    </div>
+    <div class="big-side">
+      <div class="stats">
+        <div><b>80–90 %</b><span class="v-n">of an espionage campaign done by AI, with humans at a few decision points (Anthropic, Nov 2025)</span><span class="v-k">of a spy attack was done by a computer program on its own</span></div>
+        <div><b>5</b><span class="v-n">agentic attack frameworks named by CISA on 30 Nov 2026: ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI</span><span class="v-k">attack programs that the US cyber agency warned about by name</span></div>
+        <div><b>120 → 80</b><span class="v-n">days, median time from CVE to exploitation (2025 → H1 2026). With public exploit code, 88 % within 48 hours</span><span class="v-k">days until a known weak spot gets used. It used to be 120.</span></div>
+        <div><b>≈ 100</b><span class="v-n">days of notice from the browsers for P-256 (3 Dec → 15 Mar). Such changes used to take years</span><span class="v-k">days to swap the blue stamp. That used to take years.</span></div>
+      </div>
+      <div class="breach">
+        <h3><span class="v-n">How the big breaches of 2026 got in</span><span class="v-k">How the big break-ins of 2026 happened</span></h3>
+        <div class="bbar"><div class="ph" style="flex:3"><span class="v-n">3 · stolen logins</span><span class="v-k">3 · stolen passwords</span></div><div class="sw" style="flex:3"><span class="v-n">3 · software flaw</span><span class="v-k">3 · holes in software</span></div><div class="un" style="flex:4"><span class="v-n">4 · route not disclosed</span><span class="v-k">4 · nobody said</span></div></div>
+        <p class="v-n">Ten documented cases, from URSSAF to KDDI and Arara; stolen logins include phone phishing. Through broken cryptography: <b class="zero">0</b>. For most organisations the bigger risk today is still login, patching and the supply chain. P-256 adds a long-term risk and a hard date.</p>
+        <p class="v-k">Through a broken lock: <b class="zero">0</b>. Most bad guys still get in with stolen passwords and tricks. So: updates on, and never give anyone your codes.</p>
+      </div>
+      <p class="thread v-n"><b>The common thread:</b> everything that relies on slow cycles (certificates, firmware, patch windows, migration plans) comes under pressure. The answers are the same for all three trends: hybrid post-quantum key exchange, crypto agility, phishing-resistant MFA and fast patching.</p>
+    </div>
+  </div>
+</section>
+
+<!-- risks and outlook (all tracks) -->
+<section id="risks" class="t-all" data-group="outlook" data-name="Risks" data-name-k="What could go wrong">
+  <div class="wrap solo">
+    <div>
+      <p class="status"><span class="v-n">Risks and outlook · 1 of 3 · an assessment, not a forecast</span><span class="v-k">What comes next · 1 of 3</span></p>
+      <h2><span class="v-n">What could go wrong next</span><span class="v-k">What could go wrong</span></h2>
+      <div class="risk-grid">
+        <article class="rc a">
+          <h3><span class="v-n">The cracks widen</span><span class="v-k">Lock experts dig deeper</span></h3>
+          <ul class="v-n">
+            <li>Labs, universities and intelligence services worldwide try to rebuild the withheld method. The NSA's list of excluded algorithms narrows the search. <i class="lk h">high</i></li>
+            <li>Other labs or open models rediscover it independently. Two separate finds already exist. <i class="lk m">medium–high</i></li>
+            <li>It spills over to related curves: X25519 and Ed25519, secp256k1, possibly P-384. <i class="lk m">medium</i></li>
+            <li>Better lattice attacks use up the safety margin of ML-KEM-512 and ML-DSA-44. <i class="lk l">low today</i></li>
+          </ul>
+          <p class="v-k">Experts everywhere now try the trick for themselves. Tricks only ever get better. Maybe other locks that look similar have the same weak spot.</p>
+        </article>
+        <article class="rc b">
+          <h3><span class="v-n">Attackers go after what is outdated</span><span class="v-k">Burglars look for old locks</span></h3>
+          <ul class="v-n">
+            <li>Targeted attacks on P-256 keys and key exchange without hybrid protection, once the method is known. <i class="lk h">high</i></li>
+            <li>More traffic is recorded now, to be decrypted later. <i class="lk h">high</i></li>
+            <li>Agentic attack tools scan for systems that have not migrated. <i class="lk h">high</i></li>
+            <li>Forged certificates against apps and devices that don't follow the browsers' trust lists. <i class="lk m">medium</i></li>
+            <li>Phishing about "certificate updates" and fake "quantum-safe" products. <i class="lk h">high</i></li>
+          </ul>
+          <p class="v-k">Bad guys will look for doors that still have the old blue lock. Some copy letters today, hoping to open them later. And some send fake messages saying "update your lock now".</p>
+        </article>
+        <article class="rc c">
+          <h3><span class="v-n">The migration itself</span><span class="v-k">Swapping locks can go wrong</span></h3>
+          <ul class="v-n">
+            <li>Outages from rushed certificate swaps: 27.5 % of new certificates are affected, with about 100 days to fix it. <i class="lk h">high</i></li>
+            <li>Old clients without P-384 fall back to RSA, which NIST is phasing out too. <i class="lk m">medium–high</i></li>
+            <li>Keys fixed in hardware (TPM, smartcards, eID, secure boot) only change when the hardware does. <i class="lk h">high</i></li>
+            <li>Nobody knows where P-256 is in use: inventory gaps. <i class="lk h">high</i></li>
+          </ul>
+          <p class="v-k">Changing many locks in a hurry can lock people out. Some locks are built into machines and can only be changed by buying a new machine.</p>
+        </article>
+        <article class="rc d">
+          <h3><span class="v-n">Society and markets</span><span class="v-k">Arguments and new rules</span></h3>
+          <ul class="v-n">
+            <li>A fight over disclosure: secrecy by the labs and the NSA versus independent verification. <i class="lk h">high</i></li>
+            <li>Tighter rules and deadlines: NIS2, DORA, CNSA 2.0, insurance exclusions. <i class="lk h">high</i></li>
+            <li>Digital identity and payments (eID, EU wallet, cards) need reissuing. <i class="lk m">medium</i></li>
+            <li>The upside: post-quantum migration speeds up and crypto agility becomes normal. <i class="lk h">high</i></li>
+          </ul>
+          <p class="v-k">People argue about whether the trick should stay secret. New rules make everyone swap faster. The good news: the new locks arrive sooner.</p>
+        </article>
+      </div>
+      <p class="fine v-n">Likelihood over the next 24 months, as our assessment. These are the main risks; the research behind this site lists 34, with reasons and sources.</p>
+    </div>
+  </div>
+</section>
+
+<section id="window" class="t-all" data-group="outlook" data-name="Window of vulnerability" data-name-k="The risky time">
+  <div class="wrap">
+    <div>
+      <p class="status"><span class="v-n">Risks and outlook · 2 of 3 · a model estimate</span><span class="v-k">What comes next · 2 of 3</span></p>
+      <h2><span class="v-n">When are we most exposed?</span><span class="v-k">The risky time</span></h2>
+      <p class="v-n"><b>Exposure = share not yet migrated × how available the attack is.</b> Both follow S-curves, like patches and certificate swaps in the past. Migration is calibrated on Heartbleed (half the servers patched in a month, then a plateau), the Symantec distrust (1–3 % left at the browser deadline) and certificate lifetimes of at most 200 days. The attack starts with a few states and reaches half of its spread around mid-2027.</p>
+      <p class="v-k">Swapping all the locks takes years. The trick spreads, too. The risky time is when many old locks are still on the doors and the trick is already known.</p>
+      <dl class="win">
+        <div><dt><span class="v-n">Now to March 2027</span><span class="v-k">Until March</span></dt><dd><span class="v-n">Websites in browsers. A short window that closes with the Chrome deadline.</span><span class="v-k">Websites. After March, browsers only accept new locks.</span></dd></div>
+        <div class="pk"><dt><span class="v-n">Mid-2027 to end-2028</span><span class="v-k">2027 and 2028</span></dt><dd><span class="v-n">The peak: apps and APIs, servers without hybrid, VPN, SSH, internal PKI.</span><span class="v-k">The riskiest time, for apps and company networks.</span></dd></div>
+        <div><dt><span class="v-n">2029 to late 2030s</span><span class="v-k">Many years</span></dt><dd><span class="v-n">Embedded devices, OT, keys fixed in hardware.</span><span class="v-k">Machines and gadgets with locks built in.</span></dd></div>
+        <div><dt><span class="v-n">Permanent</span><span class="v-k">Forever</span></dt><dd><span class="v-n">Traffic already recorded without hybrid protection.</span><span class="v-k">Old letters that someone copied.</span></dd></div>
+      </dl>
+      <p class="v-n"><b>Every quarter of faster migration lowers exposure more than any other lever.</b></p>
+    </div>
+    <figure class="expo-fig">
+      <svg class="expo" id="expo" viewBox="0 0 600 390" role="img" aria-label="Exposure by segment, 2027 to 2034"></svg>
+      <figcaption class="cap"><span class="v-n">Exposure per segment (0 to 1). Dashed: how available the attack is. A model estimate, not a forecast; the parameters are in research/timeline/window_model.py.</span><span class="v-k">Higher line = more danger. The dashed line shows how far the trick has spread.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="outlook" class="t-all" data-group="outlook" data-name="Scenarios" data-name-k="Four futures">
+  <div class="wrap solo">
+    <div>
+      <p class="status"><span class="v-n">Risks and outlook · 3 of 3 · the next 24 months</span><span class="v-k">What comes next · 3 of 3</span></p>
+      <h2><span class="v-n">Four ways the next two years could go</span><span class="v-k">Four possible futures</span></h2>
+      <div class="scen">
+        <article class="sc g"><b class="pc"><span class="v-n">35–45 %</span><span class="v-k">most likely</span></b><h3><span class="v-n">Contained</span><span class="v-k">Kept small</span></h3>
+          <p><span class="v-n">The attack needs a lot of computing per key. Only states use it, against single targets. Migration happens on time.</span><span class="v-k">Only a few spies can use the trick, and the locks get swapped in time.</span></p>
+          <p class="sig v-n">Watch for: the method stays secret, cost estimates in the nation-state range, no forged certificates.</p></article>
+        <article class="sc y"><b class="pc"><span class="v-n">30–40 %</span><span class="v-k">quite likely</span></b><h3><span class="v-n">Creeping</span><span class="v-k">It spreads slowly</span></h3>
+          <p><span class="v-n">The method is rediscovered or leaks in 2027 and gets cheaper. Criminals use it against the long tail.</span><span class="v-k">The trick leaks and gets easier. Bad guys try it on doors that still have old locks.</span></p>
+          <p class="sig v-n">Watch for: papers on faster attacks against prime curves, proof-of-concept tools, scans for P-256 endpoints.</p></article>
+        <article class="sc p"><b class="pc"><span class="v-n">10–15 %</span><span class="v-k">less likely</span></b><h3><span class="v-n">Cascade</span><span class="v-k">More locks wobble</span></h3>
+          <p><span class="v-n">It generalises to Curve25519 and secp256k1, and the lattice attack improves. Only hybrids built on different mathematics hold.</span><span class="v-k">Other locks have the same weak spot. Only doors with two different locks stay safe.</span></p>
+          <p class="sig v-n">Watch for: statements on X25519 and Ed25519, a CIRG statement on elliptic curves, emergency guidance for messaging and crypto assets.</p></article>
+        <article class="sc n"><b class="pc"><span class="v-n">10–15 %</span><span class="v-k">less likely</span></b><h3><span class="v-n">Overstated</span><span class="v-k">Smaller than feared</span></h3>
+          <p><span class="v-n">The weakness is smaller than feared. Migrating was still worth it, because post-quantum is coming anyway.</span><span class="v-k">The weak spot turns out small. Swapping was still smart, because giant computers are coming anyway.</span></p>
+          <p class="sig v-n">Watch for: a publication with a modest cost reduction, browser timelines that stay as they are.</p></article>
+      </div>
+      <div class="follow">
+        <h3><span class="v-n">What follows, whatever happens</span><span class="v-k">What to do, whatever happens</span></h3>
+        <ol class="v-n">
+          <li><b>Speed beats perfection.</b> Faster migration is the biggest lever.</li>
+          <li><b>Go hybrid post-quantum directly</b> where possible, instead of migrating twice.</li>
+          <li><b>Protect long-lived keys first:</b> CA keys, firmware signing, hardware roots of trust.</li>
+          <li><b>Make the long tail visible:</b> inventory, segmentation, compensating controls.</li>
+          <li><b>Build for crypto agility.</b> The next change will come faster.</li>
+          <li><b>Keep the basics:</b> phishing and unpatched software still cause most breaches.</li>
+        </ol>
+        <ol class="v-k">
+          <li><b>Keep your phone and computer up to date.</b> That swaps the locks for you.</li>
+          <li><b>Be careful with messages about "certificate updates".</b> Your bank will not ask you to install one.</li>
+          <li><b>Companies: swap fast, and use two different locks.</b></li>
+        </ol>
+      </div>
+      <p class="fine v-n">Likelihoods are our judgment for setting priorities, not a forecast.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
   <p class="foot-links">
-    <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener" title="Legal notice">Impressum</a>
-    <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener" title="Privacy notice">Datenschutz</a>
+    <a href="impressum.html" title="Legal notice">Impressum</a>
+    <a href="datenschutz.html" title="Privacy notice">Datenschutz</a>
     <a href="https://swarmsay.com/contact" target="_blank" rel="noopener">Contact</a>
     <a href="links.html">Sources and links</a>
   </p>
-  <p class="privacy">Privacy: this page sets no cookies, runs no analytics and loads nothing from other sites. Your choice of story is kept in your browser's local storage and is never sent anywhere. The host, Vercel, logs the technical data needed to deliver the page, such as your IP address. More in the <a href="https://swarmsay.com/datenschutz" target="_blank" rel="noopener">Datenschutz</a> and the <a href="https://swarmsay.com/impressum" target="_blank" rel="noopener">Impressum</a>.</p>
+  <p class="privacy">Privacy: this page sets no cookies, runs no analytics and loads nothing from other sites. Your choice of story and role, and the items you tick, are kept in your browser's local storage and are never sent anywhere. The host, Vercel, logs the technical data needed to deliver the page, such as your IP address. More in the <a href="datenschutz.html">Datenschutz</a> and the <a href="impressum.html">Impressum</a>.</p>
 </footer>
 
 <nav aria-label="Sections">
   <div class="track" role="group" aria-label="Story">
-    <button type="button" data-set="nerd" aria-pressed="true"><span class="long">For programmers</span><span class="short">Dev</span></button>
+    <button type="button" data-set="nerd" aria-pressed="true"><span class="long">For developers</span><span class="short">Dev</span></button>
     <button type="button" data-set="kid" aria-pressed="false"><span class="long">Explain like I'm five</span><span class="short">ELI5</span></button>
     <button type="button" data-set="short" aria-pressed="false"><span class="long">Short story</span><span class="short">Short</span></button>
+    <span class="lang" role="group" aria-label="Language"><a href="de.html" hreflang="de" lang="de" data-lang-link title="Deutsch">DE</a><b aria-current="true">EN</b></span>
   </div>
   <button class="step" id="prev" aria-label="Previous section">‹</button>
   <div class="dots" id="dots"></div>
-  <span class="where" id="where"></span>
+  <button type="button" class="where" id="where-btn" aria-expanded="false" aria-controls="toc" title="Contents (M)"><span class="ic" aria-hidden="true">☰</span><span id="where"></span></button>
   <button class="step" id="next" aria-label="Next section">›</button>
 </nav>
+<div class="toc" id="toc" hidden role="dialog" aria-label="Contents"></div>
 
 <script>
 const NS='http://www.w3.org/2000/svg';
@@ -1195,7 +1738,7 @@ const $=s=>document.querySelector(s);
 const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const html=document.documentElement,onTrack=[];
-const kid=()=>html.dataset.track==='kid',tx=(n,k)=>kid()?k:n;
+const kid=()=>html.dataset.track==='kid',tx=(n,k)=>html.dataset.track==='nerd'?n:k;
 (function(){let t=null;
   try{const q=new URLSearchParams(location.search).get('track');if(q==='eli5'||q==='kid')t='kid';else if(q==='nerd'||q==='dev')t='nerd';else if(q==='short')t='short'}catch(e){}
   if(!t){try{t=localStorage.getItem('track')}catch(e){}}
@@ -1632,17 +2175,219 @@ demo('e5',[1,2,3].map(i=>[5500,d=>{d.press(`.q:nth-child(${i}) button`);d.press(
 
 demo('r5',[[3200,d=>d.press('#r5-true')]]);
 
+/* ── status board and timeline ──
+   One list feeds the timeline and the countdown. Update STATUS and the lists when news breaks.
+   Event: [date, thread L|E|P, mark ok|rep|rum, key event, developers' text, simple text or '', source] */
+const STATUS='8 December 2026',DEADLINE=Date.UTC(2027,2,15);
+const EV=[
+  ['August 2024','P','ok',1,'NIST publishes FIPS 203 to 205. Browsers ship ML-KEM as a hybrid with X25519.','Mia and Leo add a second, yellow lock, made to hold against giant computers.','https://csrc.nist.gov/pubs/fips/203/final'],
+  ['28 July 2026','L','ok',1,'Anthropic: Claude cuts key recovery on the signature candidate HAWK from 2^64 to 2^38 and speeds up an attack on reduced-round AES.','','https://www.anthropic.com/research/discovering-cryptographic-weaknesses'],
+  ['27 October 2026','P','ok',0,'NIST IR 8547 final: RSA and elliptic curves deprecated after 2030, disallowed after 2035.','','https://csrc.nist.gov/pubs/ir/8547/final'],
+  ['16 November','L','ok',0,'Anthropic shares its lattice results with the cryptographers who later write the CIRG assessment.','','https://cirg.org/statements/1/'],
+  ['16 and 17 November','L','rum',0,'Invitation-only lattice workshop at MIT. Reports link it to the result; that is speculation.','','https://blog.ogwilliam.com/post/anthropic-ai-lattice-cryptanalysis-cirg-pqc-guide'],
+  ['Late November','L','rum',0,'A hash of a paper title is posted as a commitment and someone guesses the title. A rumour that RSA-2048 is broken is not borne out.','Someone posts a fingerprint of a paper\'s title. A clever person guesses it: it is about the yellow lock.','https://postquantum.com/post-quantum/anthropic-lattice-attack-ml-kem/'],
+  ['28 November','E','rep',0,'The Guardian: experts believe AI labs sit on "bombshell" findings.','','https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos'],
+  ['30 November','L','ok',1,'Four papers and a Lean formalisation. The CIRG: real but galactic, the NIST standards are not compromised.','The paper is out. Experts say the trick on the yellow lock is real, but far too big to use.','https://cirg.org/statements/1/'],
+  ['30 November','P','ok',0,'CISA warns about agentic attack frameworks such as ARTEX and HexStrike: the same tactics, at machine speed.','','https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks'],
+  ['2 December','E','ok',1,'NSA, CISA and the White House: AI labs found weaknesses in "some cryptography currently in use". No immediate, widespread threat.','The government says clever programs found a weak spot in an old lock. Nobody is opening it yet.','https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities'],
+  ['2 and 3 December','E','rep',1,'Valsorda and Schneier read the NSA advisory as pointing at 256-bit curves, above all P-256.','Experts guess which lock it is: the old blue one.','https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html'],
+  ['3 December','P','ok',0,'NIST stays confident in ML-KEM and ML-DSA and announces a more aggressive deprecation timeline.','','https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'],
+  ['3 December','P','ok',1,'Chrome distrusts P-256 CA keys from 15 March 2027. Mozilla prefers P-384. Google Trust Services pauses ECDSA.','Browsers set a date: website ID cards with the old blue stamp stop working in March.','https://blog.google/security/keeping-https-connections-safe-in-chrome/'],
+  ['4 December','P','ok',0,'Microsoft follows: Edge on 15 March 2027, and Windows removes P-256 roots on 23 February.','','https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/'],
+  ['5 December','E','ok',1,'Anthropic and OpenAI: found separately, unrelated to the lattice papers, post-quantum standards safe. No algorithm named.','Two AI labs say: we found it, and it has nothing to do with the yellow lock.','https://www.anthropic.com/news/joint-statement-cryptography']];
+const NEXT=[
+  ['Soon','P','NIST\'s revised deprecation timeline, and Mozilla\'s plan for P-256 certificates.','Lock experts publish new deadlines.','https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'],
+  ['23 February 2027','E','Windows removes trust in P-256 root certificates.','','https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md'],
+  ['About 3 March 2027','E','Google Trust Services revokes its P-256 intermediates.','','https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults'],
+  ['15 March 2027','E','Chrome and Edge show a full-page warning on certificate chains with a P-256 CA key.','Browsers stop trusting the old blue stamp.','https://blog.google/security/keeping-https-connections-safe-in-chrome/'],
+  ['First half of 2027','P','Anthropic and OpenAI finish moving their own systems; Cloudflare aims to be fully post-quantum by the end of 2027.','Big companies finish swapping their locks.','https://blog.cloudflare.com/project-quantum-leap/']];
+(function(){
+  const MARK={ok:['f','confirmed'],rep:['w','reported'],rum:['n','unconfirmed']};
+  const past=$('#tl-past'),next=$('#tl-next'),all=$('#tl-all'),chips=[...document.querySelectorAll('[data-thread]')];
+  document.querySelectorAll('[data-status]').forEach(e=>e.textContent=STATUS);
+  const easy=()=>html.dataset.track!=='nerd';
+  function item(d,t,txt,mark,url,due){
+    const li=document.createElement('li'),tm=document.createElement('time');li.dataset.t=t;if(due)li.className='due';
+    tm.textContent=d;li.append(tm,txt);
+    if(mark&&!easy()){const a=document.createElement('a');a.className='st '+MARK[mark][0];a.textContent=MARK[mark][1];a.href=url;a.target='_blank';a.rel='noopener';a.title='Source';li.append(a)}
+    return li;
+  }
+  function draw(){
+    const e=easy(),wide=all.getAttribute('aria-pressed')==='true';
+    past.replaceChildren(...EV.filter(v=>e?v[5]:wide||v[3]).map(v=>item(v[0],v[1],e?v[5]:v[4],v[2],v[6])));
+    next.replaceChildren(...NEXT.filter(v=>!e||v[3]).map(v=>item(v[0],v[1],e?v[3]:v[2],null,v[4],/2027$/.test(v[0])&&v[1]==='E')));
+    all.textContent=wide?'Key events only':'Show all '+EV.length;
+    filter();
+  }
+  function filter(){
+    const on=chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.thread);
+    document.querySelectorAll('#timeline .tl li').forEach(li=>li.classList.toggle('hide',!on.includes(li.dataset.t)));
+  }
+  chips.forEach(c=>c.onclick=()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');filter()});
+  all.onclick=()=>{all.setAttribute('aria-pressed',all.getAttribute('aria-pressed')!=='true');draw()};
+  window.tlFilter=s=>{chips.forEach(c=>c.setAttribute('aria-pressed',s.includes(c.dataset.thread)));filter()};
+  onTrack.push(draw);draw();
+
+  const cd=$('#cd'),days=()=>Math.max(0,Math.ceil((DEADLINE-Date.now())/864e5));
+  cd.textContent=days();
+  window.countDown=()=>{const d=days(),a=365;tween(1600,k=>cd.textContent=Math.round(a+(d-a)*k))};
+})();
+demo('home',[[500,()=>countDown()]]);
+const tlDemo=f=>d=>{if(!window.tlPinned)f(d)};
+demo('timeline',[[2800,tlDemo(d=>{tlFilter('LEP');d.press('[data-thread=L]');d.press('[data-thread=P]')})],[3800,tlDemo(d=>d.press('[data-thread=L]'))],[3200,tlDemo(d=>d.press('[data-thread=P]'))]]);
+
+/* ── what to do, by persona ── */
+(function(){
+  const U={g:'nothing urgent',y:'plan now',r:'hard deadline'};
+  const P=[
+   {id:'user',u:'g',n:'Everyday user',who:'Web, shopping and banking on phone and computer',
+    means:'Almost nothing changes for you right now. Your browser and bank do the hard part. Websites that don\'t switch in time will show a full-page warning in Chrome and Edge from 15 March 2027.',
+    now:['Keep browser, operating system and banking app on automatic updates. That is how the new cryptography reaches you.','Use passkeys or an authenticator app instead of SMS codes where offered.','Never type a code you received into a page you reached through a link.','From March 2027, don\'t click through a full-page certificate warning, especially for banking and shopping.'],
+    dont:'Don\'t panic-change all your passwords. Don\'t install "quantum-safe" apps or VPNs from ads.',one:'Update, use passkeys, and take warnings seriously.'},
+   {id:'parents',u:'g',n:'Parents and grandparents',who:'A few apps and websites, help from the family',
+    means:'Nothing urgent. Three rules for the fridge are enough:',rules:['Say yes to updates.','Red warning page in the browser? Stop and call your child.','Nobody from the bank, Microsoft or "the IT" calls to ask for codes. Hang up.'],
+    nowLabel:'For the helping children: checklist for the next visit',
+    now:['Turn on automatic updates on every device: phone, tablet, PC, router.','Check that old devices still get updates (for example Android older than 10, Windows 10 without extended updates, old iPads). Replace them if not.','Set up passkeys for email, bank and Apple or Google accounts. Keep recovery options current.','Router: current firmware, default password changed.','Agree a family code word against fake calls with cloned voices.'],
+    one:'Updates yes, warning pages no, codes never.'},
+   {id:'employee',u:'g',n:'Employee',who:'Laptop, email, SaaS tools, VPN',
+    means:'Your IT team is responsible. You may see more update prompts, new certificates or re-logins in early 2027.',
+    now:['Install updates promptly. Don\'t postpone restarts for weeks.','Enrol phishing-resistant sign-in (security key or passkey) when IT offers it.','Report certificate warnings on internal sites to IT instead of clicking through.','Be suspicious of calls and chats asking you to "verify" something. Most 2026 breaches started that way.'],
+    dont:'Don\'t click through warnings to get your work done faster.',one:'Update, report warnings, and distrust urgent calls.'},
+   {id:'smb',u:'g',n:'Small business without IT',who:'A website through an agency or host, a few laptops',
+    means:'Your hosting provider or agency usually handles the certificate. You need to ask one question and keep the basics.',
+    now:['Ask your host or agency: "Is our certificate affected by the Chrome change on 15 March 2027?"','Turn on automatic updates on all laptops and phones.','Turn on multi-factor sign-in for email, banking and the website admin.'],
+    dont:'Don\'t buy "quantum-safe" products from cold calls.',one:'One question to your host, updates and MFA for you.'},
+   {id:'web-admin',u:'r',ul:'hard deadline · 15 March 2027',n:'Website or SaaS operator',who:'Public web servers, APIs, CDN, certificates',
+    means:'If your certificate chain contains a P-256 CA key, Chrome and Edge show a full-page warning from 15 March 2027. About 27.5 % of new certificates in November were affected (GTS WE1, ZeroSSL ECC, Sectigo E36, Amazon ECDSA 256 and others). Let\'s Encrypt is not affected.',
+    now:['Check every chain: `openssl s_client -connect host:443 -showcerts`, then `openssl x509 -noout -text` on each CA certificate. "NIST CURVE: P-256" or "prime256v1" means affected.','Google Trust Services customers: ECDSA issuance is paused, and the P-256 intermediates are revoked around early March, before 15 March. Switch to RSA or the new P-384 intermediates now.','Amazon (ACM) customers: plan renewal early. Millions of certificates from P-256 CAs run past 15 March.','New server keys as P-384 or RSA-3072 (Certbot: `--key-type ecdsa --elliptic-curve secp384r1`).','Enable X25519MLKEM768, and put P-384 ahead of X25519 and P-256 as the fallback.','Check that your API clients (SDKs, IoT, old Java and Android) support P-384 or RSA-3072.'],
+    when:[['Q1 2027','Follow Merkle Tree Certificates (Let\'s Encrypt, GTS, Cloudflare) and plan a test.']],
+    dont:'Don\'t pin intermediates. Don\'t hard-code anything to P-256.',one:'Check the chain today, swap before March.'},
+   {id:'sysadmin',u:'y',ul:'plan now · deadline 23 February 2027',n:'Corporate IT admin',who:'Clients, servers, internal PKI, VPN, directory',
+    means:'Windows removes P-256 roots from the Microsoft Trusted Root Program on 23 February 2027. Edge and WebView2 apps follow on 15 March. Agentic attackers exploit known holes faster.',
+    now:['Crypto inventory: which CAs, VPN gateways, appliances, code-signing and SSH keys use P-256, X25519 or Ed25519, or RSA-2048? Start with external dependencies.','Plan a P-384 or RSA-3072/4096 internal PKI. Issue no new P-256 CAs.','Check that proxies, load balancers and VPNs support X25519MLKEM768 and P-384.','Follow the CISA agentic alert: reduce exposure, phishing-resistant MFA, least privilege, central logs.'],
+    when:[['By 23 Feb / 15 Mar 2027','Re-issue certificates in chains with P-256 CA keys. Test Windows clients with the new root store, check WebView2 apps, remove pinning on intermediates.'],['During 2027','Automate certificates (ACME, internally too) so the next change takes days. Ask vendors for post-quantum roadmaps (VPN, HSM, firmware signing).']],
+    dont:'Don\'t issue new P-256 CAs. Don\'t pin intermediates.',one:'Inventory now, re-issue by February, automate for next time.'},
+   {id:'exec',u:'y',ul:'plan now · three dates',n:'Executive or board',who:'Budget, risk, compliance, reputation',
+    means:'No acute incident, but three hard dates: 23 February, about 3 March and 15 March 2027. Missing them puts warning pages in front of customers. Longer term, recorded data could be decrypted later, and regulators will ask for a post-quantum plan.',
+    now:['Mandate a crypto inventory and the P-256 switch by the end of January 2027, with an owner and a weekly status.','Budget post-quantum migration for 2027, not 2030. The AI labs target the first half of 2027, Cloudflare the end of 2027.','Ask vendors and cloud providers for written P-256 and post-quantum timelines.','Classify data that must stay confidential for years (health, IP, M&A, personal data). It gets post-quantum protection first.','Keep the identity budget: most breaches still start with phishing and stolen logins.'],
+    when:[['Ask your CISO','Where is P-256 in our chains? Is X25519MLKEM768 active on our external endpoints? How long would it take us to swap a cipher everywhere?']],
+    dont:'Don\'t treat it as an IT detail, and don\'t cut identity security to pay for it.',one:'Three dates, one owner, budget in 2027.'},
+   {id:'dev',u:'y',n:'Developer or app vendor',who:'Software that uses TLS, signatures or tokens',
+    means:'Hard-coded algorithms are now a liability. The next change will come faster than the last.',
+    now:['Make algorithms configurable instead of hard-coding them.','Update TLS libraries for X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, rustls).','JWT and JOSE: prefer ES384, or RS256 with RSA-3072+, over ES256. Treat EdDSA (Ed25519) as uncertain until clarified.','Mobile apps with pinning: pin your own keys (SPKI) or remove pinning. Otherwise the app breaks when the CA changes.','Firmware and update signing keys: move to P-384, RSA-3072 or hybrid ML-DSA.'],
+    dont:'Don\'t pin CA certificates. Don\'t roll your own crypto in the rush.',one:'Configurable, up to date, no pinning on CAs.'},
+   {id:'defender',u:'y',n:'Security researcher or defender',who:'SOC, threat intel, red team, OT and ICS',
+    means:'Agentic attack frameworks speed up known attack chains. CVE volume has doubled. The median time to exploitation is 80 days, often under 48 hours once a proof of concept is public. Crypto changes cause confusion that attackers use.',
+    now:['Detection: bursts of activity, disabled security tools, unusually high request rates (the CISA indicators). Agentic attacks are faster, not different.','Prioritise by known exploitation (KEV) rather than the CVSS flood.','OT and ICS: find devices with fixed P-256 or RSA-2048 keys and no update path. Segment them and press vendors.','Expect phishing about "certificate changes" and "quantum security".','Find traffic that runs without hybrid post-quantum protection: VPN, backups, links between data centres.','Red team with agentic tools yourself, with authorisation.'],
+    dont:'Don\'t chase every CVE. Don\'t forget the long-lived keys in OT.',one:'Faster detection, exploitation-based priorities, OT inventory.'},
+   {id:'crypto',u:'y',n:'Cryptography researcher',who:'Academia, standards, cryptanalysis',
+    means:'Two AI-assisted results in one week: one public and formalised (lattice, Lean), one withheld (classical, probably elliptic curves). The CIRG expects the lattice attack to improve. Disclosure norms are contested.',
+    now:['Review the lattice papers and the Lean formalisation, and push on the attack costs. The CIRG asks for exactly this.','Work on the discrete logarithm problem for 256-bit curves: reconstruct independently what the hints suggest.','Standards: diverse schemes (HQC, SLH-DSA), hybrid constructions, higher parameter levels.','Help shape disclosure norms for AI labs: what to publish, and when.','Use AI tools yourself, with verifiable results (proofs, formalisation).'],
+    dont:'Don\'t take either result on trust: neither the hype nor the dismissal.',one:'Verify, reconstruct, diversify.'}];
+  const list=$('#plist'),pd=$('#pd');if(!list)return;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+  let ticks={};try{ticks=JSON.parse(localStorage.getItem('ticks')||'{}')}catch(e){}
+  let cur=null;try{cur=new URLSearchParams(location.search).get('persona')}catch(e){}
+  if(!P.some(x=>x.id===cur)){try{cur=localStorage.getItem('persona')}catch(e){}}
+  if(!P.some(x=>x.id===cur))cur=html.dataset.track==='nerd'?'web-admin':'user';
+  P.forEach(x=>{const b=document.createElement('button');b.type='button';b.dataset.p=x.id;b.innerHTML=`<i class="u ${x.u}"></i><span>${esc(x.n)}</span>`;b.title=U[x.u];b.onclick=()=>show(x.id,1);list.append(b)});
+  function show(id,save){
+    cur=id;const x=P.find(q=>q.id===id);if(save){try{localStorage.setItem('persona',id)}catch(e){}}
+    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
+    let s=`<h3>${esc(x.n)}</h3><p class="who">${esc(x.who)}</p><span class="urg ${x.u}"><i class="u ${x.u}"></i>${esc(x.ul||U[x.u])}</span>`;
+    s+=`<h4>What it means for you</h4><p>${fmt(x.means)}</p>`;
+    if(x.rules)s+=`<ol class="rules">${x.rules.map(r=>`<li>${fmt(r)}</li>`).join('')}</ol>`;
+    s+=`<h4>${esc(x.nowLabel||'What to do now')}</h4><ul class="chk">${x.now.map((t,i)=>{const k=id+':'+i;return `<li><label><input type="checkbox" data-k="${k}"${ticks[k]?' checked':''}><span>${fmt(t)}</span></label></li>`}).join('')}</ul>`;
+    if(x.when)s+=`<h4>By when</h4><dl>${x.when.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${fmt(b)}</dd></div>`).join('')}</dl>`;
+    if(x.dont)s+=`<h4>What not to do</h4><p class="dont">${fmt(x.dont)}</p>`;
+    s+=`<p class="one">“${esc(x.one)}”</p>`;
+    pd.innerHTML=s;
+    pd.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>{if(c.checked)ticks[c.dataset.k]=1;else delete ticks[c.dataset.k];try{localStorage.setItem('ticks',JSON.stringify(ticks))}catch(e){}});
+  }
+  show(cur);
+})();
+
+/* ── CVEs per year (NVD; research/timeline/perspective.md) ── */
+(function(){
+  const s=$('#cve');if(!s)return;
+  const d=[[2017,14600,1],[2018,16500,1],[2019,17300,1],[2020,18300,1],[2021,20100,1],[2022,25000,1],[2023,28816],[2024,39953],[2025,48151],[2026,89840,0,1]];
+  const W=560,H=270,pl=44,pr=6,pt=22,pb=28,max=100000,bw=(W-pl-pr)/d.length,Y=v=>H-pb-v/max*(H-pb-pt);
+  [0,25000,50000,75000,100000].forEach(v=>s.append(el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'rgba(238,240,230,.15)','stroke-dasharray':'3 5'}),el('text',{x:pl-6,y:Y(v)+4,'text-anchor':'end'},v?v/1000+'k':'0')));
+  d.forEach(([y,v,ap,part],i)=>{const x=pl+i*bw+bw*.16,w=bw*.68;
+    s.append(el('rect',{x,y:Y(v),width:w,height:H-pb-Y(v),rx:2,fill:part?'var(--pink)':ap?'rgba(195,207,195,.45)':'var(--chalk)',opacity:part?.95:.9}));
+    s.append(el('text',{x:x+w/2,y:H-10,'text-anchor':'middle'},String(y)));
+    if(!ap)s.append(el('text',{x:x+w/2,y:Y(v)-6,'text-anchor':'middle',style:'font-size:12px;fill:var(--chalk)'},part?'89.8k*':(v/1000).toFixed(1)+'k'))});
+})();
+
+/* ── exposure curves (same model as research/timeline/window_model.py) ── */
+(function(){
+  const s=$('#expo');if(!s)return;
+  const lg=(t,m,w)=>1/(1+Math.exp(-(2*Math.log(9)/w)*(t-m)));
+  const A=t=>.1+.9*lg(t,2027.6,1.5);
+  const seg=[['Browser web','Websites',2027.0,.35,.01,'var(--chalk)'],['Apps and APIs','Apps',2027.9,2.5,.03,'var(--blue)'],['Servers without hybrid','Servers',2027.6,2.5,.03,'#a8dcae'],['VPN, SSH, internal PKI','Company networks',2028.6,3.5,.05,'var(--yellow)'],['Embedded, OT, hardware','Machines and gadgets',2031.5,6,.10,'var(--pink)']];
+  const W=600,H=390,pl=40,pr=12,pt=66,pb=34,t0=2026.9,t1=2034;
+  const X=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr),Y=v=>H-pb-v*(H-pb-pt);
+  function draw(){
+    s.replaceChildren();
+    [0,.25,.5,.75,1].forEach(v=>{s.append(el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),class:'ax'}),el('text',{x:pl-8,y:Y(v)+5,'text-anchor':'end'},String(v)))});
+    for(let y=2027;y<=2034;y++)s.append(el('text',{x:X(y),y:H-10,'text-anchor':'middle'},String(y)));
+    s.append(el('rect',{x:X(2027.5),y:pt,width:X(2029)-X(2027.5),height:H-pb-pt,fill:'var(--pink)',opacity:.08}),
+      el('text',{x:(X(2027.5)+X(2029))/2,y:pt+16,'text-anchor':'middle',style:'fill:var(--pink)'},tx('peak window','riskiest time')),
+      el('line',{x1:X(2027.2),x2:X(2027.2),y1:pt,y2:H-pb,stroke:'var(--chalk)','stroke-dasharray':'2 4',opacity:.6}),
+      el('text',{x:X(2027.2)+5,y:H-pb-8,style:'font-size:12px'},tx('15 Mar','March')));
+    let d='';for(let t=t0;t<=t1;t+=.02)d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(A(t)).toFixed(1);
+    s.append(el('path',{d,fill:'none',stroke:'var(--dust)','stroke-width':1.6,'stroke-dasharray':'6 5',opacity:.7}));
+    const key=(i,lab,c,dash)=>{const x=pl+(i%3)*190,y=14+Math.floor(i/3)*24;s.append(el('line',{x1:x,x2:x+22,y1:y,y2:y,stroke:c,'stroke-width':dash?1.6:2.6,'stroke-dasharray':dash?'5 4':'none'}),el('text',{x:x+30,y:y+5,style:'font-size:14px;fill:'+c},lab))};
+    key(5,tx('attack available','trick known'),'var(--dust)',1);
+    seg.forEach(([n,k,m,w,tail,c],i)=>{let d='';for(let t=t0;t<=t1;t+=.02){const u=tail+(1-tail)*(1-lg(t,m,w));d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(u*A(t)).toFixed(1)}
+      s.append(el('path',{d,fill:'none',stroke:c,'stroke-width':2.6,'stroke-linecap':'round'}));key(i,tx(n,k),c)});
+  }
+  draw();onTrack.push(draw);
+})();
+
 /* ── navigation ── */
 (function(){
   const all=[...document.querySelectorAll('section')],dots=$('#dots'),where=$('#where');let secs=[],cur=0,shown=null;
   function build(){
-    const tr=html.dataset.track;secs=all.filter(s=>tr==='short'?s.classList.contains('t-s'):!s.classList.contains('t-s')&&!s.classList.contains(kid()?'t-n':'t-k'));dots.replaceChildren();
+    const tr=html.dataset.track;secs=all.filter(s=>s.classList.contains('t-all')||(tr==='short'?s.classList.contains('t-s'):!s.classList.contains('t-s')&&!s.classList.contains(kid()?'t-n':'t-k')));dots.replaceChildren();
     secs.forEach((s,i)=>{const b=document.createElement('button');b.append(document.createElement('i'));b.onclick=()=>go(i);dots.append(b)});
   }
   build();
   const nm=s=>tx(s.dataset.name,s.dataset.nameK||s.dataset.name);
   function labels(){[...dots.children].forEach((b,j)=>{b.setAttribute('aria-label',`${j+1}. ${nm(secs[j])}`);b.title=nm(secs[j])});where.textContent=nm(secs[cur])}
-  function mark(i){if(i<0)return;cur=i;if(secs[i]!==shown){shown=secs[i];demos.forEach(d=>d.sec===shown?d.start():d.stop())}[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=nm(secs[i]);$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
+  // contents menu: every section of the current story, grouped
+  const toc=$('#toc'),wb=$('#where-btn');
+  const grp=s=>s.dataset.group||(s.classList.contains('t-all')?'overview':'story');
+  const GN={overview:()=>tx('Overview','Start here'),story:()=>html.dataset.track==='short'?'The short story':tx('Story 1: the lattice','Story 1: the yellow lock'),do:()=>tx('What to do','What should I do?'),story2:()=>tx('Story 2: the old curve','Story 2: the blue lock'),outlook:()=>tx('Risks and outlook','What comes next')};
+  function fillToc(){
+    toc.replaceChildren();let g=null,ol=null;
+    secs.forEach((s,i)=>{const k=grp(s);if(k!==g){g=k;const h=document.createElement('h4');h.textContent=GN[k]();ol=document.createElement('ol');toc.append(h,ol)}
+      const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+      b.innerHTML=`<span class="n">${i+1}</span><span></span>`;b.lastChild.textContent=nm(s);b.onclick=()=>{closeToc();go(i)};li.append(b);ol.append(li)});
+    const h=document.createElement('h4');h.textContent=tx('More','More');const ol2=document.createElement('ol');
+    const s3=document.createElement('li'),a3=document.createElement('a');a3.href='links.html';a3.innerHTML=`<span class="n">·</span><span>${tx('Sources and links','Where the facts come from')}</span>`;s3.append(a3);
+    const s4=document.createElement('li'),a4=document.createElement('a');a4.href='impressum.html';a4.innerHTML=`<span class="n">·</span><span>${tx('Impressum (legal notice)','Impressum (who runs this site)')}</span>`;s4.append(a4);
+    const s5=document.createElement('li'),a5=document.createElement('a');a5.href='datenschutz.html';a5.innerHTML=`<span class="n">·</span><span>${tx('Datenschutz (privacy notice)','Datenschutz (what happens to your data)')}</span>`;s5.append(a5);
+    ol2.append(s3,s4,s5);toc.append(h,ol2);
+    const x=document.createElement('p');x.className='x';x.textContent=tx('Keys: M opens this list, ← → turn the page, T switches the story.','Press M for this list. Use ← → to turn the page.');toc.append(x);
+    markToc();
+  }
+  function markToc(){toc.querySelectorAll('ol:not(:last-of-type) button').forEach((b,j)=>b.setAttribute('aria-current',j===cur))}
+  function openToc(){fillToc();toc.hidden=false;wb.setAttribute('aria-expanded','true');(toc.querySelector('[aria-current="true"]')||toc.querySelector('button')).focus()}
+  function closeToc(f){if(toc.hidden)return;toc.hidden=true;wb.setAttribute('aria-expanded','false');if(f)wb.focus()}
+  window.openToc=openToc;
+  wb.onclick=()=>toc.hidden?openToc():closeToc(true);
+  document.addEventListener('click',e=>{if(!toc.hidden&&!toc.contains(e.target)&&!wb.contains(e.target))closeToc()});
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'&&!toc.hidden){closeToc(true);e.preventDefault();e.stopImmediatePropagation()}
+    else if((e.key==='m'||e.key==='M')&&!(e.target.matches&&e.target.matches('textarea,input[type=text],input[type=search]'))){toc.hidden?openToc():closeToc(true);e.preventDefault()}
+    else if(!toc.hidden&&/^(Arrow|Page|Home|End| )/.test(e.key)&&toc.contains(e.target)){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){const bs=[...toc.querySelectorAll('button,a')],i=bs.indexOf(e.target);bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus();e.preventDefault()}
+      e.stopImmediatePropagation()}
+  },true);
+  function mark(i){if(i<0)return;cur=i;if(secs[i]!==shown){shown=secs[i];demos.forEach(d=>d.sec===shown?d.start():d.stop())}[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));where.textContent=nm(secs[i]);if(!toc.hidden)markToc();$('#prev').disabled=i===0;$('#next').disabled=i===secs.length-1}
   function go(i){i=Math.max(0,Math.min(secs.length-1,i));
     const top=secs[i].getBoundingClientRect().top+scrollY;
     scrollTo({top,behavior:still?'auto':'smooth'});mark(i)}
@@ -1669,16 +2414,23 @@ demo('r5',[[3200,d=>d.press('#r5-true')]]);
     try{localStorage.setItem('track',t)}catch(e){}
     try{const u=new URL(location.href);u.searchParams.set('track',t==='kid'?'eli5':t==='short'?'short':'nerd');history.replaceState(null,'',u)}catch(e){}
     const was=secs[cur];build();
-    let i=secs.indexOf(was);if(i<0)i=secs.findIndex(s=>s.id===was.dataset.twin);if(i<0)i=Math.min(cur,secs.length-1);
-    if(t==='short'||(was&&was.classList.contains('t-s')))i=0;
-    cur=i;labels();mark(i);onTrack.forEach(f=>f());
+    let i=secs.indexOf(was);
+    if(!was.classList.contains('t-all')){if(t==='short')i=secs.indexOf($('#r1'));else if(was.classList.contains('t-s'))i=secs.indexOf($('#s0'))}
+    if(i<0)i=secs.findIndex(s=>s.id===was.dataset.twin);if(i<0)i=Math.min(cur,secs.length-1);
+    cur=i;labels();mark(i);if(!toc.hidden)fillToc();onTrack.forEach(f=>f());
     secs[cur].scrollIntoView({block:'start'});
   }
-  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{setTrack(b.dataset.set);if('go' in b.dataset)go(1)});
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{setTrack(b.dataset.set);if('go' in b.dataset)go(cur+1)});
+  document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{let s=$('#'+b.dataset.goto);if(!secs.includes(s))s=$('#r1');if(b.dataset.filter){window.tlPinned=1;tlFilter(b.dataset.filter)}go(secs.indexOf(s))});
   addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(e.target.matches&&e.target.matches('textarea,input[type=text],input[type=search]'))){setTrack({nerd:'kid',kid:'short',short:'nerd'}[html.dataset.track]);e.preventDefault()}});
   document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===html.dataset.track));
   labels();mark(0);
 })();
+/* ── language switch: keep the story and the current page ── */
+document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>{
+  const s=[...document.querySelectorAll('section')].find(x=>{const r=x.getBoundingClientRect();return r.height&&r.top<=innerHeight/2&&r.bottom>innerHeight/2});
+  const u=new URL(a.getAttribute('href'),location.href);u.search=location.search;if(s)u.hash=s.id;a.href=u.href;
+}));
 </script>
 </body>
 </html>
